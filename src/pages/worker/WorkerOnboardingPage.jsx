@@ -6,6 +6,7 @@ import { WorkerOnboardingSEO } from '../../seo/pageMetadata';
 import { mockRoles } from '../../data/mock/roles';
 import LocationPicker from '../../components/shared/LocationPicker';
 import PlayStoreIcon from '../../components/ui/PlayStoreIcon';
+import AlreadyRegisteredModal from '../../components/common/AlreadyRegisteredModal';
 import {
   User, FileText, Truck, CheckCircle2, Briefcase, ShieldCheck, ArrowRight,
   Sparkles, Zap, Crown, CreditCard, QrCode, Copy, Check, AlertCircle, X,
@@ -91,6 +92,25 @@ export default function WorkerOnboardingPage() {
   const [paymentError, setPaymentError] = useState('');
   const [copiedVpa, setCopiedVpa] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
+
+  // Already Registered Alert Modal & Phone Check States
+  const [alreadyRegisteredModal, setAlreadyRegisteredModal] = useState(null);
+  const [phoneWarning, setPhoneWarning] = useState(null);
+
+  const handlePhoneBlur = async () => {
+    const cleanPhone = (formData.phone || '').replace(/\D/g, '').slice(-10);
+    if (cleanPhone.length === 10) {
+      try {
+        const res = await fetch(`${API_BASE}/form-gig-leads/check-phone?phone=${cleanPhone}`);
+        const data = await res.json();
+        if (data.success && data.exists && data.lead) {
+          setPhoneWarning(data.lead);
+        } else {
+          setPhoneWarning(null);
+        }
+      } catch (e) {}
+    }
+  };
 
   // Parse URL query for pre-selected role
   useEffect(() => {
@@ -615,6 +635,16 @@ export default function WorkerOnboardingPage() {
         throw new Error(json.message || 'Failed to submit registration. Please try again.');
       }
 
+      // If record is already registered, display the Dedicated Alert Modal
+      if (json.alreadySubmitted || json.isExisting) {
+        setAlreadyRegisteredModal({
+          phone: formData.phone,
+          record: json.existingRecord || json.data,
+        });
+        setStatus('idle');
+        return;
+      }
+
       setSuccessData(json.data);
       persistOnboardingSuccess(resolvedCity, resolvedArea, json.data?.refId || json.data?.id);
       setStatus('success');
@@ -951,7 +981,32 @@ export default function WorkerOnboardingPage() {
               </div>
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-2">Mobile Number (Required) <span className="text-rose-500">*</span></label>
-                <input required type="tel" name="phone" value={formData.phone} onChange={handleInput} maxLength={10} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 font-mono" placeholder="10-digit mobile number" />
+                <input
+                  required
+                  type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleInput}
+                  onBlur={handlePhoneBlur}
+                  maxLength={10}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 font-mono"
+                  placeholder="10-digit mobile number"
+                />
+                {phoneWarning && (
+                  <div className="mt-2 flex items-center justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium animate-in fade-in">
+                    <span className="flex items-center gap-1.5">
+                      <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                      <span>Already registered as <strong className="capitalize">{phoneWarning.jobType?.replace(/[-_]/g, ' ')}</strong> in <strong>{phoneWarning.city}</strong>.</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setAlreadyRegisteredModal({ record: phoneWarning, phone: formData.phone })}
+                      className="text-amber-950 font-black underline ml-2 shrink-0 hover:text-amber-700 cursor-pointer text-xs"
+                    >
+                      View Details
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -1369,6 +1424,14 @@ export default function WorkerOnboardingPage() {
         </div>
       )}
       ── END DUAL PAYMENT MODAL ── */}
+      {/* ── ALREADY REGISTERED ALERT MODAL ── */}
+      <AlreadyRegisteredModal
+        isOpen={Boolean(alreadyRegisteredModal)}
+        onClose={() => setAlreadyRegisteredModal(null)}
+        phone={alreadyRegisteredModal?.phone}
+        record={alreadyRegisteredModal?.record}
+        type="worker"
+      />
     </>
   );
 }

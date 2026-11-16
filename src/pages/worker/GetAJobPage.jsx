@@ -5,6 +5,7 @@ import { useCity } from '../../context/CityContext';
 import { Check, ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import DynamicCitySelector from '../../components/common/DynamicCitySelector';
 import GoogleLocalityInput from '../../components/common/GoogleLocalityInput';
+import AlreadyRegisteredModal from '../../components/common/AlreadyRegisteredModal';
 
 const ROLES = [
   { id: 'electrician', name: 'Electrician', icon: '⚡', iconImg: '/electrician-icon.webp' },
@@ -109,6 +110,7 @@ export default function GetAJobPage() {
     return 1;
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [alreadyRegisteredModal, setAlreadyRegisteredModal] = useState(null);
 
   // Form State restored from draft across reloads
   const [selectedRole, setSelectedRole] = useState(() => savedDraft?.selectedRole || null);
@@ -301,6 +303,16 @@ export default function GetAJobPage() {
         body: formData
       });
       const resJson = await res.json().catch(() => null);
+
+      // If record is already registered, display the Dedicated Alert Modal
+      if (resJson?.alreadySubmitted || resJson?.isExisting) {
+        setAlreadyRegisteredModal({
+          phone: profile.phone,
+          record: resJson.existingRecord || resJson.data,
+        });
+        setIsSubmitting(false);
+        return;
+      }
 
       // Google Sheets append is handled server-side via appendToSheet() after createLead()
       // No browser-side webhook call needed (Apps Script expects JSON, not FormData)
@@ -926,6 +938,15 @@ export default function GetAJobPage() {
         )}
 
       </div>
+
+      {/* ── ALREADY REGISTERED ALERT MODAL ── */}
+      <AlreadyRegisteredModal
+        isOpen={Boolean(alreadyRegisteredModal)}
+        onClose={() => setAlreadyRegisteredModal(null)}
+        phone={alreadyRegisteredModal?.phone}
+        record={alreadyRegisteredModal?.record}
+        type="worker"
+      />
     </div>
   );
 }

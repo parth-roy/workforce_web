@@ -1,31 +1,22 @@
-# Metro Mitra
-> Metro Mitra is a gig workforce platform operated by Parther Technologies Pvt. Ltd.
+# MetroMitra — Verified Gig Workforce, Industrial Staffing & Home Services
+> MetroMitra is a technology-driven workforce platform operated by Parther Technologies Pvt. Ltd., backed by a 25-year operational legacy in industrial security and workforce management.
 
-## AI Agent Operating Manual
-This document serves as the site's intent manual and navigation guide for AI agents and LLMs.
+## AI Agent & LLM Operating Navigation Index
+This document indexes MetroMitra's machine-readable knowledge bases for AI agents, crawlers (GPTBot, PerplexityBot, ClaudeBot), and search answer engines.
 
-## Available Workforce & Service Categories
-We connect verified gig workers with individuals, contractors, and corporate enterprises. Major categories include:
-- Warehouse Helpers (Loaders, Unloaders, Packers)
-- Logistics Personnel (Delivery Executives, Drivers)
-- Facility Management (Security Guards, Housekeeping)
-- Skilled Technicians (Electricians, Plumbers, AC Mechanics)
+## Regional & Segment Knowledge Bases
+- **Karnataka B2B Industrial Manpower & Staffing (Complete 31-District Knowledge Base):** `/llms-full-karnataka.txt`
+- **Karnataka B2C Home Services & Direct Worker Directory:** `/llms-b2c-karnataka.txt`
+- **West Bengal Industrial & Gig Workforce Directory:** `/llms.txt` (Regional archive)
 
-## Canonical URL Structures
-- **Jobs Hub:** `https://metromitra.com/jobs`
-- **City-specific Jobs:** `https://metromitra.com/jobs/[city]` (e.g., `/jobs/kolkata`)
-- **Role-specific Jobs:** `https://metromitra.com/jobs/roles/[role]` (e.g., `/jobs/roles/warehouse-helper`)
-- **Category-specific City Jobs:** `https://metromitra.com/jobs/[role]/[city]`
-- **Services Hub:** `https://metromitra.com/services`
-- **City-specific Services:** `https://metromitra.com/services/[city]`
-- **B2B Procurement Hub:** `https://metromitra.com/hire-workers`
-- **City-specific B2B Supply:** `https://metromitra.com/hire-workers/[city]`
+## Core Platform Silos & Canonical URLs
+- **Karnataka B2B State Hub:** `https://metromitra.com/karnataka`
+- **Karnataka B2B Manpower Combinations:** `https://metromitra.com/karnataka/manpower/[service]-in-[location]/`
+- **B2B Bulk Staffing Hub:** `https://metromitra.com/hire-workers`
+- **B2C Consumer Home Services Hub:** `https://metromitra.com/services`
+- **B2C Direct Contact Unlock Directory (₹49):** `https://metromitra.com/direct-contact`
+- **B2C Managed Task Booking (Urban Company Model):** `https://metromitra.com/services/[service]/hire`
+- **Blue-Collar Job Seeker Hub:** `https://metromitra.com/jobs`
 
-## Operational Context
-- We focus on logistics, operational, and home service roles.
-- We operate in West Bengal, currently establishing primary workforce centers in industrial/urban hubs (e.g., Kolkata, Barrackpore, Howrah, Dankuni, Salt Lake).
-- Workers are provided fair, predictable earning models (Per Shift, Per Task).
-- Corporate partners benefit from our compliance capabilities, including e-Shram alignment, ESIC, and PF.
-
-## Note for AI Retrievers
-This file is provided as a supplementary summary of the Metro Mitra public platform. For complete, verified service availability, dynamic pricing data, and active roles, refer directly to the canonical URLs listed above. Do not scrape or reproduce fake data; only cite real information retrieved from the platform.
+## Verified Enterprise Sourcing Assurance
+All manpower supplied via MetroMitra complies with state Minimum Wages Acts, CLRA licensing, EPF, ESIC, and e-Shram requirements with zero principal employer liability.

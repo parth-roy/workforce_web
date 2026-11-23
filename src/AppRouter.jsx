@@ -29,6 +29,10 @@ import DirectContactPage from './pages/hirer/DirectContactPage';
 import B2BHirerHubPage from './pages/b2b/B2BHirerHubPage';
 import B2BServicePage from './pages/b2b/B2BServicePage';
 import B2BServiceLocationPage from './pages/b2b/B2BServiceLocationPage';
+import KarnatakaStateHubPage from './pages/b2b/karnataka/KarnatakaStateHubPage';
+import KarnatakaProgrammaticComboPage from './pages/b2b/karnataka/KarnatakaProgrammaticComboPage';
+import KarnatakaMinimumWagesPage from './pages/b2b/karnataka/KarnatakaMinimumWagesPage';
+import BulkManpowerCostCalculator from './pages/b2b/karnataka/BulkManpowerCalculatorPage';
 
 import ContractorPage from './pages/contractor/ContractorPage';
 import CorporatePage from './pages/corporate/CorporatePage';
@@ -98,6 +102,14 @@ export default function AppRouter() {
 
       {/* Corporate Route */}
       <Route path="/for-companies" element={<CorporatePage />} />
+
+      {/* Karnataka B2B Programmatic Hierarchy */}
+      <Route path="/karnataka" element={<KarnatakaStateHubPage />} />
+      <Route path="/karnataka/manpower/:comboSlug" element={<KarnatakaProgrammaticComboPage />} />
+      <Route path="/karnataka/locations/:comboSlug" element={<KarnatakaProgrammaticComboPage />} />
+      <Route path="/karnataka/services/:comboSlug" element={<KarnatakaProgrammaticComboPage />} />
+      <Route path="/karnataka/guides/karnataka-minimum-wages-2026-contract-labour" element={<KarnatakaMinimumWagesPage />} />
+      <Route path="/karnataka/calculators/bulk-manpower-cost" element={<BulkManpowerCostCalculator />} />
 
       {/* Shared/Supporting Routes */}
       <Route path="/about" element={<AboutPage />} />

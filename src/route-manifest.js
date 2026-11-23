@@ -9,6 +9,8 @@ import { mockServices } from './data/mock/services.js';
 import { mockRoles } from './data/mock/roles.js';
 import { mockLocations } from './data/mock/locations.js';
 import { mockJobs } from './data/mock/jobs.js';
+import { KARNATAKA_INDUSTRIAL_CLUSTERS } from './data/karnatakaIndustrialClusters.js';
+import { B2B_SERVICES_TAXONOMY } from './data/b2bServicesTaxonomy.js';
 
 export const CORE_ROUTES = [
   '/',
@@ -80,6 +82,22 @@ mockServices.forEach(s => {
   mockLocations.forEach(loc => {
     addRoute(`/hire-workers/${s.slug}/${loc.slug}`);
   });
+});
+
+// 7. Karnataka B2B Programmatic Hierarchy
+addRoute('/karnataka');
+addRoute('/karnataka/guides/karnataka-minimum-wages-2026-contract-labour');
+addRoute('/karnataka/calculators/bulk-manpower-cost');
+
+B2B_SERVICES_TAXONOMY.forEach(svc => {
+  addRoute(`/karnataka/services/${svc.slug}`);
+  KARNATAKA_INDUSTRIAL_CLUSTERS.forEach(cluster => {
+    addRoute(`/karnataka/manpower/${svc.slug}-in-${cluster.slug}`);
+  });
+});
+
+KARNATAKA_INDUSTRIAL_CLUSTERS.forEach(cluster => {
+  addRoute(`/karnataka/locations/${cluster.slug}`);
 });
 
 export const PRERENDER_ROUTES = Array.from(routeSet);

@@ -15,6 +15,8 @@ import { mockRoles } from '../src/data/mock/roles.js';
 import { mockLocations } from '../src/data/mock/locations.js';
 import { mockServices } from '../src/data/mock/services.js';
 import { mockJobs } from '../src/data/mock/jobs.js';
+import { KARNATAKA_INDUSTRIAL_CLUSTERS } from '../src/data/karnatakaIndustrialClusters.js';
+import { B2B_SERVICES_TAXONOMY } from '../src/data/b2bServicesTaxonomy.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -86,6 +88,22 @@ function generateSitemaps() {
     mockLocations.forEach(loc => {
       buckets.b2b.push(toUrl(`/hire-workers/${s.slug}/${loc.slug}`));
     });
+  });
+
+  // 6. Karnataka B2B Programmatic Hierarchy
+  buckets.core.push(toUrl('/karnataka'));
+  buckets.core.push(toUrl('/karnataka/guides/karnataka-minimum-wages-2026-contract-labour'));
+  buckets.core.push(toUrl('/karnataka/calculators/bulk-manpower-cost'));
+
+  B2B_SERVICES_TAXONOMY.forEach(svc => {
+    buckets.b2b.push(toUrl(`/karnataka/services/${svc.slug}`));
+    KARNATAKA_INDUSTRIAL_CLUSTERS.forEach(cluster => {
+      buckets.b2b.push(toUrl(`/karnataka/manpower/${svc.slug}-in-${cluster.slug}`));
+    });
+  });
+
+  KARNATAKA_INDUSTRIAL_CLUSTERS.forEach(cluster => {
+    buckets.locations.push(toUrl(`/karnataka/locations/${cluster.slug}`));
   });
 
   const today = new Date().toISOString().split('T')[0];

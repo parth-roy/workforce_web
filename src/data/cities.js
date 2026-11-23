@@ -631,6 +631,18 @@ export const SUB_LOCALITIES = [
   { name: "Electronic City", slug: "electronic-city", state: "Karnataka", metro: "Bengaluru" },
   { name: "Marathahalli", slug: "marathahalli", state: "Karnataka", metro: "Bengaluru" },
   { name: "Bellandur", slug: "bellandur", state: "Karnataka", metro: "Bengaluru" },
+  { name: "Sarjapur Road", slug: "sarjapur-road", state: "Karnataka", metro: "Bengaluru" },
+  { name: "BTM Layout", slug: "btm-layout", state: "Karnataka", metro: "Bengaluru" },
+  { name: "JP Nagar", slug: "jp-nagar", state: "Karnataka", metro: "Bengaluru" },
+  { name: "Bannerghatta Road", slug: "bannerghatta-road", state: "Karnataka", metro: "Bengaluru" },
+  { name: "Yelahanka", slug: "yelahanka", state: "Karnataka", metro: "Bengaluru" },
+  { name: "Hebbal", slug: "hebbal", state: "Karnataka", metro: "Bengaluru" },
+  { name: "Malleshwaram", slug: "malleshwaram", state: "Karnataka", metro: "Bengaluru" },
+  { name: "Rajajinagar", slug: "rajajinagar", state: "Karnataka", metro: "Bengaluru" },
+  { name: "Kalyan Nagar", slug: "kalyan-nagar", state: "Karnataka", metro: "Bengaluru" },
+  { name: "Thanisandra", slug: "thanisandra", state: "Karnataka", metro: "Bengaluru" },
+  { name: "Banashankari", slug: "banashankari", state: "Karnataka", metro: "Bengaluru" },
+  { name: "Basavanagudi", slug: "basavanagudi", state: "Karnataka", metro: "Bengaluru" },
 
   // Chennai
   { name: "T Nagar", slug: "t-nagar", state: "Tamil Nadu", metro: "Chennai" },

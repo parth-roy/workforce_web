@@ -55,7 +55,12 @@ export default function Layout() {
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <span className="font-black text-2xl text-white">Metro Mitra</span>
-              <p className="mt-2 text-sm max-w-sm">Parther Technologies Pvt. Ltd.<br/>Barrackpore, West Bengal<br/>CIN: U60232WB2022PTC255655</p>
+              <p className="mt-2 text-sm max-w-md">
+                Parther Technologies Pvt. Ltd.<br/>
+                <strong className="text-slate-200">West Bengal Office:</strong> Barrackpore, North 24 Parganas, West Bengal - 700120<br/>
+                <strong className="text-slate-200">Karnataka Office:</strong> HSR Layout, Bengaluru, Karnataka - 560102<br/>
+                CIN: U60232WB2022PTC255655
+              </p>
             </div>
             <div className="md:text-right">
               <p className="text-sm">© 2026 Parther Technologies Pvt. Ltd.</p>

@@ -79,7 +79,7 @@ export default function Footer() {
             </div>
             
             <p className="text-xs text-slate-400 max-w-sm mb-6 leading-relaxed">
-              India's transparent on-demand gig workforce & local home services platform. Headquartered in <strong className="text-slate-300">Barrackpore, West Bengal</strong>. Connecting skilled professionals with residential, commercial, and industrial operations nationwide.
+              India's transparent on-demand gig workforce & local home services platform. Operating from <strong className="text-slate-300">West Bengal (Barrackpore)</strong> &amp; <strong className="text-slate-300">Karnataka (Bengaluru)</strong>. Connecting skilled professionals with residential, commercial, and industrial operations nationwide.
             </p>
 
             <div className="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 inline-block mb-6 shadow-sm">
@@ -161,11 +161,27 @@ export default function Footer() {
         </div>
 
         {/* Legal and Office Section */}
-        <div className="pt-8 border-t border-slate-800 text-xs text-slate-400 space-y-3">
+        <div className="pt-8 border-t border-slate-800 text-xs text-slate-400 space-y-4">
           <div>
-            <h4 className="text-slate-300 font-bold text-xs mb-1">Registered Office:</h4>
-            <p>&copy; 2026 Parther Technologies Private Limited (Metro Mitra)</p>
-            <p>1/2, Bhattacharjee Para, Barrackpore, North 24 Parganas, West Bengal 700120, India</p>
+            <h4 className="text-slate-200 font-bold text-xs mb-2">Our Offices — Parther Technologies Private Limited (Metro Mitra):</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">
+                  West Bengal Office (Registered HQ)
+                </span>
+                <p className="text-slate-300 leading-relaxed">
+                  1/2, Bhattacharjee Para, Barrackpore, North 24 Parganas, West Bengal - 700120, India
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-cyan-400 mb-1">
+                  Karnataka Office (Bengaluru)
+                </span>
+                <p className="text-slate-300 leading-relaxed">
+                  No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India
+                </p>
+              </div>
+            </div>
           </div>
           
           <div className="pt-2 border-t border-slate-800/50">

@@ -18,5 +18,9 @@ This document indexes MetroMitra's machine-readable knowledge bases for AI agent
 - **B2C Managed Task Booking (Urban Company Model):** `https://metromitra.com/services/[service]/hire`
 - **Blue-Collar Job Seeker Hub:** `https://metromitra.com/jobs`
 
+## Office Locations
+- **West Bengal Office (Registered HQ):** 1/2, Bhattacharjee Para, Barrackpore, North 24 Parganas, West Bengal - 700120, India
+- **Karnataka Office (Bengaluru Regional Office):** No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India
+
 ## Verified Enterprise Sourcing Assurance
 All manpower supplied via MetroMitra complies with state Minimum Wages Acts, CLRA licensing, EPF, ESIC, and e-Shram requirements with zero principal employer liability.

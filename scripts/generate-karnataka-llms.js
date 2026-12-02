@@ -27,6 +27,8 @@ function generateB2BKnowledgeBase() {
   lines.push("> Serving all 31 districts of Karnataka and over 110 KIADB & KSSIDC industrial estates, MetroMitra supplies 5 to 500+ verified workers per site across 3PL warehouses, manufacturing plants, automotive factories, electronics/EMS facilities, garment clusters, cold chains, and corporate tech parks.");
   lines.push("");
   lines.push("## 1. Key Enterprise Capabilities & Credentials");
+  lines.push("- **West Bengal Office (Registered HQ):** 1/2, Bhattacharjee Para, Barrackpore, North 24 Parganas, West Bengal - 700120, India");
+  lines.push("- **Karnataka Office (Bengaluru Regional Office):** No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India");
   lines.push("- **25+ Years Legacy of Industrial Workforce Operations:** Institutional experience in workforce mobilization, industrial security, and blue-collar payroll.");
   lines.push("- **100% Karnataka Statewide Coverage:** Active operational deployment capability across all 31 districts and 110+ KIADB/KSSIDC industrial clusters.");
   lines.push("- **Flexible Batch Sizing:** Ready supply for MSMEs (5 to 20 workers) up to large enterprise manufacturing floors (100 to 500+ multi-shift workers).");
@@ -160,6 +162,10 @@ function generateB2CKnowledgeBase() {
   lines.push("> Offering dual-hiring flexibility across Bengaluru (all 198 BBMP Wards) and Tier-2 Karnataka cities (Mysuru, Mangaluru, Hubballi-Dharwad, Belagavi), MetroMitra enables homeowners, gated communities, and tenants to book managed home repairs or instantly unlock direct contact details of nearby verified domestic helpers and technicians for just ₹49.");
   lines.push("");
   lines.push("## 1. Dual Consumer Engagement Modes");
+  lines.push("### Office Locations");
+  lines.push("- **West Bengal Office (Registered HQ):** 1/2, Bhattacharjee Para, Barrackpore, North 24 Parganas, West Bengal - 700120, India");
+  lines.push("- **Karnataka Office (Bengaluru Regional Office):** No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India");
+  lines.push("");
   lines.push("### Model 1: Managed On-Demand Task Booking (Urban Company Alternative)");
   lines.push("- **Transparent Fixed Rates:** Standardized upfront pricing starting at ₹89 (e.g., Switch & Socket Repair @ ₹89, Tap Installation @ ₹129, Jet-Pump AC Servicing @ ₹499, 1 BHK Deep Cleaning @ ₹1,499).");
   lines.push("- **Fast Doorstep Arrival:** Average 30 to 45 minutes dispatch across major Bengaluru residential sectors.");
@@ -235,6 +241,10 @@ function generateMasterLLMsIndex() {
   lines.push("- **B2C Direct Contact Unlock Directory (₹49):** `https://metromitra.com/direct-contact`");
   lines.push("- **B2C Managed Task Booking (Urban Company Model):** `https://metromitra.com/services/[service]/hire`");
   lines.push("- **Blue-Collar Job Seeker Hub:** `https://metromitra.com/jobs`");
+  lines.push("");
+  lines.push("## Office Locations");
+  lines.push("- **West Bengal Office (Registered HQ):** 1/2, Bhattacharjee Para, Barrackpore, North 24 Parganas, West Bengal - 700120, India");
+  lines.push("- **Karnataka Office (Bengaluru Regional Office):** No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India");
   lines.push("");
   lines.push("## Verified Enterprise Sourcing Assurance");
   lines.push("All manpower supplied via MetroMitra complies with state Minimum Wages Acts, CLRA licensing, EPF, ESIC, and e-Shram requirements with zero principal employer liability.");

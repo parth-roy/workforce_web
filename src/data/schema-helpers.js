@@ -11,6 +11,8 @@
  * 4. JobPosting is strictly for real public jobs.
  */
 
+import { METROMITRA_POSTAL_SCHEMAS } from '../config/offices'
+
 const BASE_URL = 'https://metromitra.com'
 const ORG_ID = `${BASE_URL}/#organization`
 const PARENT_ORG_ID = `${BASE_URL}/#parentOrganization`
@@ -34,13 +36,7 @@ export function createOrganizationSchema() {
       '@type': 'Organization',
       name: 'Parther Technologies Pvt. Ltd.',
       url: 'https://parthertech.com',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Barrackpore',
-        addressRegion: 'West Bengal',
-        postalCode: '700120',
-        addressCountry: 'IN'
-      }
+      address: METROMITRA_POSTAL_SCHEMAS
     },
     {
       '@id': ORG_ID,
@@ -69,13 +65,7 @@ export function createOrganizationSchema() {
         areaServed: 'IN',
         availableLanguage: ['English', 'Hindi', 'Bengali']
       },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Barrackpore',
-        addressRegion: 'West Bengal',
-        postalCode: '700120',
-        addressCountry: 'IN'
-      }
+      address: METROMITRA_POSTAL_SCHEMAS
     }
   ]
 }

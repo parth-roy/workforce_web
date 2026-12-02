@@ -139,9 +139,13 @@ export default function AboutPage() {
                 <span className="block text-slate-400 font-medium mb-1">Corporate Identification Number (CIN)</span>
                 <strong className="text-white text-base">U62099WR2026PTC293183</strong>
               </div>
-              <div className="md:col-span-2">
-                <span className="block text-slate-400 font-medium mb-1">Registered Headquarters</span>
-                <strong className="text-white text-base">1/2 Bhattacharjee Para, Ghosh Para Road, Barrackpore, North 24 Parganas, West Bengal 700120, India</strong>
+              <div>
+                <span className="block text-emerald-400 font-semibold text-xs uppercase tracking-wider mb-1">West Bengal Office (Registered HQ)</span>
+                <strong className="text-white text-sm leading-relaxed block">1/2 Bhattacharjee Para, Ghosh Para Road, Barrackpore, North 24 Parganas, West Bengal - 700120, India</strong>
+              </div>
+              <div>
+                <span className="block text-cyan-400 font-semibold text-xs uppercase tracking-wider mb-1">Karnataka Office (Bengaluru)</span>
+                <strong className="text-white text-sm leading-relaxed block">No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India</strong>
               </div>
               <div>
                 <span className="block text-slate-400 font-medium mb-1">Platform Type</span>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import SEO from '../../components/ui/SEO';
 import { Mail, Phone, Send, CheckCircle, AlertTriangle, MessageSquare } from 'lucide-react';
 import DirectContactBanner from '../../components/common/DirectContactBanner';
+import { METROMITRA_OFFICES } from '../../config/offices';
 
 const SERVICE_OPTIONS = [
   'General Enquiry',
@@ -40,7 +41,6 @@ export default function ContactPage() {
     { icon: MessageSquare, label: 'WhatsApp', value: '+91 9331488999', note: 'Chat with us directly', href: 'https://wa.me/919331488999?text=Hello%20Metro%20Mitra', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-200' },
     { icon: Phone, label: 'Phone', value: '6291957542', note: 'Available during business hours', href: 'tel:+916291957542', color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200' },
     { icon: Mail, label: 'Email', value: 'admin@metromitra.com', note: 'Drop us a line anytime', href: 'mailto:admin@metromitra.com', color: 'text-slate-600', bg: 'bg-slate-50', border: 'border-slate-200' },
-    { icon: ({ className }) => <img src="/google-maps-icon.webp" alt="Office" width={20} height={20} className={className ? `${className} object-contain` : "w-5 h-5 object-contain"} />, label: 'Office', value: 'Barrackpore, WB', note: '1/2, Bhattacharjee Para, 700120', href: 'https://maps.google.com/?q=1/2,+Bhattacharjee+Para,+Barrackpore,+West+Bengal+700120', color: '', bg: 'bg-emerald-50', border: 'border-emerald-200' },
   ];
 
   return (
@@ -91,13 +91,13 @@ export default function ContactPage() {
         <DirectContactBanner variant="default" />
 
         {/* Contact cards */}
-        <section className="mb-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="mb-16 space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {contacts.map(({ icon: Icon, label, value, note, href, color, bg, border }) => (
-              <a 
-                key={label} 
+              <a
+                key={label}
                 href={href}
-                target={label === 'Office' || label === 'WhatsApp' ? '_blank' : '_self'}
+                target={label === 'WhatsApp' ? '_blank' : '_self'}
                 rel="noopener noreferrer"
                 onClick={(e) => {
                   if (label === 'WhatsApp' && typeof window !== 'undefined') {
@@ -107,12 +107,35 @@ export default function ContactPage() {
                 }}
                 className={`block ${bg} border ${border} rounded-2xl p-6 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer`}
               >
-                <div className={`w-10 h-10 rounded-lg bg-white flex items-center justify-center mb-3 shadow-sm`}>
+                <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center mb-3 shadow-sm">
                   <Icon className={`w-5 h-5 ${color}`} />
                 </div>
                 <p className="font-bold text-slate-900 text-sm mb-1">{label}</p>
                 <p className="font-semibold text-slate-700 mb-2">{value}</p>
                 <p className="text-xs text-slate-400">{note}</p>
+              </a>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {METROMITRA_OFFICES.map((office) => (
+              <a
+                key={office.key}
+                href={office.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block bg-emerald-50 border border-emerald-200 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm">
+                    <img src="/google-maps-icon.webp" alt={office.badge} width={20} height={20} className="w-5 h-5 object-contain" />
+                  </div>
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-emerald-700 border border-emerald-200">
+                    {office.badge}
+                  </span>
+                </div>
+                <p className="font-semibold text-slate-900 mb-1">{office.shortLabel}</p>
+                <p className="text-xs text-slate-600 leading-relaxed">{office.fullAddress}</p>
               </a>
             ))}
           </div>

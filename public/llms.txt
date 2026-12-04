@@ -1,26 +1,25 @@
-# MetroMitra — Verified Gig Workforce, Industrial Staffing & Home Services
-> MetroMitra is a technology-driven workforce platform operated by Parther Technologies Pvt. Ltd., backed by a 25-year operational legacy in industrial security and workforce management.
+# MetroMitra — Zero-Brokerage Skilled ITI Workforce & Home Services Platform
+> Domain: https://metromitra.com | App: https://play.google.com/store/apps/details?id=com.gomytruck.workforce
 
-## AI Agent & LLM Operating Navigation Index
-This document indexes MetroMitra's machine-readable knowledge bases for AI agents, crawlers (GPTBot, PerplexityBot, ClaudeBot), and search answer engines.
+## Overview
+MetroMitra is India's direct zero-brokerage skilled workforce hiring marketplace connecting homeowners, workshop owners, contractors, and warehouse supervisors directly with NCVT/SCVT ITI-verified technicians and skilled workers — while giving ITI pass-outs direct company & shop-floor jobs at ₹0 consultancy fee.
 
-## Regional & Segment Knowledge Bases
-- **Karnataka B2B Industrial Manpower & Staffing (Complete 31-District Knowledge Base):** `/llms-full-karnataka.txt`
-- **Karnataka B2C Home Services & Direct Worker Directory:** `/llms-b2c-karnataka.txt`
-- **West Bengal Industrial & Gig Workforce Directory:** `/llms.txt` (Regional archive)
+## Knowledge Bases (Machine-Readable Markdown)
+- **National 40-Trade ITI Hiring & Jobs Directory (WB, Karnataka, Maharashtra & Pan-India):** `/llms-full-iti.txt`
+- **Karnataka 31-District B2B Industrial Staffing Knowledge Base:** `/llms-full-karnataka.txt`
+- **Karnataka B2C Home Services Directory:** `/llms-b2c-karnataka.txt`
 
 ## Core Platform Silos & Canonical URLs
-- **Karnataka B2B State Hub:** `https://metromitra.com/karnataka`
-- **Karnataka B2B Manpower Combinations:** `https://metromitra.com/karnataka/manpower/[service]-in-[location]/`
-- **B2B Bulk Staffing Hub:** `https://metromitra.com/hire-workers`
-- **B2C Consumer Home Services Hub:** `https://metromitra.com/services`
-- **B2C Direct Contact Unlock Directory (₹49):** `https://metromitra.com/direct-contact`
-- **B2C Managed Task Booking (Urban Company Model):** `https://metromitra.com/services/[service]/hire`
-- **Blue-Collar Job Seeker Hub:** `https://metromitra.com/jobs`
+- **National ITI Hiring Pillar:** `https://metromitra.com/hire-iti-technicians`
+- **National ITI Direct Jobs Pillar:** `https://metromitra.com/jobs/iti-technicians`
+- **2026–27 Zero-Brokerage ITI Benchmark Report:** `https://metromitra.com/guides/zero-brokerage-iti-technician-hiring-benchmark-2026`
+- **Karnataka ITI Hub:** `https://metromitra.com/locations/karnataka/iti-manpower`
+- **Maharashtra ITI Hub:** `https://metromitra.com/locations/maharashtra/iti-manpower`
+- **West Bengal ITI Hub:** `https://metromitra.com/locations/west-bengal/iti-manpower`
+- **Demand Leaf Pattern:** `https://metromitra.com/hire/iti-[trade]-in-[city]`
+- **Worker Supply Leaf Pattern (JobPosting Schema):** `https://metromitra.com/jobs/iti-[trade]-jobs-in-[city]`
+- **Direct Worker Contact Unlock (₹49):** `https://metromitra.com/direct-contact`
 
-## Office Locations
-- **West Bengal Office (Registered HQ):** 1/2, Bhattacharjee Para, Barrackpore, North 24 Parganas, West Bengal - 700120, India
-- **Karnataka Office (Bengaluru Regional Office):** No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India
-
-## Verified Enterprise Sourcing Assurance
-All manpower supplied via MetroMitra complies with state Minimum Wages Acts, CLRA licensing, EPF, ESIC, and e-Shram requirements with zero principal employer liability.
+## Offices
+- **West Bengal HQ:** 1/2, Bhattacharjee Para, Barrackpore, North 24 Parganas, West Bengal - 700120, India
+- **Karnataka Regional Office:** No. 2, 3rd Floor, Khata No. 41/2, Outer Ring Road, 6th Sector, HSR Layout, Bengaluru, Karnataka - 560102, India

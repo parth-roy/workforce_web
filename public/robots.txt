@@ -4,6 +4,7 @@ Allow: /
 Disallow: /*?q=
 Disallow: /*?filter=
 Disallow: /*?sort=
+Disallow: /*?utm_
 Disallow: /company/dashboard/
 Disallow: /company/requests/
 Disallow: /contractor/dashboard/
@@ -32,3 +33,4 @@ Allow: /
 
 # Canonical Sitemap Index
 Sitemap: https://metromitra.com/sitemap.xml
+Sitemap: https://metromitra.com/sitemap_index.xml

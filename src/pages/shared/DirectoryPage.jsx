@@ -122,6 +122,58 @@ export default function DirectoryPage() {
             />
           </div>
 
+          {/* ITI Skilled Workforce Priority State & Hub Directory (Zero Orphan Crawl Graph) */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-12">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+                  ITI Skilled Workforce State Hubs & Benchmark Directory
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600">
+                  Direct zero-brokerage hiring and job openings across 40 NCVT/SCVT &amp; PM-SETU trades.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs font-bold">
+                <Link to="/hire-iti-technicians" className="px-3.5 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700">
+                  Hire ITI Technicians
+                </Link>
+                <Link to="/jobs/iti-technicians" className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">
+                  Direct ITI Jobs
+                </Link>
+                <Link to="/guides/zero-brokerage-iti-technician-hiring-benchmark-2026" className="px-3.5 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800">
+                  2026–27 Benchmark Report
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-xs font-bold">
+              {[
+                { name: 'Karnataka ITI', slug: 'karnataka', badge: 'Priority' },
+                { name: 'Maharashtra ITI', slug: 'maharashtra', badge: 'Priority' },
+                { name: 'West Bengal ITI', slug: 'west-bengal', badge: 'Priority' },
+                { name: 'Gujarat ITI', slug: 'gujarat' },
+                { name: 'Tamil Nadu ITI', slug: 'tamil-nadu' },
+                { name: 'Delhi NCR ITI', slug: 'delhi-ncr' },
+                { name: 'Telangana & AP ITI', slug: 'telangana-andhra-pradesh' },
+                { name: 'Rajasthan ITI', slug: 'rajasthan' },
+                { name: 'Odisha ITI', slug: 'odisha' },
+                { name: 'Jharkhand ITI', slug: 'jharkhand' },
+                { name: 'Madhya Pradesh ITI', slug: 'madhya-pradesh' },
+                { name: 'Punjab & HP ITI', slug: 'punjab-himachal' },
+                { name: 'Kerala ITI', slug: 'kerala' },
+                { name: 'Assam & NE ITI', slug: 'assam' },
+              ].map((st) => (
+                <Link
+                  key={st.slug}
+                  to={`/locations/${st.slug}/iti-manpower`}
+                  className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-800 hover:text-blue-700 transition-colors flex flex-col justify-between"
+                >
+                  <span>{st.name}</span>
+                  {st.badge && <span className="text-[10px] text-emerald-700 uppercase mt-0.5">{st.badge}</span>}
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* States Masonry Layout */}
           {sortedStates.length === 0 ? (
             <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-md mx-auto my-12 shadow-sm">

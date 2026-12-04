@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node -e \"const fs=require('fs');['dist','dist-ssr'].forEach(d=>{try{fs.rmSync(d,{recursive:true,force:true})}catch(e){}})\" && node scripts/generate-karnataka-llms.js && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/generate-sitemap.js && node --max-old-space-size=4096 scripts/prerender.js && node scripts/validate-prerender.js",
-    "generate:llms": "node scripts/generate-karnataka-llms.js",
+    "build": "node -e \"const fs=require('fs');['dist','dist-ssr'].forEach(d=>{try{fs.rmSync(d,{recursive:true,force:true})}catch(e){}})\" && node scripts/generate-karnataka-llms.js && node scripts/generate-iti-llms.js && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/generate-sitemap.js && node --max-old-space-size=4096 scripts/prerender.js && node scripts/validate-prerender.js",
+    "generate:llms": "node scripts/generate-karnataka-llms.js && node scripts/generate-iti-llms.js",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr",
     "generate:sitemap": "node scripts/generate-sitemap.js",

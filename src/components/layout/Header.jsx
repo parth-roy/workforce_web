@@ -7,15 +7,17 @@ import { useCity } from '../../context/CityContext';
 import CitySelectorModal from '../common/CitySelectorModal';
 import { useNavigate } from 'react-router-dom';
 import { lockScroll, unlockScroll } from '../../utils/scrollLock';
+import { resolveActiveLocation } from '../../utils/activeLocationHelper';
 
 export default function Header() {
   const { cart, orders, setIsCartOpen, clearAllData } = useUCCart();
   const { currentCity, isCityModalOpen, setIsCityModalOpen } = useCity();
+  const location = useLocation();
+  const effectiveCity = resolveActiveLocation(location.pathname, currentCity);
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileAcc, setMobileAcc] = useState({});
-  const location = useLocation();
   const { user, openAuthModal, logout, isWorker: authIsWorker, role } = useAuth();
   const navigate = useNavigate();
 
@@ -37,7 +39,8 @@ export default function Header() {
       href: '/jobs',
       dropdown: [
         { label: 'All Jobs', href: '/jobs' },
-        { label: `Jobs in ${currentCity?.name || 'Local Area'}`, href: `/jobs/location/${currentCity?.slug || 'kolkata'}` },
+        { label: 'Direct ITI Jobs (₹0 Fee)', href: '/jobs/iti-technicians' },
+        { label: `Jobs in ${effectiveCity?.name || 'Local Area'}`, href: `/jobs/location/${effectiveCity?.slug || 'kolkata'}` },
         { label: 'How It Works', href: '/workers/how-it-works' },
         { label: 'Join as Worker', href: '/join-as-worker' },
       ]
@@ -47,6 +50,7 @@ export default function Header() {
       href: '/services',
       dropdown: [
         { label: 'All Services', href: '/services' },
+        { label: 'Hire ITI Technicians', href: '/hire-iti-technicians' },
         { label: 'Service Categories', href: '/services/categories' },
         { label: 'Hire Workers (B2B)', href: '/hire-workers' },
         { label: 'How Hiring Works', href: '/services/how-it-works' },
@@ -54,7 +58,7 @@ export default function Header() {
     },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
-  ], [currentCity]);
+  ], [effectiveCity]);
 
   // Lock background body scroll when mobile navigation drawer is open
   useEffect(() => {
@@ -143,7 +147,7 @@ export default function Header() {
             aria-label="Change current city"
           >
             <img src="/google-maps-icon.webp" alt="Location" width={14} height={14} className="w-3.5 h-3.5 object-contain shrink-0" />
-            <span className="max-w-[120px] truncate">{currentCity?.name || "Kolkata"}</span>
+            <span className="max-w-[120px] truncate">{effectiveCity?.name || "Kolkata"}</span>
             <ChevronDown size={11} className="text-emerald-700 shrink-0" />
           </button>
         </div>
@@ -558,7 +562,7 @@ export default function Header() {
               >
                 <div className="flex items-center gap-2">
                   <img src="/google-maps-icon.webp" alt="City" width={16} height={16} className="w-4 h-4 object-contain shrink-0" />
-                  <span>Active City: <strong className="text-emerald-700 font-extrabold">{currentCity?.name || "Kolkata"}</strong></span>
+                  <span>Active City: <strong className="text-emerald-700 font-extrabold">{effectiveCity?.name || "Kolkata"}</strong></span>
                 </div>
                 <span className="text-emerald-700 underline text-xs font-semibold">Change</span>
               </button>

@@ -1,15 +1,15 @@
 /**
  * scripts/generate-sitemap.js
  * ─────────────────────────────────────────────────────────────────────────────
- * METRO MITRA — Segmented Programmatic Sitemap & Robots Generator
- * Scales to 25,000+ URLs with < 5,000 URLs per segment file
+ * METRO MITRA — Segmented & Regional Sharded XML Sitemap + Robots Generator
+ * Scales to 25,000+ URLs with < 5,000 URLs per shard file.
+ * Includes dedicated regional ITI shards in /public/sitemaps/*.xml
  */
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-// Route Manifest
 import { CORE_ROUTES } from '../src/route-manifest.js';
 import { mockRoles } from '../src/data/mock/roles.js';
 import { mockLocations } from '../src/data/mock/locations.js';
@@ -17,14 +17,18 @@ import { mockServices } from '../src/data/mock/services.js';
 import { mockJobs } from '../src/data/mock/jobs.js';
 import { KARNATAKA_INDUSTRIAL_CLUSTERS } from '../src/data/karnatakaIndustrialClusters.js';
 import { B2B_SERVICES_TAXONOMY } from '../src/data/b2bServicesTaxonomy.js';
+import { ITI_TRADES } from '../src/data/itiTrades.js';
+import { ITI_INDUSTRIAL_CLUSTERS } from '../src/data/itiIndustrialClusters.js';
+import { STATE_WAGES_REGISTRY } from '../src/data/stateWagesRegistry.js';
+import { isRouteInActiveWave } from '../src/config/rolloutWave.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const BASE_URL = 'https://metromitra.com';
 
-function toUrl(path) {
-  if (!path) return null;
-  const cleanPath = path === '/' ? '' : path.replace(/\/$/, '');
+function toUrl(p) {
+  if (!p) return null;
+  const cleanPath = p === '/' ? '' : p.replace(/\/$/, '');
   return `${BASE_URL}${cleanPath}`;
 }
 
@@ -36,11 +40,35 @@ function chunkArray(array, size) {
   return chunks;
 }
 
+function writeUrlsetXml(filePath, urls, today) {
+  let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+  xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+  urls.forEach(u => {
+    xml += `  <url>\n    <loc>${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n`;
+  });
+  xml += `</urlset>`;
+  fs.writeFileSync(filePath, xml);
+}
+
+function copyDirRecursive(src, dest) {
+  if (!fs.existsSync(src)) return;
+  if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const srcPath = path.join(src, entry.name);
+    const destPath = path.join(dest, entry.name);
+    if (entry.isDirectory()) {
+      copyDirRecursive(srcPath, destPath);
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
+  }
+}
+
 function generateSitemaps() {
   const publicDir = path.join(__dirname, '../public');
-  if (!fs.existsSync(publicDir)) {
-    fs.mkdirSync(publicDir, { recursive: true });
-  }
+  const shardsDir = path.join(publicDir, 'sitemaps');
+  if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
+  if (!fs.existsSync(shardsDir)) fs.mkdirSync(shardsDir, { recursive: true });
 
   const buckets = {
     core: [],
@@ -48,6 +76,19 @@ function generateSitemaps() {
     services: [],
     jobs: [],
     b2b: []
+  };
+
+  // Dedicated Regional & ITI Sitemap Shards (/sitemaps/*.xml)
+  const itiShards = {
+    'core-pillars': [],
+    'wb-pages': [],
+    'ka-pages': [],
+    'mh-pages': [],
+    'pan-india-north': [],
+    'pan-india-west': [],
+    'pan-india-south': [],
+    'pan-india-east': [],
+    'mmt-active-iti-jobs': [],
   };
 
   // 1. Core Evergreen
@@ -69,31 +110,34 @@ function generateSitemaps() {
     buckets.locations.push(toUrl(`/jobs/location/${loc.slug}`));
   });
 
-  // 3. Matrix: B2C Services × Locations
+  // 3. Matrix: B2C Services x Locations
   mockServices.forEach(s => {
     mockLocations.forEach(loc => {
       buckets.services.push(toUrl(`/services/${s.slug}/${loc.slug}`));
     });
   });
 
-  // 4. Matrix: Worker Jobs × Locations
+  // 4. Matrix: Worker Jobs x Locations
   mockRoles.forEach(r => {
     mockLocations.forEach(loc => {
       buckets.jobs.push(toUrl(`/jobs/${r.slug}/${loc.slug}`));
     });
   });
 
-  // 5. Matrix: B2B Manpower × Locations
+  // 5. Matrix: B2B Manpower x Locations
   mockServices.forEach(s => {
     mockLocations.forEach(loc => {
       buckets.b2b.push(toUrl(`/hire-workers/${s.slug}/${loc.slug}`));
     });
   });
 
-  // 6. Karnataka B2B Programmatic Hierarchy
+  // 6. Karnataka B2B Legacy Hierarchy
   buckets.core.push(toUrl('/karnataka'));
   buckets.core.push(toUrl('/karnataka/guides/karnataka-minimum-wages-2026-contract-labour'));
   buckets.core.push(toUrl('/karnataka/calculators/bulk-manpower-cost'));
+  itiShards['ka-pages'].push(toUrl('/karnataka'));
+  itiShards['ka-pages'].push(toUrl('/karnataka/guides/karnataka-minimum-wages-2026-contract-labour'));
+  itiShards['ka-pages'].push(toUrl('/karnataka/calculators/bulk-manpower-cost'));
 
   B2B_SERVICES_TAXONOMY.forEach(svc => {
     buckets.b2b.push(toUrl(`/karnataka/services/${svc.slug}`));
@@ -106,11 +150,57 @@ function generateSitemaps() {
     buckets.locations.push(toUrl(`/karnataka/locations/${cluster.slug}`));
   });
 
+  // 7. New MMT ITI Lead Machine Dedicated Shards (/sitemaps/*.xml)
+  itiShards['core-pillars'].push(toUrl('/hire-iti-technicians'));
+  itiShards['core-pillars'].push(toUrl('/jobs/iti-technicians'));
+  itiShards['core-pillars'].push(toUrl('/guides/zero-brokerage-iti-technician-hiring-benchmark-2026'));
+
+  Object.values(STATE_WAGES_REGISTRY).forEach(st => {
+    const stateHubUrl = toUrl(`/locations/${st.stateSlug}/iti-manpower`);
+    itiShards['core-pillars'].push(stateHubUrl);
+    if (st.stateSlug === 'west-bengal') itiShards['wb-pages'].push(stateHubUrl);
+    else if (st.stateSlug === 'karnataka') itiShards['ka-pages'].push(stateHubUrl);
+    else if (st.stateSlug === 'maharashtra') itiShards['mh-pages'].push(stateHubUrl);
+    else itiShards[`pan-india-${st.regionZone}`]?.push(stateHubUrl);
+  });
+
+  ITI_TRADES.forEach(trade => {
+    const hireHubUrl = toUrl(`/hire/${trade.urlTradeSlug}`);
+    const jobHubUrl = toUrl(`/jobs/${trade.urlTradeSlug}`);
+    itiShards['core-pillars'].push(hireHubUrl);
+    itiShards['mmt-active-iti-jobs'].push(jobHubUrl);
+
+    ITI_INDUSTRIAL_CLUSTERS.forEach(cluster => {
+      if (!isRouteInActiveWave(trade.rank, cluster)) return;
+
+      const hireComboUrl = toUrl(`/hire/${trade.urlTradeSlug}-in-${cluster.slug}`);
+      const jobComboUrl = toUrl(`/jobs/${trade.urlTradeSlug}-jobs-in-${cluster.slug}`);
+
+      // Put every JobPosting URL in dedicated Google Indexing API shard
+      itiShards['mmt-active-iti-jobs'].push(jobComboUrl);
+
+      // Route demand (and state pages) into geographic shards
+      if (cluster.stateSlug === 'west-bengal') {
+        itiShards['wb-pages'].push(hireComboUrl);
+      } else if (cluster.stateSlug === 'karnataka') {
+        itiShards['ka-pages'].push(hireComboUrl);
+      } else if (cluster.stateSlug === 'maharashtra') {
+        itiShards['mh-pages'].push(hireComboUrl);
+      } else {
+        const zoneShard = `pan-india-${cluster.regionZone}`;
+        if (itiShards[zoneShard]) {
+          itiShards[zoneShard].push(hireComboUrl);
+        }
+      }
+    });
+  });
+
   const today = new Date().toISOString().split('T')[0];
   const CHUNK_SIZE = 5000;
-  const sitemapFiles = [];
+  const sitemapRelPaths = [];
   let grandTotal = 0;
 
+  // Write root buckets
   for (const [category, rawUrls] of Object.entries(buckets)) {
     const urls = [...new Set(rawUrls.filter(Boolean))];
     if (urls.length === 0) continue;
@@ -120,51 +210,51 @@ function generateSitemaps() {
       const filename = chunks.length > 1
         ? `sitemap-${category}-${index + 1}.xml`
         : `sitemap-${category}.xml`;
-
-      let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-      xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-      chunk.forEach(u => {
-        xml += `  <url>\n    <loc>${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n`;
-      });
-      xml += `</urlset>`;
-
-      fs.writeFileSync(path.join(publicDir, filename), xml);
+      writeUrlsetXml(path.join(publicDir, filename), chunk, today);
       console.log(`✅ ${filename} generated with ${chunk.length} URLs`);
-      sitemapFiles.push(filename);
+      sitemapRelPaths.push(filename);
       grandTotal += chunk.length;
     });
   }
 
-  // Master Sitemap Index
+  // Write dedicated /sitemaps/*.xml shards (capped cleanly at 5,000 per file)
+  for (const [shardName, rawUrls] of Object.entries(itiShards)) {
+    const urls = [...new Set(rawUrls.filter(Boolean))];
+    if (urls.length === 0) continue;
+
+    const chunks = chunkArray(urls, CHUNK_SIZE);
+    chunks.forEach((chunk, index) => {
+      const filename = chunks.length > 1
+        ? `${shardName}-${index + 1}.xml`
+        : `${shardName}.xml`;
+      const relPath = `sitemaps/${filename}`;
+      writeUrlsetXml(path.join(shardsDir, filename), chunk, today);
+      console.log(`✅ ${relPath} generated with ${chunk.length} URLs`);
+      sitemapRelPaths.push(relPath);
+      grandTotal += chunk.length;
+    });
+  }
+
+  // Master Sitemap Index (both /sitemap.xml and /sitemap_index.xml)
   let indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   indexXml += `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-  sitemapFiles.forEach(file => {
-    indexXml += `  <sitemap>\n    <loc>${BASE_URL}/${file}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>\n`;
+  sitemapRelPaths.forEach(relPath => {
+    indexXml += `  <sitemap>\n    <loc>${BASE_URL}/${relPath}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>\n`;
   });
   indexXml += `</sitemapindex>`;
 
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), indexXml);
-  console.log(`\n🎉 sitemap.xml generated with ${sitemapFiles.length} segmented sitemaps and ${grandTotal} total URLs!\n`);
+  fs.writeFileSync(path.join(publicDir, 'sitemap_index.xml'), indexXml);
+  console.log(`\n🎉 sitemap.xml & sitemap_index.xml generated with ${sitemapRelPaths.length} sitemaps and ${grandTotal} total URL entries!\n`);
 
-  // Sync to dist/ if it exists so web server and validation gate find them immediately
-  const distDir = path.join(__dirname, '../dist');
-  if (fs.existsSync(distDir)) {
-    for (const file of [...sitemapFiles, 'sitemap.xml', 'robots.txt']) {
-      const srcFile = path.join(publicDir, file);
-      if (fs.existsSync(srcFile)) {
-        fs.copyFileSync(srcFile, path.join(distDir, file));
-      }
-    }
-    console.log(`✅ All sitemaps and robots.txt synced to dist/`);
-  }
-
-  // Robots.txt
+  // Robots.txt (Strict Parameter Hygiene & Crawl Trap Prevention)
   const robotsTxt = `# METRO MITRA — Crawler & Generative Engine Policy
 User-agent: *
 Allow: /
 Disallow: /*?q=
 Disallow: /*?filter=
 Disallow: /*?sort=
+Disallow: /*?utm_
 Disallow: /company/dashboard/
 Disallow: /company/requests/
 Disallow: /contractor/dashboard/
@@ -193,10 +283,27 @@ Allow: /
 
 # Canonical Sitemap Index
 Sitemap: ${BASE_URL}/sitemap.xml
+Sitemap: ${BASE_URL}/sitemap_index.xml
 `;
 
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt);
   console.log(`✅ robots.txt generated successfully.\n`);
+
+  // Sync to dist/ if it exists so validate-prerender.js sees everything
+  const distDir = path.join(__dirname, '../dist');
+  if (fs.existsSync(distDir)) {
+    for (const relPath of sitemapRelPaths) {
+      if (!relPath.includes('/')) {
+        const srcFile = path.join(publicDir, relPath);
+        if (fs.existsSync(srcFile)) fs.copyFileSync(srcFile, path.join(distDir, relPath));
+      }
+    }
+    copyDirRecursive(shardsDir, path.join(distDir, 'sitemaps'));
+    fs.copyFileSync(path.join(publicDir, 'sitemap.xml'), path.join(distDir, 'sitemap.xml'));
+    fs.copyFileSync(path.join(publicDir, 'sitemap_index.xml'), path.join(distDir, 'sitemap_index.xml'));
+    fs.copyFileSync(path.join(publicDir, 'robots.txt'), path.join(distDir, 'robots.txt'));
+    console.log(`✅ All sitemaps, shards, and robots.txt synced to dist/`);
+  }
 }
 
 generateSitemaps();

@@ -1,8 +1,12 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { APP_DOWNLOAD_URL } from '../../config/constants.js';
 import PlayStoreIcon from '../ui/PlayStoreIcon.jsx';
 import { mockLocations } from '../../data/mock/locations.js';
+import { ITI_INDUSTRIAL_CLUSTERS } from '../../data/itiIndustrialClusters.js';
+import { ITI_TRADES } from '../../data/itiTrades.js';
+import { useCity } from '../../context/CityContext.jsx';
+import { resolveActiveLocation } from '../../utils/activeLocationHelper.js';
 
 const Facebook = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>;
 const Twitter = ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 4.01c-1 .49-1.98.68-3 .99-1.12-1.27-2.74-2.06-4.5-2-3.26.11-5.83 2.72-5.96 5.96-.06.25-.09.52-.09.78C5.07 9.4 2.65 7.18 1 5c-.77 1.33-.29 3.09 1 4.01-1.07-.05-1.92-.37-2.5-.78v.1c0 2.21 1.5 4.14 3.75 4.64-.67.22-1.35.25-2.05.08.6 1.83 2.45 3.07 4.5 3.12-2.14 1.74-4.8 2.5-7.5 2.12 2.28 1.48 4.88 2.22 7.5 2.22 8.76 0 13.91-7.23 13.91-13.91 0-.25-.01-.49-.03-.73 1.05-.75 1.94-1.63 2.63-2.67z"></path></svg>;
@@ -24,6 +28,7 @@ const FOOTER_COLUMNS = [
     title: 'For Workers',
     links: [
       { label: 'Browse Jobs & Roles', href: '/jobs' },
+      { label: 'Direct ITI Jobs (₹0 Fee)', href: '/jobs/iti-technicians' },
       { label: 'Join as a Worker', href: '/join-as-worker' },
       { label: 'How It Works (Workers)', href: '/workers/how-it-works' },
       { label: 'Worker FAQ', href: '/workers/faq' },
@@ -33,13 +38,14 @@ const FOOTER_COLUMNS = [
     title: 'For Hirers & Business',
     links: [
       { label: 'Book Home Services', href: '/services' },
+      { label: 'Hire ITI Technicians', href: '/hire-iti-technicians' },
       { label: 'Service Categories', href: '/services/categories' },
-      { label: 'How Hiring Works', href: '/services/how-it-works' },
-      { label: 'Hirer FAQ', href: '/services/faq' },
       { label: 'Direct Worker Numbers · ₹49', href: '/direct-contact' },
       { label: 'Hire Bulk Workforce (B2B)', href: '/hire-workers' },
-      { label: 'For Contractors', href: '/for-contractors' },
-      { label: 'For Companies', href: '/for-companies' },
+      { label: 'Karnataka ITI Hub', href: '/locations/karnataka/iti-manpower' },
+      { label: 'Maharashtra ITI Hub', href: '/locations/maharashtra/iti-manpower' },
+      { label: 'West Bengal ITI Hub', href: '/locations/west-bengal/iti-manpower' },
+      { label: '2026–27 ITI Benchmark Report', href: '/guides/zero-brokerage-iti-technician-hiring-benchmark-2026' },
     ],
   }
 ];
@@ -63,6 +69,86 @@ const POPULAR_SEARCHES = [
 ];
 
 export default function Footer() {
+  const location = useLocation();
+  const { currentCity } = useCity();
+  const activeLoc = resolveActiveLocation(location.pathname, currentCity);
+
+  // Dynamically tailor Popular Searches & Coverage Hubs to the active state/region
+  // so visitors on Delhi, Maharashtra, Karnataka, Gujarat, or TN pages never see unrelated regional towns.
+  const { dynamicPopularSearches, dynamicHubs, hubsHeading } = useMemo(() => {
+    const isScopedState = activeLoc.isExplicitLocation && activeLoc.stateSlug;
+    if (!isScopedState) {
+      return {
+        dynamicPopularSearches: POPULAR_SEARCHES,
+        dynamicHubs: mockLocations.slice(0, 20).map((loc) => ({
+          name: loc.name,
+          state: loc.state,
+          slug: loc.slug,
+          to: `/jobs/location/${loc.slug}`,
+        })),
+        hubsHeading: 'Major Operational Hubs & Coverage',
+      };
+    }
+
+    const sameStateClusters = ITI_INDUSTRIAL_CLUSTERS.filter(
+      (c) => c.stateSlug === activeLoc.stateSlug
+    );
+    const sameRegionClusters = ITI_INDUSTRIAL_CLUSTERS.filter(
+      (c) => c.stateSlug !== activeLoc.stateSlug && c.regionZone === activeLoc.regionZone
+    );
+    const MAJOR_METROS = new Set([
+      'gurugram-manesar', 'noida-greater-noida', 'mumbai', 'pune',
+      'bengaluru', 'kolkata', 'chennai-sriperumbudur', 'hyderabad', 'ahmedabad-sanand'
+    ]);
+    const nationalTier1Clusters = ITI_INDUSTRIAL_CLUSTERS.filter(
+      (c) =>
+        c.stateSlug !== activeLoc.stateSlug &&
+        c.regionZone !== activeLoc.regionZone &&
+        MAJOR_METROS.has(c.slug)
+    );
+
+    const combinedClusters = [
+      ...sameStateClusters,
+      ...sameRegionClusters,
+      ...nationalTier1Clusters,
+    ].slice(0, 15);
+
+    const primaryCluster =
+      sameStateClusters.find((c) => c.slug === activeLoc.slug) ||
+      sameStateClusters[0] ||
+      ITI_INDUSTRIAL_CLUSTERS[0];
+
+    const searches = [
+      ...ITI_TRADES.slice(0, 6).map((t) => ({
+        label: `Hire ${t.shortName} in ${primaryCluster.name}`,
+        to: `/hire/${t.urlTradeSlug}-in-${primaryCluster.slug}`,
+      })),
+      ...ITI_TRADES.slice(0, 4).map((t) => ({
+        label: `${t.shortName} Jobs in ${primaryCluster.name}`,
+        to: `/jobs/${t.urlTradeSlug}-jobs-in-${primaryCluster.slug}`,
+      })),
+      {
+        label: `${activeLoc.state} ITI Hub`,
+        to: `/locations/${activeLoc.stateSlug}/iti-manpower`,
+      },
+      {
+        label: '2026–27 ITI Hiring Benchmark',
+        to: '/guides/zero-brokerage-iti-technician-hiring-benchmark-2026',
+      },
+    ];
+
+    return {
+      dynamicPopularSearches: searches,
+      dynamicHubs: combinedClusters.map((c) => ({
+        name: c.name,
+        state: c.state,
+        slug: c.slug,
+        to: `/hire/iti-electrician-in-${c.slug}`,
+      })),
+      hubsHeading: `${activeLoc.state} & Nearby Industrial Hubs`,
+    };
+  }, [activeLoc]);
+
   return (
     <footer className="bg-slate-950 text-slate-300 pt-16 pb-10 border-t border-slate-800/80 font-sans">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -118,9 +204,11 @@ export default function Footer() {
 
         {/* Popular Searches Section */}
         <div className="pt-8 pb-6 border-t border-slate-800/80">
-          <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4">Popular Workforce Searches</h4>
+          <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4">
+            {activeLoc.isExplicitLocation ? `Popular ITI & Workforce Searches in ${activeLoc.state}` : 'Popular Workforce Searches'}
+          </h4>
           <div className="flex flex-wrap gap-2">
-            {POPULAR_SEARCHES.map((item, i) => (
+            {dynamicPopularSearches.map((item, i) => (
               <Link
                 key={i}
                 to={item.to}
@@ -136,7 +224,7 @@ export default function Footer() {
         <div className="pt-8 pb-10 border-t border-slate-800/80 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h4 className="text-white font-bold text-xs uppercase tracking-wider">
-              Major Operational Hubs &amp; Coverage
+              {hubsHeading}
             </h4>
             <Link
               to="/directory"
@@ -147,11 +235,11 @@ export default function Footer() {
             </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5 text-left">
-            {mockLocations.slice(0, 20).map((loc) => (
+            {dynamicHubs.map((loc) => (
               <Link
                 key={loc.slug}
-                to={`/jobs/location/${loc.slug}`}
-                title={`Workforce & Home Services in ${loc.name}, ${loc.state}`}
+                to={loc.to}
+                title={`Workforce & ITI Services in ${loc.name}, ${loc.state}`}
                 className="text-slate-400 hover:text-emerald-400 transition-colors text-xs py-1 px-2 rounded hover:bg-slate-800/50 truncate font-medium"
               >
                 {loc.name}

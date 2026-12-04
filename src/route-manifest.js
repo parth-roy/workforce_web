@@ -11,6 +11,10 @@ import { mockLocations } from './data/mock/locations.js';
 import { mockJobs } from './data/mock/jobs.js';
 import { KARNATAKA_INDUSTRIAL_CLUSTERS } from './data/karnatakaIndustrialClusters.js';
 import { B2B_SERVICES_TAXONOMY } from './data/b2bServicesTaxonomy.js';
+import { ITI_TRADES } from './data/itiTrades.js';
+import { ITI_INDUSTRIAL_CLUSTERS } from './data/itiIndustrialClusters.js';
+import { STATE_WAGES_REGISTRY } from './data/stateWagesRegistry.js';
+import { isRouteInActiveWave } from './config/rolloutWave.js';
 
 export const CORE_ROUTES = [
   '/',
@@ -98,6 +102,26 @@ B2B_SERVICES_TAXONOMY.forEach(svc => {
 
 KARNATAKA_INDUSTRIAL_CLUSTERS.forEach(cluster => {
   addRoute(`/karnataka/locations/${cluster.slug}`);
+});
+
+// 8. MMT ITI Skilled Workforce SEO, GEO & Lead Machine Routes (Controlled Wave Rollout)
+addRoute('/hire-iti-technicians');
+addRoute('/jobs/iti-technicians');
+addRoute('/guides/zero-brokerage-iti-technician-hiring-benchmark-2026');
+
+Object.keys(STATE_WAGES_REGISTRY).forEach(stateSlug => {
+  addRoute(`/locations/${stateSlug}/iti-manpower`);
+});
+
+ITI_TRADES.forEach(trade => {
+  addRoute(`/hire/${trade.urlTradeSlug}`);
+  addRoute(`/jobs/${trade.urlTradeSlug}`);
+  ITI_INDUSTRIAL_CLUSTERS.forEach(cluster => {
+    if (isRouteInActiveWave(trade.rank, cluster)) {
+      addRoute(`/hire/${trade.urlTradeSlug}-in-${cluster.slug}`);
+      addRoute(`/jobs/${trade.urlTradeSlug}-jobs-in-${cluster.slug}`);
+    }
+  });
 });
 
 export const PRERENDER_ROUTES = Array.from(routeSet);

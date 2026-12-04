@@ -15,15 +15,32 @@ const attribute = (html, selectorPattern, name) => {
 
 console.log(`🔍 Validating ${INDEXABLE_ROUTES.length} routes in dist/...`);
 
-// Sample validation: if thousands of routes, validate sample + all core
+// Sample validation: if thousands of routes, validate sample + all core + ITI Lead Machine routes
 const coreRoutes = INDEXABLE_ROUTES.slice(0, 100);
+const itiCoreRoutes = [
+  '/hire-iti-technicians',
+  '/jobs/iti-technicians',
+  '/guides/zero-brokerage-iti-technician-hiring-benchmark-2026',
+  ...INDEXABLE_ROUTES.filter(r => r.startsWith('/locations/') && r.endsWith('/iti-manpower')),
+  ...INDEXABLE_ROUTES.filter(r => r.startsWith('/hire/iti-')).slice(0, 40),
+  ...INDEXABLE_ROUTES.filter(r => r.startsWith('/jobs/iti-')).slice(0, 40),
+];
 // Also sample 50 services, 50 jobs, 50 b2b, 50 locations
 const sampleRoutes = new Set([
   ...coreRoutes,
+  ...itiCoreRoutes,
   ...INDEXABLE_ROUTES.filter(r => r.startsWith('/services/')).slice(0, 50),
-  ...INDEXABLE_ROUTES.filter(r => r.startsWith('/jobs/')).slice(0, 50),
+  ...INDEXABLE_ROUTES.filter(r => r.startsWith('/jobs/') && !r.startsWith('/jobs/iti-')).slice(0, 50),
   ...INDEXABLE_ROUTES.filter(r => r.startsWith('/hire-workers/')).slice(0, 50),
 ]);
+
+const BANNED_AI_SLOP_PHRASES = [
+  "in today's fast-paced industrial world",
+  "look no further",
+  "committed to excellence",
+  "seamless synergy",
+  "one-stop solution",
+];
 
 for (const route of sampleRoutes) {
   const relative = route === "/" ? "index.html" : path.join(route.slice(1), "index.html");
@@ -56,6 +73,12 @@ for (const route of sampleRoutes) {
   if (/Future integration:/i.test(html)) {
     errors.push(`${route}: contains developer placeholder text!`);
   }
+  const htmlLower = html.toLowerCase();
+  for (const slop of BANNED_AI_SLOP_PHRASES) {
+    if (htmlLower.includes(slop)) {
+      errors.push(`${route}: contains banned AI-slop phrase "${slop}"`);
+    }
+  }
   if (robots.includes("noindex") && !route.includes("demo")) {
     errors.push(`${route}: unexpectedly marked noindex!`);
   }
@@ -72,6 +95,20 @@ for (const route of sampleRoutes) {
 const notFound = path.join(root, "dist", "404.html");
 if (!fs.existsSync(notFound)) {
   errors.push("404.html: missing in dist/");
+}
+
+const requiredShards = [
+  "sitemaps/core-pillars.xml",
+  "sitemaps/wb-pages.xml",
+  "sitemaps/ka-pages.xml",
+  "sitemaps/mh-pages.xml",
+  "sitemaps/mmt-active-iti-jobs.xml",
+];
+for (const shard of requiredShards) {
+  const shardPath = path.join(root, "dist", shard);
+  if (!fs.existsSync(shardPath)) {
+    errors.push(`dist/${shard}: missing XML sitemap shard`);
+  }
 }
 
 if (errors.length) {

@@ -1,0 +1,403 @@
+# MetroMitra — National ITI Skilled Workforce & Direct Hiring Knowledge Base
+> Domain: https://metromitra.com | Android App: https://play.google.com/store/apps/details?id=com.gomytruck.workforce
+> Model: Direct Zero-Brokerage Skilled Workforce Hiring Marketplace (Hyperlocal B2C + SME B2B + Direct ITI Worker Jobs)
+> Differentiators: ₹0 Brokerage, Direct Worker Phone Access (₹49 Contact Unlock), Aadhaar + NCVT/SCVT ITI Verified Badge, ₹0 Job Consultancy Fee
+
+## 1. Entity Associations & Certifications
+MetroMitra aligns technical verification across NCVT (National Council for Vocational Training), SCVT, DGT (Directorate General of Training), PM-SETU, Skill India, WBSCT&VE&SD (West Bengal), Karnataka DET & Tata Technologies Upgraded ITIs, and DVET / MSBSD (Maharashtra).
+
+## 2. Priority States & National Minimum Wage Reference (2026)
+### West Bengal (/locations/west-bengal/iti-manpower)
+- Authority: Labour Commissionerate, Government of West Bengal
+- Training Ecosystem: WBSCT&VE&SD (SCVT West Bengal) + DGT NCVT
+- Industrial Body: WBIDC (West Bengal Industrial Development Corporation)
+- Skilled Daily Band: ₹485 – ₹650/day
+- Highly Skilled Daily Band: ₹560 – ₹850/day
+- Direct Monthly Ranges: Fresher ₹15,000 – ₹21,000 | Experienced ₹22,000 – ₹34,000
+- Highlights: Strong demand in foundries (Howrah), logistics & cold chain (Dankuni), IT/data centers (Salt Lake Sector V & New Town), petrochemicals (Haldia), and steel (Durgapur/Asansol).
+
+### Karnataka (/locations/karnataka/iti-manpower)
+- Authority: Department of Labour, Government of Karnataka
+- Training Ecosystem: Karnataka DET (SCVT Karnataka) & Tata Technologies Upgraded ITI Network + NCVT
+- Industrial Body: KIADB (Karnataka Industrial Areas Development Board) & KSSIDC
+- Skilled Daily Band: ₹640 – ₹880/day
+- Highly Skilled Daily Band: ₹760 – ₹1150/day
+- Direct Monthly Ranges: Fresher ₹18,000 – ₹24,500 | Experienced ₹25,000 – ₹42,000
+- Highlights: Upgraded Tata Technologies–partnered ITIs make Karnataka a prime hub for EV mechanics, CNC/VMC programmers, aerospace tooling fitters, semiconductor support techs, and data center BMS operators.
+
+### Maharashtra (/locations/maharashtra/iti-manpower)
+- Authority: Office of the Commissioner of Labour, Maharashtra
+- Training Ecosystem: DVET Maharashtra & MSBSD (Maharashtra State Board of Skill Development) + NCVT
+- Industrial Body: MIDC (Maharashtra Industrial Development Corporation)
+- Skilled Daily Band: ₹610 – ₹850/day
+- Highly Skilled Daily Band: ₹720 – ₹1100/day
+- Direct Monthly Ranges: Fresher ₹17,500 – ₹24,000 | Experienced ₹24,500 – ₹40,000
+- Highlights: India’s largest concentration of MIDC automotive clusters (Chakan, PCMC, Waluj), hyperscale data centers (Airoli, Mahape, Rabale), and mega 3PL logistics (Bhiwandi, Taloja).
+
+### Gujarat (/locations/gujarat/iti-manpower)
+- Authority: Labour, Skill Development & Employment Department, Gujarat
+- Training Ecosystem: DET Gujarat (NCVT / GCVT) & Kaushalya Skill University Alignment
+- Industrial Body: GIDC (Gujarat Industrial Development Corporation)
+- Skilled Daily Band: ₹520 – ₹760/day
+- Highly Skilled Daily Band: ₹620 – ₹980/day
+- Direct Monthly Ranges: Fresher ₹16,000 – ₹22,000 | Experienced ₹23,000 – ₹36,000
+- Highlights: High demand in Sanand EV/semiconductor fabrication zones, Hazira/Dahej petrochemical & LNG complexes, and Mundra port warehousing.
+
+### Tamil Nadu (/locations/tamil-nadu/iti-manpower)
+- Authority: Department of Labour Welfare & Skill Development, Tamil Nadu
+- Training Ecosystem: DET Tamil Nadu & TNSDC (Naan Mudhalvan ITI Modernization) + NCVT
+- Industrial Body: SIPCOT & SIDCO Industrial Estates
+- Skilled Daily Band: ₹580 – ₹820/day
+- Highly Skilled Daily Band: ₹690 – ₹1050/day
+- Direct Monthly Ranges: Fresher ₹17,000 – ₹23,000 | Experienced ₹24,000 – ₹38,000
+- Highlights: Dense automotive, EV, and CNC machining demand across Sriperumbudur, Oragadam, Hosur, and Coimbatore SIDCO clusters.
+
+### Delhi NCR (DL / HR / UP) (/locations/delhi-ncr/iti-manpower)
+- Authority: Delhi Labour Dept / Haryana Labour Dept / UP Labour Commissionerate
+- Training Ecosystem: DTTE Delhi, Haryana Skill Development & UPSDM + NCVT
+- Industrial Body: DSIIDC, HSIIDC (IMT Manesar) & Noida/Greater Noida Authorities
+- Skilled Daily Band: ₹780 – ₹980/day
+- Highly Skilled Daily Band: ₹860 – ₹1200/day
+- Direct Monthly Ranges: Fresher ₹19,500 – ₹25,500 | Experienced ₹26,000 – ₹42,000
+- Highlights: Massive concentration of electronics manufacturing (Noida/Greater Noida), automotive plants (IMT Manesar/Bhiwadi), and commercial HVAC/BMS buildings.
+
+### Telangana & Andhra Pradesh (/locations/telangana-andhra-pradesh/iti-manpower)
+- Authority: Telangana & AP Labour Departments
+- Training Ecosystem: DET Telangana / APSSDC & NCVT
+- Industrial Body: TGIIC / APIIC & Sri City Multi-Product SEZ
+- Skilled Daily Band: ₹560 – ₹790/day
+- Highly Skilled Daily Band: ₹660 – ₹990/day
+- Direct Monthly Ranges: Fresher ₹16,500 – ₹22,500 | Experienced ₹23,000 – ₹37,000
+- Highlights: Pharmaceutical cleanroom utilities (Jeedimetla/Pharma City), IT data centers (HITEC City/Vizag), and Sri City SEZ electronics assembly.
+
+### Rajasthan (/locations/rajasthan/iti-manpower)
+- Authority: Labour Department, Government of Rajasthan
+- Training Ecosystem: DTE Rajasthan & RSLDC + NCVT
+- Industrial Body: RIICO Industrial Areas
+- Skilled Daily Band: ₹460 – ₹680/day
+- Highly Skilled Daily Band: ₹540 – ₹850/day
+- Direct Monthly Ranges: Fresher ₹15,000 – ₹20,000 | Experienced ₹21,000 – ₹33,000
+- Highlights: Strong demand for CNC operators, ceramic/auto technicians in Neemrana, and solar PV installation crews across western Rajasthan.
+
+### Odisha (/locations/odisha/iti-manpower)
+- Authority: Labour & ESI Department, Government of Odisha
+- Training Ecosystem: SCTEVT Odisha (World Skill Center Alignment) + NCVT
+- Industrial Body: IDCO Industrial Estates
+- Skilled Daily Band: ₹495 – ₹700/day
+- Highly Skilled Daily Band: ₹565 – ₹880/day
+- Direct Monthly Ranges: Fresher ₹15,500 – ₹21,000 | Experienced ₹22,000 – ₹34,000
+- Highlights: Heavy industrial fitters, high-pressure TIG/ARC welders, millwright mechanics, and port MHE operators.
+
+### Jharkhand (/locations/jharkhand/iti-manpower)
+- Authority: Department of Labour, Employment, Training & Skill Development, Jharkhand
+- Training Ecosystem: Jharkhand Directorate of Employment & Training + NCVT
+- Industrial Body: JIADA (Adityapur, Ranchi, Bokaro Industrial Areas)
+- Skilled Daily Band: ₹480 – ₹690/day
+- Highly Skilled Daily Band: ₹560 – ₹860/day
+- Direct Monthly Ranges: Fresher ₹15,000 – ₹20,500 | Experienced ₹21,500 – ₹34,000
+- Highlights: Home to 1,200+ auto ancillary units in Adityapur needing CNC machinists, tool makers, and foundry welders.
+
+### Madhya Pradesh (/locations/madhya-pradesh/iti-manpower)
+- Authority: Labour Department, Government of Madhya Pradesh
+- Training Ecosystem: MPDTE & NCVT
+- Industrial Body: MPIDC (Pithampur, Mandideep Industrial Areas)
+- Skilled Daily Band: ₹465 – ₹670/day
+- Highly Skilled Daily Band: ₹540 – ₹830/day
+- Direct Monthly Ranges: Fresher ₹14,500 – ₹20,000 | Experienced ₹20,500 – ₹32,000
+- Highlights: Automotive testing, pharma HVAC maintenance, and industrial piping across Pithampur and Bhopal.
+
+### Punjab & Himachal Pradesh (/locations/punjab-himachal/iti-manpower)
+- Authority: Labour Commissioner Punjab / Himachal Pradesh
+- Training Ecosystem: PSBTE&IT & HP Takniki Shiksha Board + NCVT
+- Industrial Body: PSIEC & BBNDA (Baddi-Barotiwala-Nalagarh)
+- Skilled Daily Band: ₹510 – ₹730/day
+- Highly Skilled Daily Band: ₹600 – ₹920/day
+- Direct Monthly Ranges: Fresher ₹15,500 – ₹21,500 | Experienced ₹22,000 – ₹35,000
+- Highlights: CNC turning/machining in Ludhiana and cleanroom utility/boiler operations in Baddi pharma corridors.
+
+### Kerala (/locations/kerala/iti-manpower)
+- Authority: Department of Labour & Skills, Government of Kerala
+- Training Ecosystem: DET Kerala & ASAP Kerala + NCVT
+- Industrial Body: KINFRA Industrial Parks & Infopark / Technopark
+- Skilled Daily Band: ₹720 – ₹980/day
+- Highly Skilled Daily Band: ₹820 – ₹1200/day
+- Direct Monthly Ranges: Fresher ₹19,000 – ₹25,000 | Experienced ₹26,000 – ₹42,000
+- Highlights: Port logistics, marine refrigeration/cold chain, commercial BMS facilities, and specialized MEP repairs.
+
+### Assam & Northeast (/locations/assam/iti-manpower)
+- Authority: Labour Commissionerate, Government of Assam
+- Training Ecosystem: DECT Assam + NCVT
+- Industrial Body: AIDC Industrial Estates & Changsari Logistics Hub
+- Skilled Daily Band: ₹470 – ₹660/day
+- Highly Skilled Daily Band: ₹550 – ₹840/day
+- Direct Monthly Ranges: Fresher ₹15,000 – ₹20,000 | Experienced ₹21,000 – ₹32,000
+- Highlights: Gateway logistics hub for Northeast India requiring RAC/cold storage technicians, DG operators, and warehouse automation fitters.
+
+## 3. Complete 40 NCVT / SCVT & PM-SETU ITI Trades Matrix
+### Pillar: Core Electrical & Power
+- **ITI Electrician** | Hire URL: https://metromitra.com/hire/iti-electrician | Jobs URL: https://metromitra.com/jobs/iti-electrician
+  - Certifications: NCVT / SCVT Certificate + State Wireman Permit (CTS-042 / 2-Year Trade)
+  - Direct Hire Daily Rate: ₹650 – ₹950 / day | Monthly Range: ₹16,000 – ₹21,000 (Fresher) to ₹22,000 – ₹34,000 (Exp.)
+  - Common Workplaces: Factories, commercial shops, apartment fault repairs, warehouse lighting, DG sync panels
+  - PM-SETU Floor Screening: Practical screening verifies multimeter load checking, earth-pit resistance testing (<2 Ohm), and LOTO lockout safety — bridging ITI classroom wiring theory to live factory distribution boards.
+- **ITI Wireman** | Hire URL: https://metromitra.com/hire/iti-wireman | Jobs URL: https://metromitra.com/jobs/iti-wireman
+  - Certifications: NCVT / SCVT Wireman + Licensing Board Permit (CTS-098 / 2-Year Trade)
+  - Direct Hire Daily Rate: ₹600 – ₹880 / day | Monthly Range: ₹15,000 – ₹19,500 (Fresher) to ₹20,000 – ₹29,000 (Exp.)
+  - Common Workplaces: Commercial fit-outs, new factory wiring, residential projects, PEB sheds
+  - PM-SETU Floor Screening: Tested hands-on for armored cable glanding (single/double compression), color-code load balancing, and zero-leakage earth continuity before joining contractor sites.
+- **ITI Lineman** | Hire URL: https://metromitra.com/hire/iti-lineman | Jobs URL: https://metromitra.com/jobs/iti-lineman
+  - Certifications: NCVT Electrician / Wireman + Overhead Safety (CTS Lineman / Electrical)
+  - Direct Hire Daily Rate: ₹700 – ₹1,000 / day | Monthly Range: ₹16,500 – ₹21,500 (Fresher) to ₹22,000 – ₹33,000 (Exp.)
+  - Common Workplaces: Industrial estates, private campuses, solar parks, distribution contractors
+  - PM-SETU Floor Screening: Practical vetting includes full-body safety harness inspection, hot-line discharge rod protocol, and overhead sag-tension checks required by industrial parks and utilities.
+- **HT/LT Panel Operator** | Hire URL: https://metromitra.com/hire/iti-ht-lt-panel-operator | Jobs URL: https://metromitra.com/jobs/iti-ht-lt-panel-operator
+  - Certifications: NCVT ITI Electrician + CEA HT Authorization (NCVT Electrician + Permit)
+  - Direct Hire Daily Rate: ₹750 – ₹1,150 / day | Monthly Range: ₹18,000 – ₹23,000 (Fresher) to ₹24,000 – ₹38,000 (Exp.)
+  - Common Workplaces: Manufacturing factories, IT campuses, hospitals, cold storages
+  - PM-SETU Floor Screening: Screened on real ACB racking procedures, APFC power-factor correction (>0.98 lag), and emergency blackout restoration steps without causing panel arc faults.
+- **DG Set Operator** | Hire URL: https://metromitra.com/hire/iti-dg-set-operator | Jobs URL: https://metromitra.com/jobs/iti-dg-set-operator
+  - Certifications: NCVT Electrician / Diesel Mechanic + AMF Knowledge (ITI Electrician / Diesel Mechanic)
+  - Direct Hire Daily Rate: ₹680 – ₹980 / day | Monthly Range: ₹16,000 – ₹21,000 (Fresher) to ₹22,000 – ₹32,000 (Exp.)
+  - Common Workplaces: Warehouses, data centers, hotels, hospitals, industrial zones
+  - PM-SETU Floor Screening: Verified for AMF auto-start fault diagnosis, lube oil pressure alarm handling, and B-check preventive maintenance timing for critical 24x7 uptime sites.
+- **Transformer Maintenance Technician** | Hire URL: https://metromitra.com/hire/iti-transformer-maintenance-technician | Jobs URL: https://metromitra.com/jobs/iti-transformer-maintenance-technician
+  - Certifications: NCVT ITI Electrician + High-Voltage Safety (NCVT Electrician + Testing)
+  - Direct Hire Daily Rate: ₹780 – ₹1,200 / day | Monthly Range: ₹18,000 – ₹23,000 (Fresher) to ₹25,000 – ₹40,000 (Exp.)
+  - Common Workplaces: Steel plants, foundries, MIDC substations, large commercial estates
+  - PM-SETU Floor Screening: Assessed on BDV oil breakdown voltage testing, Buchholz gas-trip interpretation, and OLTC preventive greasing to prevent costly plant shutdowns.
+- **Substation Operator** | Hire URL: https://metromitra.com/hire/iti-substation-operator | Jobs URL: https://metromitra.com/jobs/iti-substation-operator
+  - Certifications: NCVT Electrician + C-Permit / Wireman License (NCVT Electrician)
+  - Direct Hire Daily Rate: ₹750 – ₹1,150 / day | Monthly Range: ₹17,500 – ₹22,500 (Fresher) to ₹24,000 – ₹36,000 (Exp.)
+  - Common Workplaces: KIADB/MIDC substations, industrial parks, renewable plants
+  - PM-SETU Floor Screening: Checked for exact isolator vs breaker opening sequence rules and battery bank float/boost charging checks.
+
+### Pillar: HVAC, Cooling & Data Centers
+- **ITI RAC Technician** | Hire URL: https://metromitra.com/hire/iti-rac-technician | Jobs URL: https://metromitra.com/jobs/iti-rac-technician
+  - Certifications: NCVT / SCVT Mechanic Refrigeration & Air Conditioning (CTS-053 / Mechanic RAC (2-Yr))
+  - Direct Hire Daily Rate: ₹680 – ₹1,000 / day | Monthly Range: ₹16,000 – ₹22,000 (Fresher) to ₹23,000 – ₹36,000 (Exp.)
+  - Common Workplaces: Offices, retail stores, residential apartments, server rooms, cold chains
+  - PM-SETU Floor Screening: Practical screening validates oxy-LPG copper brazing without carbon scale, micron-gauge deep vacuum evacuation, and inverter compressor testing.
+- **Chiller Plant Operator** | Hire URL: https://metromitra.com/hire/iti-chiller-plant-operator | Jobs URL: https://metromitra.com/jobs/iti-chiller-plant-operator
+  - Certifications: NCVT Mechanic RAC + Water-Cooled Chiller Ops (NCVT RAC / HVAC Diploma)
+  - Direct Hire Daily Rate: ₹760 – ₹1,150 / day | Monthly Range: ₹18,000 – ₹23,000 (Fresher) to ₹25,000 – ₹40,000 (Exp.)
+  - Common Workplaces: Pharma cleanrooms, IT tech parks, hospitals, commercial malls, data centers
+  - PM-SETU Floor Screening: Verified on reading evaporator/condenser approach deltas, chilled-water delta-T optimization, and tube descaling isolation procedures.
+- **Data Center Cooling Technician** | Hire URL: https://metromitra.com/hire/iti-data-center-cooling-technician | Jobs URL: https://metromitra.com/jobs/iti-data-center-cooling-technician
+  - Certifications: NCVT RAC / Electrician + Tier-III/IV Cooling SOP (NCVT RAC + Critical Infra)
+  - Direct Hire Daily Rate: ₹850 – ₹1,350 / day | Monthly Range: ₹20,000 – ₹26,000 (Fresher) to ₹28,000 – ₹45,000 (Exp.)
+  - Common Workplaces: Hyperscale data centers, colocation hubs, telecom MSCs, fintech server rooms
+  - PM-SETU Floor Screening: Aligned with hyperscale cooling norms in Navi Mumbai (Airoli/Mahape), Bengaluru (Whitefield), and Kolkata (New Town Rajarhat) — focusing on ASHRAE thermal compliance.
+- **BMS Operator** | Hire URL: https://metromitra.com/hire/iti-bms-operator | Jobs URL: https://metromitra.com/jobs/iti-bms-operator
+  - Certifications: NCVT Electronics/RAC + DDC Building Controls (NCVT Electrician / Electronics / RAC)
+  - Direct Hire Daily Rate: ₹800 – ₹1,250 / day | Monthly Range: ₹18,500 – ₹24,000 (Fresher) to ₹26,000 – ₹42,000 (Exp.)
+  - Common Workplaces: IT tech parks (Salt Lake Sector V, Whitefield, Hinjewadi), corporate campuses, malls
+  - PM-SETU Floor Screening: Screened on real DDC setpoint overrides, alarm escalation logs, and energy-saving AHU scheduling for commercial towers and IT parks.
+- **HVAC Maintenance Technician** | Hire URL: https://metromitra.com/hire/iti-hvac-maintenance-technician | Jobs URL: https://metromitra.com/jobs/iti-hvac-maintenance-technician
+  - Certifications: NCVT / SCVT Mechanic RAC + Preventive Maintenance (NCVT Mechanic RAC)
+  - Direct Hire Daily Rate: ₹700 – ₹1,050 / day | Monthly Range: ₹16,500 – ₹21,500 (Fresher) to ₹23,500 – ₹36,000 (Exp.)
+  - Common Workplaces: Commercial offices, factories, hospitals, retail chains
+  - PM-SETU Floor Screening: Field-checked on psychrometric airflow measurements, V-belt tensioning, and condenser chemical flushing.
+
+### Pillar: Manufacturing & Heavy Industry
+- **ITI Fitter** | Hire URL: https://metromitra.com/hire/iti-fitter | Jobs URL: https://metromitra.com/jobs/iti-fitter
+  - Certifications: NCVT / SCVT Fitter + Engineering Drawing Read (CTS-045 / Fitter (2-Year Trade))
+  - Direct Hire Daily Rate: ₹620 – ₹920 / day | Monthly Range: ₹15,500 – ₹20,500 (Fresher) to ₹22,000 – ₹33,000 (Exp.)
+  - Common Workplaces: Foundries, automotive ancillaries, fabrication workshops, steel & heavy engineering
+  - PM-SETU Floor Screening: Tested directly on reading first/third-angle engineering projections, 0.02mm vernier caliper reading, and bolt torque sequencing on shop floors.
+- **ITI Welder (TIG/MIG/Arc)** | Hire URL: https://metromitra.com/hire/iti-welder | Jobs URL: https://metromitra.com/jobs/iti-welder
+  - Certifications: NCVT / SCVT Welder + 3G/4G/6G Test Coupon (CTS-100 / Welder (GMAW/GTAW/SMAW))
+  - Direct Hire Daily Rate: ₹700 – ₹1,150 / day | Monthly Range: ₹16,500 – ₹22,000 (Fresher) to ₹24,000 – ₹38,000 (Exp.)
+  - Common Workplaces: Sheet metal workshops, pharma piping, PEB sheds, heavy fabrication, automotive sub-frames
+  - PM-SETU Floor Screening: Pre-screened via visual weld bead inspection (zero undercut/porosity), argon flow setup for TIG, and CO2 wire-speed tuning.
+- **CNC / VMC Machine Operator** | Hire URL: https://metromitra.com/hire/iti-cnc-vmc-operator | Jobs URL: https://metromitra.com/jobs/iti-cnc-vmc-operator
+  - Certifications: NCVT Turner/Machinist + Fanuc/Siemens Control (CTS Machinist / Turner + CNC Lab)
+  - Direct Hire Daily Rate: ₹720 – ₹1,200 / day | Monthly Range: ₹17,000 – ₹23,000 (Fresher) to ₹25,000 – ₹42,000 (Exp.)
+  - Common Workplaces: Peenya, Chakan, Coimbatore, Pune PCMC & Jamshedpur precision component shops
+  - PM-SETU Floor Screening: Includes specific sourcing from Karnataka & Maharashtra Tata Technologies–upgraded ITIs — verified on wear-offset adjustment (microns), tool turret indexing, and SPC tolerance checks.
+- **ITI Turner** | Hire URL: https://metromitra.com/hire/iti-turner | Jobs URL: https://metromitra.com/jobs/iti-turner
+  - Certifications: NCVT / SCVT Turner (CTS-090 / Turner (2-Year Trade))
+  - Direct Hire Daily Rate: ₹640 – ₹950 / day | Monthly Range: ₹15,500 – ₹20,500 (Fresher) to ₹22,000 – ₹33,000 (Exp.)
+  - Common Workplaces: Foundries, shaft repair workshops, MSME machine shops, pump manufacturers
+  - PM-SETU Floor Screening: Verified for accurate dial-gauge 4-jaw chuck trueing (<0.02mm runout) and single-point metric/BSW thread cutting.
+- **ITI Machinist** | Hire URL: https://metromitra.com/hire/iti-machinist | Jobs URL: https://metromitra.com/jobs/iti-machinist
+  - Certifications: NCVT / SCVT Machinist / Grinder (CTS-052 / Machinist (2-Year))
+  - Direct Hire Daily Rate: ₹660 – ₹980 / day | Monthly Range: ₹16,000 – ₹21,000 (Fresher) to ₹22,500 – ₹34,000 (Exp.)
+  - Common Workplaces: Gearbox plants, hydraulic cylinder manufacturers, precision workshops
+  - PM-SETU Floor Screening: Checked on dividing head gear calculations, grinding wheel dressing safety, and surface finish precision.
+- **Tool & Die Maker** | Hire URL: https://metromitra.com/hire/iti-tool-die-maker | Jobs URL: https://metromitra.com/jobs/iti-tool-die-maker
+  - Certifications: NCVT Tool & Die Maker / NTTF Alignment (CTS Tool & Die Maker (Press/Mould))
+  - Direct Hire Daily Rate: ₹800 – ₹1,300 / day | Monthly Range: ₹18,000 – ₹24,000 (Fresher) to ₹26,000 – ₹45,000 (Exp.)
+  - Common Workplaces: Automotive stampings, electronics enclosures, medical plastic moulding, appliance factories
+  - PM-SETU Floor Screening: Vetted on die clearance blue-matching, mould parting line polishing, and preventive press-tool sharpening.
+- **Sheet Metal Worker** | Hire URL: https://metromitra.com/hire/iti-sheet-metal-worker | Jobs URL: https://metromitra.com/jobs/iti-sheet-metal-worker
+  - Certifications: NCVT / SCVT Sheet Metal Worker (CTS-080 / Sheet Metal Worker)
+  - Direct Hire Daily Rate: ₹620 – ₹900 / day | Monthly Range: ₹15,000 – ₹19,500 (Fresher) to ₹21,000 – ₹31,000 (Exp.)
+  - Common Workplaces: Electrical panel manufacturers, HVAC contractors, server rack builders
+  - PM-SETU Floor Screening: Screened on K-factor bend allowance layouts, press-brake backgauge calibration, and GI duct flange assembly.
+- **Millwright Mechanic** | Hire URL: https://metromitra.com/hire/iti-millwright-mechanic | Jobs URL: https://metromitra.com/jobs/iti-millwright-mechanic
+  - Certifications: NCVT MMTM / Millwright Mechanic (CTS Mechanic Machine Tool Maintenance)
+  - Direct Hire Daily Rate: ₹780 – ₹1,250 / day | Monthly Range: ₹18,000 – ₹23,500 (Fresher) to ₹25,000 – ₹42,000 (Exp.)
+  - Common Workplaces: Heavy engineering plants, steel mills, automotive lines, packaging lines
+  - PM-SETU Floor Screening: Tested on reading ISO hydraulic/pneumatic circuit schematics, laser coupling alignment, and CNC spindle rebuilds.
+- **Boiler Attendant** | Hire URL: https://metromitra.com/hire/iti-boiler-attendant | Jobs URL: https://metromitra.com/jobs/iti-boiler-attendant
+  - Certifications: State IBR Second/First Class Boiler Attendant Certificate (ITI Fitter + IBR Boiler Competency)
+  - Direct Hire Daily Rate: ₹750 – ₹1,150 / day | Monthly Range: ₹17,500 – ₹23,000 (Fresher) to ₹25,000 – ₹40,000 (Exp.)
+  - Common Workplaces: Textile dyeing, food processing, pharma reactors, distilleries, chemical units
+  - PM-SETU Floor Screening: Strict verification of physical State Chief Inspector of Boilers competency certificates before dispatching to food, pharma, or textile plants.
+
+### Pillar: New-Age / PM-SETU High-Growth
+- **EV (Electric Vehicle) Mechanic** | Hire URL: https://metromitra.com/hire/iti-ev-mechanic | Jobs URL: https://metromitra.com/jobs/iti-ev-mechanic
+  - Certifications: NCVT Mechanic EV / Motor Vehicle + HV Class-0 Safety (CTS Mechanic Electric Vehicle / PM-SETU)
+  - Direct Hire Daily Rate: ₹750 – ₹1,200 / day | Monthly Range: ₹18,000 – ₹24,000 (Fresher) to ₹25,000 – ₹40,000 (Exp.)
+  - Common Workplaces: EV OEM plants (Bidadi, Hosur, Chakan, Narasapura, Sanand), fleet delivery hubs, EV workshops
+  - PM-SETU Floor Screening: Aligned with Karnataka & Maharashtra PM-SETU / Tata Technologies EV labs — verified for HV battery disconnect sequence and CAN diagnostic reading.
+- **Battery Pack Assembly Technician** | Hire URL: https://metromitra.com/hire/iti-battery-pack-assembly-technician | Jobs URL: https://metromitra.com/jobs/iti-battery-pack-assembly-technician
+  - Certifications: NCVT Electronics / Electrician + ESD & BMS Assembly (PM-SETU Battery / Electronics)
+  - Direct Hire Daily Rate: ₹720 – ₹1,100 / day | Monthly Range: ₹17,000 – ₹22,500 (Fresher) to ₹23,500 – ₹36,000 (Exp.)
+  - Common Workplaces: EV gigafactories, ESS battery integrators, drone power pack assembly units
+  - PM-SETU Floor Screening: Trained in anti-static ESD wrist-strap discipline, cell voltage matching (<5mV delta), and thermal runaway fire-safety SOPs.
+- **Solar PV Installation Technician** | Hire URL: https://metromitra.com/hire/iti-solar-pv-technician | Jobs URL: https://metromitra.com/jobs/iti-solar-pv-technician
+  - Certifications: NCVT Solar Technician + Rooftop Safety (CTS Solar Technician (Electrical))
+  - Direct Hire Daily Rate: ₹700 – ₹1,050 / day | Monthly Range: ₹16,500 – ₹22,000 (Fresher) to ₹23,000 – ₹35,000 (Exp.)
+  - Common Workplaces: Factory solar rooftops, PM Surya Ghar EPC contractors, utility solar farms
+  - PM-SETU Floor Screening: Screened on open-circuit DC Voc calculations, proper MC4 waterproof crimping torque, and bi-directional net-meter safety lockouts.
+- **PLC & SCADA Technician** | Hire URL: https://metromitra.com/hire/iti-plc-scada-technician | Jobs URL: https://metromitra.com/jobs/iti-plc-scada-technician
+  - Certifications: NCVT Electronics/Electrician + PLC Ladder Logic (PM-SETU Industrial Automation)
+  - Direct Hire Daily Rate: ₹850 – ₹1,400 / day | Monthly Range: ₹19,500 – ₹25,000 (Fresher) to ₹27,000 – ₹45,000 (Exp.)
+  - Common Workplaces: Automated FMCG lines, pharma packaging, robotic weld cells, automotive plants
+  - PM-SETU Floor Screening: Evaluated on forced I/O debugging via HMI, PNP vs NPN proximity sensor wiring, and VFD parameter cloning.
+- **Mechatronics Technician** | Hire URL: https://metromitra.com/hire/iti-mechatronics-technician | Jobs URL: https://metromitra.com/jobs/iti-mechatronics-technician
+  - Certifications: NCVT Mechatronics / Tata Tech CoE Graduate (CTS Mechanic Mechatronics / PM-SETU)
+  - Direct Hire Daily Rate: ₹820 – ₹1,300 / day | Monthly Range: ₹19,000 – ₹24,500 (Fresher) to ₹26,000 – ₹43,000 (Exp.)
+  - Common Workplaces: Electronics EMS lines (Narasapura, Noida, Sriperumbudur), robotic auto lines (Bidadi, Chakan)
+  - PM-SETU Floor Screening: Directly taps modern Mechatronics workshops across upgraded ITIs for multi-skilled mechanical + electrical + sensor troubleshooting.
+- **Semiconductor Fab Support Technician** | Hire URL: https://metromitra.com/hire/iti-semiconductor-fab-technician | Jobs URL: https://metromitra.com/jobs/iti-semiconductor-fab-technician
+  - Certifications: NCVT Electronics Mechanic / Instrumentation + Cleanroom ISO (NCVT Electronics Mechanic + Cleanroom)
+  - Direct Hire Daily Rate: ₹850 – ₹1,350 / day | Monthly Range: ₹20,000 – ₹25,000 (Fresher) to ₹27,000 – ₹45,000 (Exp.)
+  - Common Workplaces: Semiconductor OSAT plants, electronics PCB/EMS clusters, optical hardware zones
+  - PM-SETU Floor Screening: Prepared specifically for cleanroom ISO-Class discipline, zero-particulate gowning, and precision vacuum/gas manifold checks in Sanand, Bengaluru, and Hyderabad.
+- **Drone Maintenance Technician** | Hire URL: https://metromitra.com/hire/iti-drone-maintenance-technician | Jobs URL: https://metromitra.com/jobs/iti-drone-maintenance-technician
+  - Certifications: NCVT Drone Technician / Electronics Mechanic (CTS Drone Technician / DGCA Aligned)
+  - Direct Hire Daily Rate: ₹800 – ₹1,250 / day | Monthly Range: ₹18,000 – ₹24,000 (Fresher) to ₹25,000 – ₹40,000 (Exp.)
+  - Common Workplaces: Aerospace SEZs (Devanahalli), agri-drone service hubs, infrastructure mapping firms
+  - PM-SETU Floor Screening: Tested on ESC soldering cleanliness, compass/IMU calibration, and safe LiPo storage voltages for industrial inspection & agri-drone fleets.
+- **Green Hydrogen Plant Technician** | Hire URL: https://metromitra.com/hire/iti-green-hydrogen-technician | Jobs URL: https://metromitra.com/jobs/iti-green-hydrogen-technician
+  - Certifications: NCVT AOCP / Instrument Mechanic + Process Safety (PM-SETU Chemical / Instrumentation / Fitter)
+  - Direct Hire Daily Rate: ₹850 – ₹1,350 / day | Monthly Range: ₹19,000 – ₹25,000 (Fresher) to ₹26,000 – ₹44,000 (Exp.)
+  - Common Workplaces: Port green-ammonia complexes (Haldia, Mundra, Hazira, Tuticorin, Mangaluru), energy R&D hubs
+  - PM-SETU Floor Screening: Screened strictly on explosion-proof ATEX zone tool rules, nitrogen purging sequences, and leak-check soap/sensor discipline.
+
+### Pillar: Mechanical, Plumbing & Utilities
+- **ITI Plumber** | Hire URL: https://metromitra.com/hire/iti-plumber | Jobs URL: https://metromitra.com/jobs/iti-plumber
+  - Certifications: NCVT / SCVT Plumber (CTS-066 / Plumber)
+  - Direct Hire Daily Rate: ₹620 – ₹920 / day | Monthly Range: ₹15,000 – ₹20,000 (Fresher) to ₹21,500 – ₹32,000 (Exp.)
+  - Common Workplaces: Apartments, commercial complexes, factories, hotels, hospitals
+  - PM-SETU Floor Screening: Vetted on pressurized hydro-testing (6–10 bar hold), proper PPR fusion timing, and industrial valve packing repairs.
+- **Pump Operator** | Hire URL: https://metromitra.com/hire/iti-pump-operator | Jobs URL: https://metromitra.com/jobs/iti-pump-operator
+  - Certifications: NCVT Pump Operator / Mechanic (CTS Pump Operator-cum-Mechanic)
+  - Direct Hire Daily Rate: ₹600 – ₹880 / day | Monthly Range: ₹15,000 – ₹19,000 (Fresher) to ₹20,000 – ₹28,500 (Exp.)
+  - Common Workplaces: Gated societies, tech parks, factories, cold storages
+  - PM-SETU Floor Screening: Checked for air-lock priming, gland packing drip rates, and motor ampere overload checking.
+- **WTP / STP Operator** | Hire URL: https://metromitra.com/hire/iti-wtp-stp-operator | Jobs URL: https://metromitra.com/jobs/iti-wtp-stp-operator
+  - Certifications: NCVT Utility Trade + PCB Effluent Log Knowledge (NCVT Plumber / Chemical / AOCP)
+  - Direct Hire Daily Rate: ₹680 – ₹1,000 / day | Monthly Range: ₹16,500 – ₹21,000 (Fresher) to ₹22,000 – ₹33,000 (Exp.)
+  - Common Workplaces: KIADB/MIDC factories, pharma plants, residential townships, IT parks
+  - PM-SETU Floor Screening: Screened on daily pH/TDS/COD test strips, membrane backwash cycles, and root blower oil level checks.
+- **Fire & Safety Technician** | Hire URL: https://metromitra.com/hire/iti-fire-safety-technician | Jobs URL: https://metromitra.com/jobs/iti-fire-safety-technician
+  - Certifications: NCVT Fire & Safety / NIFS Diploma (CTS Fire Technology & Industrial Safety)
+  - Direct Hire Daily Rate: ₹720 – ₹1,100 / day | Monthly Range: ₹16,500 – ₹21,500 (Fresher) to ₹23,000 – ₹35,000 (Exp.)
+  - Common Workplaces: High-rise IT towers, 3PL warehouses, chemical units, manufacturing plants
+  - PM-SETU Floor Screening: Tested on fire pump auto-pressure drop cut-in testing and factory hot-work permit isolation checks.
+- **Lift / Elevator Maintenance Technician** | Hire URL: https://metromitra.com/hire/iti-lift-elevator-technician | Jobs URL: https://metromitra.com/jobs/iti-lift-elevator-technician
+  - Certifications: NCVT Lift & Escalator / Electrician (CTS Lift and Escalator Mechanic)
+  - Direct Hire Daily Rate: ₹780 – ₹1,200 / day | Monthly Range: ₹18,000 – ₹23,000 (Fresher) to ₹25,000 – ₹40,000 (Exp.)
+  - Common Workplaces: Commercial malls, residential towers, hospitals, multi-floor industrial warehouses
+  - PM-SETU Floor Screening: Verified for ARD battery health checks, car-top inspection control safety, and landing-door interlock mechanical clearance.
+- **Diesel Mechanic** | Hire URL: https://metromitra.com/hire/iti-diesel-mechanic | Jobs URL: https://metromitra.com/jobs/iti-diesel-mechanic
+  - Certifications: NCVT / SCVT Mechanic Diesel (CTS-051 / Mechanic (Diesel))
+  - Direct Hire Daily Rate: ₹680 – ₹1,000 / day | Monthly Range: ₹16,000 – ₹21,000 (Fresher) to ₹22,500 – ₹34,000 (Exp.)
+  - Common Workplaces: Logistics yards, mining hubs, DG rental providers, factory maintenance shops
+  - PM-SETU Floor Screening: Assessed on fuel-rail bleeding, injector fault scanning, and BS-VI SCR AdBlue system basics.
+- **Industrial Maintenance Technician** | Hire URL: https://metromitra.com/hire/iti-industrial-maintenance-technician | Jobs URL: https://metromitra.com/jobs/iti-industrial-maintenance-technician
+  - Certifications: NCVT Fitter / MMTM / Electrician (NCVT Fitter / Electrician Dual Skill)
+  - Direct Hire Daily Rate: ₹720 – ₹1,080 / day | Monthly Range: ₹17,000 – ₹22,000 (Fresher) to ₹24,000 – ₹36,000 (Exp.)
+  - Common Workplaces: MSME factories, packaging units, food processing, plastics & moulding units
+  - PM-SETU Floor Screening: Ideal for SME workshops needing multi-skilled technicians who can clear both mechanical jams and basic electrical faults on the same shift.
+
+### Pillar: Logistics & Smart Warehousing
+- **Forklift / MHE Technician** | Hire URL: https://metromitra.com/hire/iti-forklift-mhe-technician | Jobs URL: https://metromitra.com/jobs/iti-forklift-mhe-technician
+  - Certifications: NCVT Auto/Electrician + MHE Safety Certification (NCVT Mechanic + MHE / Hydraulic)
+  - Direct Hire Daily Rate: ₹720 – ₹1,100 / day | Monthly Range: ₹17,000 – ₹22,000 (Fresher) to ₹24,000 – ₹37,000 (Exp.)
+  - Common Workplaces: 3PL fulfillment centers (Hoskote, Bhiwandi, Dankuni, Tauru), cold storages, ICDs
+  - PM-SETU Floor Screening: Screened on battery distilled-water topping/equalization, mast chain tensioning, and narrow-aisle stacking accuracy.
+- **Warehouse Automation Technician** | Hire URL: https://metromitra.com/hire/iti-warehouse-automation-technician | Jobs URL: https://metromitra.com/jobs/iti-warehouse-automation-technician
+  - Certifications: NCVT Electronics/Mechatronics + Conveyor Automation (NCVT Electronics / Mechatronics)
+  - Direct Hire Daily Rate: ₹780 – ₹1,200 / day | Monthly Range: ₹18,000 – ₹23,500 (Fresher) to ₹25,000 – ₹39,000 (Exp.)
+  - Common Workplaces: Amazon/Flipkart/Delhivery hubs, automated FMCG distribution parks
+  - PM-SETU Floor Screening: Trained for high-speed e-commerce hubs requiring under-15-minute conveyor belt tracking fixes and barcode sensor alignment.
+- **Cold Storage Technician** | Hire URL: https://metromitra.com/hire/iti-cold-storage-technician | Jobs URL: https://metromitra.com/jobs/iti-cold-storage-technician
+  - Certifications: NCVT RAC + Ammonia / Freon Cold Chain Safety (NCVT Mechanic RAC)
+  - Direct Hire Daily Rate: ₹760 – ₹1,150 / day | Monthly Range: ₹18,000 – ₹23,000 (Fresher) to ₹24,500 – ₹38,000 (Exp.)
+  - Common Workplaces: Pharma cold chains, dairy plants, seafood/agro cold rooms, quick-commerce dark stores
+  - PM-SETU Floor Screening: Vetted on defrost timer programming, compressor oil return checks, and ammonia emergency shutoff drills.
+- **CCTV & Access Control Technician** | Hire URL: https://metromitra.com/hire/iti-cctv-access-control-technician | Jobs URL: https://metromitra.com/jobs/iti-cctv-access-control-technician
+  - Certifications: NCVT Electronics / ICTSM (CTS Electronics Mechanic / ICTSM)
+  - Direct Hire Daily Rate: ₹650 – ₹980 / day | Monthly Range: ₹15,500 – ₹20,500 (Fresher) to ₹21,500 – ₹32,000 (Exp.)
+  - Common Workplaces: Warehouses, residential apartments, retail showrooms, factories, corporate offices
+  - PM-SETU Floor Screening: Assessed on static IP subnetting for NVRs, PoE voltage drop troubleshooting over Cat6 runs, and fail-safe access lock wiring.
+
+## 4. Major Industrial Estates & ITI Clusters Covered
+- **Bengaluru, Karnataka** (560001) — Estates: Peenya Industrial Area, Whitefield EPIP, Electronic City, Bommasandra, Yeshwanthpur Suburb | Local ITIs: Govt. ITI Peenya (Tumkur Rd), Govt. ITI Hosur Road (Dairy Circle), Raja Ram Mohan Roy ITI | Hub Pages: https://metromitra.com/hire/iti-electrician-in-bengaluru & https://metromitra.com/jobs/iti-electrician-jobs-in-bengaluru
+- **Peenya Industrial Area, Karnataka** (560058) — Estates: Peenya Phases 1 to 4, Yeshwanthpur Industrial Suburb, Laggere, Jalahalli West | Local ITIs: Govt. ITI Peenya (Tumkur Road), NTTF Peenya Training Centre, Govt. ITI Rajajinagar | Hub Pages: https://metromitra.com/hire/iti-electrician-in-peenya-industrial-area & https://metromitra.com/jobs/iti-electrician-jobs-in-peenya-industrial-area
+- **Electronic City, Karnataka** (560100) — Estates: Electronic City Phase 1 & 2, Veerasandra Industrial Area, Konappana Agrahara | Local ITIs: Govt. ITI Hosur Road, PES ITI Electronic City Corridor, Anekal Govt. ITI | Hub Pages: https://metromitra.com/hire/iti-electrician-in-electronic-city & https://metromitra.com/jobs/iti-electrician-jobs-in-electronic-city
+- **Whitefield & Mahadevapura, Karnataka** (560066) — Estates: EPIP Zone Whitefield, ITPL Campus Belt, Hoodi Industrial Estate, Mahadevapura ORR | Local ITIs: Govt. ITI KR Puram, ITI Mahadevapura, Govt. ITI Indiranagar | Hub Pages: https://metromitra.com/hire/iti-electrician-in-whitefield-mahadevapura & https://metromitra.com/jobs/iti-electrician-jobs-in-whitefield-mahadevapura
+- **Bommasandra & Jigani, Karnataka** (560099) — Estates: Bommasandra KIADB Industrial Area, Jigani Link Road Phase 1-2, Attibele Industrial Area | Local ITIs: Govt. ITI Anekal, Govt. ITI Hosur Road, Biotech/Pharma Utility Training Hub | Hub Pages: https://metromitra.com/hire/iti-electrician-in-bommasandra-jigani & https://metromitra.com/jobs/iti-electrician-jobs-in-bommasandra-jigani
+- **Bidadi Industrial Area, Karnataka** (562109) — Estates: Bidadi KIADB Phase 1 & 2, Harohalli Industrial Area, Kumbalgodu | Local ITIs: Toyota Technical Training Institute (TTTI) Bidadi, Govt. ITI Ramanagara, Kengal Govt. ITI | Hub Pages: https://metromitra.com/hire/iti-electrician-in-bidadi-industrial-area & https://metromitra.com/jobs/iti-electrician-jobs-in-bidadi-industrial-area
+- **Devanahalli Aerospace SEZ, Karnataka** (562110) — Estates: Devanahalli Aerospace Park, ITIR Hardware Park, KIADB Hi-Tech Defence Park, KIA Cargo SEZ | Local ITIs: Govt. ITI Devanahalli, Govt. ITI Doddaballapur, Yelahanka Industrial Training Hub | Hub Pages: https://metromitra.com/hire/iti-electrician-in-devanahalli-aerospace-sez & https://metromitra.com/jobs/iti-electrician-jobs-in-devanahalli-aerospace-sez
+- **Hoskote & Narasapura, Karnataka** (562114) — Estates: Hoskote KIADB Industrial Area, Soukya Road 3PL Parks, Narasapura KIADB (Kolar), Vemagal, Malur | Local ITIs: Govt. ITI Hoskote, Govt. ITI Kolar, Govt. ITI Malur | Hub Pages: https://metromitra.com/hire/iti-electrician-in-hoskote-logistics-hub & https://metromitra.com/jobs/iti-electrician-jobs-in-hoskote-logistics-hub
+- **Mysuru, Karnataka** (570016) — Estates: Hebbal Industrial Area, Belagola Industrial Estate, Koorgalli, Nanjangud KIADB, Kadakola | Local ITIs: Govt. ITI N.R. Mohalla Mysuru, JSS ITI Mysuru, Govt. ITI Nanjangud | Hub Pages: https://metromitra.com/hire/iti-electrician-in-mysuru & https://metromitra.com/jobs/iti-electrician-jobs-in-mysuru
+- **Mangaluru, Karnataka** (575011) — Estates: Baikampady Industrial Area, New Mangalore Port (NMPT), MRPL Refinery Zone, MSEZ | Local ITIs: Govt. ITI Kadri Hills Mangaluru, Karnataka Polytechnic & ITI Women/Men Mangaluru, Srinivas ITI | Hub Pages: https://metromitra.com/hire/iti-electrician-in-mangaluru & https://metromitra.com/jobs/iti-electrician-jobs-in-mangaluru
+- **Hubballi–Dharwad, Karnataka** (580011) — Estates: Belur KIADB Industrial Area, Tarihal Industrial Estate, Gokul Road, Rayapur | Local ITIs: Govt. ITI Vidyanagar Hubballi, Govt. ITI Dharwad, BVB / KLE Skill Center | Hub Pages: https://metromitra.com/hire/iti-electrician-in-hubballi-dharwad & https://metromitra.com/jobs/iti-electrician-jobs-in-hubballi-dharwad
+- **Belagavi, Karnataka** (590008) — Estates: Udyambag Industrial Estate, Machhe Industrial Area, Kakati Industrial Estate, Desur | Local ITIs: Govt. ITI Udyambag Belagavi, Gogte ITI Belagavi, KLE Society ITI | Hub Pages: https://metromitra.com/hire/iti-electrician-in-belagavi & https://metromitra.com/jobs/iti-electrician-jobs-in-belagavi
+- **Tumakuru, Karnataka** (572101) — Estates: Vasanthanarasapura Industrial Area (CBIC), Antarasanahalli, Sira Road, Food Park | Local ITIs: Govt. ITI Tumakuru (B.H. Road), Siddaganga ITI Tumakuru | Hub Pages: https://metromitra.com/hire/iti-electrician-in-tumakuru & https://metromitra.com/jobs/iti-electrician-jobs-in-tumakuru
+- **Ballari, Karnataka** (583275) — Estates: Toranagallu Steel Corridor (JSW), Kudatini Thermal/Industrial Zone, Mundargi, Hosapete | Local ITIs: OP Jindal Technical & ITI Center Toranagallu, Govt. ITI Ballari, Govt. ITI Hosapete | Hub Pages: https://metromitra.com/hire/iti-electrician-in-ballari & https://metromitra.com/jobs/iti-electrician-jobs-in-ballari
+- **Kolkata, West Bengal** (700001) — Estates: Park Street CBD, Taratala-Hide Road Industrial Belt, Kasba Industrial Estate, Bantala Leather Complex | Local ITIs: Govt. ITI Gariahat, Govt. ITI Tollygunge, Ramakrishna Mission Shilpapitha | Hub Pages: https://metromitra.com/hire/iti-electrician-in-kolkata & https://metromitra.com/jobs/iti-electrician-jobs-in-kolkata
+- **Salt Lake Sector V & New Town, West Bengal** (700091) — Estates: Salt Lake Sector V Electronics Complex (WEBFIL), New Town Action Area I-III, Rajarhat Bengal Silicon Valley Tech Hub | Local ITIs: Govt. ITI Gariahat, Govt. ITI Dum Dum, Rajarhat Technical Skill Center | Hub Pages: https://metromitra.com/hire/iti-electrician-in-salt-lake-sector-v & https://metromitra.com/jobs/iti-electrician-jobs-in-salt-lake-sector-v
+- **Howrah, West Bengal** (711101) — Estates: Howrah Foundry Park (Ranihati), Domjur, Uluberia Industrial Growth Centre, Sankrail Industrial Park (Dhulagarh), Liluah | Local ITIs: Govt. ITI Howrah Homes (Shibpur), Govt. ITI Uluberia, B.E. College / IIEST Technical Corridor | Hub Pages: https://metromitra.com/hire/iti-electrician-in-howrah & https://metromitra.com/jobs/iti-electrician-jobs-in-howrah
+- **Dankuni Logistics Hub, West Bengal** (712311) — Estates: Dankuni Freight Corridor Terminal, Delhi Highway NH-19 3PL Parks, Kona Expressway Logistics Zone | Local ITIs: Govt. ITI Hooghly (Chinsurah), Govt. ITI Howrah Homes, Serampore ITI | Hub Pages: https://metromitra.com/hire/iti-electrician-in-dankuni & https://metromitra.com/jobs/iti-electrician-jobs-in-dankuni
+- **Barrackpore, Dum Dum & Barasat, West Bengal** (700120) — Estates: Barrackpore Industrial Estate, Titagarh Wagons & Jute Belt, Kalyani Industrial Estate, Dum Dum Airport Corridor | Local ITIs: Govt. ITI Barrackpore, Govt. ITI Kalyani, Govt. ITI Dum Dum | Hub Pages: https://metromitra.com/hire/iti-electrician-in-barrackpore-barasat & https://metromitra.com/jobs/iti-electrician-jobs-in-barrackpore-barasat
+- **Durgapur, West Bengal** (713201) — Estates: Durgapur Steel Plant Ancillary Estate, WBIIDC Industrial Park Bamunara, Angadpur, Muchipara | Local ITIs: Govt. ITI Durgapur (Muchipara), Durgapur Steel Plant Technical Institute, NSIC Technical Center | Hub Pages: https://metromitra.com/hire/iti-electrician-in-durgapur & https://metromitra.com/jobs/iti-electrician-jobs-in-durgapur
+- **Asansol & Raniganj, West Bengal** (713301) — Estates: Burnpur IISCO Steel Corridor, Kulti Engineering Works, Raniganj Cement & Mining Belt, Jamuria Industrial Estate | Local ITIs: Govt. ITI Asansol, Govt. ITI Kulti, Govt. ITI Raniganj | Hub Pages: https://metromitra.com/hire/iti-electrician-in-asansol-raniganj & https://metromitra.com/jobs/iti-electrician-jobs-in-asansol-raniganj
+- **Haldia Port & Petrochemicals, West Bengal** (721607) — Estates: Haldia Dock Complex, Haldia Petrochemicals (HPL) Corridor, IOCL Refinery Zone, Chiranjibpur, Durgachak | Local ITIs: Govt. ITI Haldia, Govt. ITI Tamluk, Petrochemical Process Skill Institute | Hub Pages: https://metromitra.com/hire/iti-electrician-in-haldia & https://metromitra.com/jobs/iti-electrician-jobs-in-haldia
+- **Kharagpur Vidyasagar, West Bengal** (721301) — Estates: Vidyasagar Industrial Park, Nimpura Industrial Estate, Gokulpur Tata Metaliks Corridor, Kharagpur Railway Hub | Local ITIs: Govt. ITI Midnapore, Govt. ITI Hijli / Kharagpur, Ramakrishna Mission ITI | Hub Pages: https://metromitra.com/hire/iti-electrician-in-kharagpur & https://metromitra.com/jobs/iti-electrician-jobs-in-kharagpur
+- **Siliguri & North Bengal, West Bengal** (734001) — Estates: Dabgram Industrial Estate, Fulbari Truck & Logistics Terminus, Matigara, Ranidanga Industrial Park | Local ITIs: Govt. ITI Siliguri (Sevoke Rd), Govt. ITI Jalpaiguri, Matigara ITI | Hub Pages: https://metromitra.com/hire/iti-electrician-in-siliguri & https://metromitra.com/jobs/iti-electrician-jobs-in-siliguri
+- **Mumbai, Maharashtra** (400093) — Estates: Andheri MIDC (Marol/SEEPZ), Powai Commercial Corridor, BKC Commercial District, Lower Parel, Chandivali | Local ITIs: Govt. ITI Andheri, Govt. ITI Kurla, Govt. ITI Dadar (Byculla), Fr. Agnel ITI | Hub Pages: https://metromitra.com/hire/iti-electrician-in-mumbai & https://metromitra.com/jobs/iti-electrician-jobs-in-mumbai
+- **Navi Mumbai (Airoli & TTC), Maharashtra** (400708) — Estates: TTC Industrial Area (Turbhe/Pawane), Airoli Knowledge & Data Center Park, Mahape MIDC, Rabale MIDC, Taloja MIDC, Patalganga | Local ITIs: Govt. ITI Belapur / Turbhe, Govt. ITI Panvel, MSBSD Skill Center Navi Mumbai | Hub Pages: https://metromitra.com/hire/iti-electrician-in-navi-mumbai & https://metromitra.com/jobs/iti-electrician-jobs-in-navi-mumbai
+- **Thane & Bhiwandi, Maharashtra** (400604) — Estates: Wagle Industrial Estate Thane, Bhiwandi Mankoli/Dapoda 3PL Mega Hubs, Vasai-Virar, Boisar Tarapur MIDC | Local ITIs: Govt. ITI Thane (Wagle Estate), Govt. ITI Bhiwandi, Govt. ITI Palghar / Boisar | Hub Pages: https://metromitra.com/hire/iti-electrician-in-thane-bhiwandi & https://metromitra.com/jobs/iti-electrician-jobs-in-thane-bhiwandi
+- **Pune (PCMC & Bhosari), Maharashtra** (411026) — Estates: Pimpri-Chinchwad MIDC (PCMC), Bhosari MIDC, Hinjewadi Rajiv Gandhi IT Park, Wagholi, Shikrapur | Local ITIs: Govt. ITI Aundh (Pune), Govt. ITI Pimpri-Chinchwad, NTTF / Indo-German Tool Room Extension | Hub Pages: https://metromitra.com/hire/iti-electrician-in-pune & https://metromitra.com/jobs/iti-electrician-jobs-in-pune
+- **Chakan, Talegaon & Ranjangaon MIDC, Maharashtra** (410501) — Estates: Chakan MIDC Phases 1-5, Talegaon MIDC Auto/Food Park, Ranjangaon MIDC Five-Star Zone | Local ITIs: Govt. ITI Khed (Chakan), Govt. ITI Talegaon, Govt. ITI Shirur (Ranjangaon) | Hub Pages: https://metromitra.com/hire/iti-electrician-in-chakan-midc & https://metromitra.com/jobs/iti-electrician-jobs-in-chakan-midc
+- **Nashik (Ambad & Satpur MIDC), Maharashtra** (422010) — Estates: Ambad MIDC, Satpur MIDC, Sinnar MIDC (Musalgaon), Igatpuri | Local ITIs: Govt. ITI Satpur Nashik, Govt. ITI Sinnar, HAL Skill Development Hub | Hub Pages: https://metromitra.com/hire/iti-electrician-in-nashik & https://metromitra.com/jobs/iti-electrician-jobs-in-nashik
+- **Chhatrapati Sambhajinagar (Waluj & AURIC), Maharashtra** (431136) — Estates: Waluj MIDC, Shendra MIDC, Bidkin Industrial Node (DMIC AURIC), Chikalthana MIDC | Local ITIs: Govt. ITI Aurangabad (Station Rd), Govt. ITI Paithan, Indo-German Tool Room (IGTR) | Hub Pages: https://metromitra.com/hire/iti-electrician-in-chhatrapati-sambhajinagar & https://metromitra.com/jobs/iti-electrician-jobs-in-chhatrapati-sambhajinagar
+- **Nagpur (MIHAN & Butibori MIDC), Maharashtra** (441122) — Estates: MIHAN SEZ & Air Cargo, Butibori Five-Star MIDC, Hingna MIDC, Kalmeshwar | Local ITIs: Govt. ITI Nagpur (Shraddhanandpeth), Govt. ITI Hingna, Govt. ITI Butibori | Hub Pages: https://metromitra.com/hire/iti-electrician-in-nagpur & https://metromitra.com/jobs/iti-electrician-jobs-in-nagpur
+- **Kolhapur, Solapur & Satara, Maharashtra** (416122) — Estates: Gokul Shirgaon MIDC, Shiroli MIDC, Kagal Five-Star MIDC, Chincholi (Solapur), Satara MIDC | Local ITIs: Govt. ITI Kolhapur (Kalamba Rd), Govt. ITI Ichalkaranji, Govt. ITI Satara | Hub Pages: https://metromitra.com/hire/iti-electrician-in-kolhapur & https://metromitra.com/jobs/iti-electrician-jobs-in-kolhapur
+- **Ahmedabad & Sanand GIDC, Gujarat** (382110) — Estates: Sanand GIDC Phase 1 & 2 (Semiconductor/EV), Changodar, Naroda GIDC, Vatva GIDC, Bavla | Local ITIs: Govt. ITI Kubernagar Ahmedabad, Govt. ITI Sarkhej, Govt. ITI Sanand | Hub Pages: https://metromitra.com/hire/iti-electrician-in-ahmedabad-sanand & https://metromitra.com/jobs/iti-electrician-jobs-in-ahmedabad-sanand
+- **Surat, Hazira & Ankleshwar-Dahej, Gujarat** (394270) — Estates: Hazira Heavy Engineering & LNG Zone, Sachin GIDC, Ankleshwar Chemical GIDC, Dahej PCPIR SEZ, Vapi, Mundra, Jamnagar | Local ITIs: Govt. ITI Majura Gate Surat, Govt. ITI Ankleshwar, Govt. ITI Bharuch | Hub Pages: https://metromitra.com/hire/iti-electrician-in-surat-hazira & https://metromitra.com/jobs/iti-electrician-jobs-in-surat-hazira
+- **Vadodara & Rajkot, Gujarat** (390010) — Estates: Makarpura GIDC, Savli Industrial Estate, Halol EV/Auto Belt, Shapar-Veraval & Metoda (Rajkot) | Local ITIs: Govt. ITI Tarsali Vadodara, Govt. ITI Aji Rajkot | Hub Pages: https://metromitra.com/hire/iti-electrician-in-vadodara-rajkot & https://metromitra.com/jobs/iti-electrician-jobs-in-vadodara-rajkot
+- **Chennai, Sriperumbudur & Oragadam, Tamil Nadu** (602105) — Estates: Sriperumbudur SIPCOT, Oragadam Auto Corridor, Ambattur Industrial Estate, Guindy SIDCO, Thoothukudi | Local ITIs: Govt. ITI Guindy Chennai, Govt. ITI Ambattur, Govt. ITI Sriperumbudur | Hub Pages: https://metromitra.com/hire/iti-electrician-in-chennai-sriperumbudur & https://metromitra.com/jobs/iti-electrician-jobs-in-chennai-sriperumbudur
+- **Hosur (EV Hub) & Coimbatore, Tamil Nadu** (635126) — Estates: Hosur SIPCOT Phase 1 & 2 (EV/Auto), Coimbatore Kurichi & Peelamedu SIDCO, Tiruppur Textile Belt, Tiruchirappalli, Madurai | Local ITIs: Govt. ITI Hosur, Govt. ITI Coimbatore (Mettupalayam Rd), PSG Industrial Institute | Hub Pages: https://metromitra.com/hire/iti-electrician-in-hosur-coimbatore & https://metromitra.com/jobs/iti-electrician-jobs-in-hosur-coimbatore
+- **Gurugram, IMT Manesar & Faridabad, Delhi NCR (DL/HR/UP)** (122050) — Estates: IMT Manesar Sectors 1-8, Udyog Vihar Phase 1-5, Faridabad Sector 24-25, Bhiwadi (Rajasthan Border), Sonipat, Panipat | Local ITIs: Govt. ITI Gurugram (Mahrauli Rd), Govt. ITI Faridabad, Maruti-Suzuki Japan-India Institute (JIM) | Hub Pages: https://metromitra.com/hire/iti-electrician-in-gurugram-manesar & https://metromitra.com/jobs/iti-electrician-jobs-in-gurugram-manesar
+- **Noida, Greater Noida & Ghaziabad, Delhi NCR (DL/HR/UP)** (201301) — Estates: Noida Sector 63 Electronics Hub, Ecotech Greater Noida (Mobile/EMS), Yotta Data Center Park, Sahibabad Site-IV Ghaziabad | Local ITIs: Govt. ITI Noida (Sector 31), Govt. ITI Ghaziabad, Govt. ITI Dadri | Hub Pages: https://metromitra.com/hire/iti-electrician-in-noida-greater-noida & https://metromitra.com/jobs/iti-electrician-jobs-in-noida-greater-noida
+- **Hyderabad (HITEC City & Patancheru), Telangana & Andhra Pradesh** (500081) — Estates: HITEC City & Financial District, Patancheru IDA, Jeedimetla Phase 1-5, Genome Valley & Pharma City, Fab City | Local ITIs: Govt. ITI Mallepally Hyderabad, Govt. ITI Sanathnagar, Govt. ITI Patancheru | Hub Pages: https://metromitra.com/hire/iti-electrician-in-hyderabad & https://metromitra.com/jobs/iti-electrician-jobs-in-hyderabad
+- **Visakhapatnam, Sri City & Tirupati, Telangana & Andhra Pradesh** (517646) — Estates: Sri City Multi-Product SEZ (Tada), Tirupati Electronics EMC, Vizag Brandix/Pharma/AI Data Center Hub, Vijayawada Autonagar | Local ITIs: Govt. ITI Tada / Sullurpeta, Govt. ITI Tirupati, Govt. ITI Kancharapalem Visakhapatnam | Hub Pages: https://metromitra.com/hire/iti-electrician-in-visakhapatnam-sri-city & https://metromitra.com/jobs/iti-electrician-jobs-in-visakhapatnam-sri-city
+- **Jaipur, Neemrana & Kota, Rajasthan** (302022) — Estates: RIICO Sitapura Jaipur, Neemrana Japanese Zone, Kota Indraprastha, Udaipur Sukher | Local ITIs: Govt. ITI Jaipur (Bani Park), Govt. ITI Behror / Neemrana | Hub Pages: https://metromitra.com/hire/iti-electrician-in-jaipur-neemrana & https://metromitra.com/jobs/iti-electrician-jobs-in-jaipur-neemrana
+- **Bhubaneswar, Rourkela & Kalinganagar, Odisha** (751010) — Estates: Mancheswar Industrial Estate Bhubaneswar, Kalinganagar Steel Hub, Rourkela Industrial Estate, Paradeep Port Refinery | Local ITIs: Govt. ITI Bhubaneswar (World Skill Center), Govt. ITI Rourkela, Govt. ITI Cuttack | Hub Pages: https://metromitra.com/hire/iti-electrician-in-bhubaneswar-kalinganagar & https://metromitra.com/jobs/iti-electrician-jobs-in-bhubaneswar-kalinganagar
+- **Jamshedpur (Adityapur), Ranchi & Bokaro, Jharkhand** (832109) — Estates: Adityapur Industrial Area (Phases 1-7), Gamharia Heavy Engineering, Tupudana Ranchi, Bokaro Steel Industrial Belt | Local ITIs: Govt. ITI Adityapur, Tata Steel Technical Institute (SNTI), Govt. ITI Hehal Ranchi | Hub Pages: https://metromitra.com/hire/iti-electrician-in-jamshedpur-ranchi & https://metromitra.com/jobs/iti-electrician-jobs-in-jamshedpur-ranchi
+- **Indore (Pithampur) & Bhopal, Madhya Pradesh** (454775) — Estates: Pithampur Sector 1-3 & SEZ, Sanwer Road Industrial Area, Mandideep Bhopal, Govindpura | Local ITIs: Govt. Divisional ITI Indore (Nanda Nagar), Govt. ITI Pithampur, Govt. ITI Govindpura Bhopal | Hub Pages: https://metromitra.com/hire/iti-electrician-in-indore-pithampur & https://metromitra.com/jobs/iti-electrician-jobs-in-indore-pithampur
+- **Ludhiana, Mohali & Baddi, Punjab & Himachal Pradesh** (141010) — Estates: Ludhiana Focal Point Phases 1-8, Mohali IT & Electronics, Baddi-Barotiwala-Nalagarh Pharma Hub | Local ITIs: Govt. ITI Gill Road Ludhiana, Govt. ITI Nalagarh / Baddi, Govt. ITI Mohali | Hub Pages: https://metromitra.com/hire/iti-electrician-in-ludhiana-baddi & https://metromitra.com/jobs/iti-electrician-jobs-in-ludhiana-baddi
+- **Kochi & Thiruvananthapuram, Kerala** (682030) — Estates: Kalamassery KINFRA Park, Cochin Shipyard & Vallarpadam Port, Infopark Kochi, Technopark Thiruvananthapuram | Local ITIs: Govt. ITI Kalamassery, Govt. ITI Chackai Thiruvananthapuram | Hub Pages: https://metromitra.com/hire/iti-electrician-in-kochi-trivandrum & https://metromitra.com/jobs/iti-electrician-jobs-in-kochi-trivandrum
+- **Guwahati, Assam & Northeast** (781031) — Estates: Amingaon Export Park, Changsari Mega Logistics Hub, Bamunimaidam Industrial Estate, Noonmati Refinery | Local ITIs: Govt. ITI Guwahati (Rehabari), Govt. ITI Amingaon | Hub Pages: https://metromitra.com/hire/iti-electrician-in-guwahati & https://metromitra.com/jobs/iti-electrician-jobs-in-guwahati
+
+## 5. Original Data-Bait Benchmark Summary (2026–27)
+URL: https://metromitra.com/guides/zero-brokerage-iti-technician-hiring-benchmark-2026
+- Traditional recruitment brokers deduct 15%–28% monthly contractor margins.
+- MetroMitra direct zero-brokerage hiring saves workshops ₹2,500–₹4,500 per technician monthly while increasing worker net take-home pay directly via UPI or bank transfer.

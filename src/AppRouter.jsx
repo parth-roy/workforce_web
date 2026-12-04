@@ -34,6 +34,12 @@ import KarnatakaProgrammaticComboPage from './pages/b2b/karnataka/KarnatakaProgr
 import KarnatakaMinimumWagesPage from './pages/b2b/karnataka/KarnatakaMinimumWagesPage';
 import BulkManpowerCostCalculator from './pages/b2b/karnataka/BulkManpowerCalculatorPage';
 
+import ITINationalHubPage from './pages/iti/ITINationalHubPage';
+import ITIStateHubPage from './pages/iti/ITIStateHubPage';
+import ITIDemandPage from './pages/iti/ITIDemandPage';
+import ITIWorkerJobPage from './pages/iti/ITIWorkerJobPage';
+import ITIBenchmarkReportPage from './pages/iti/ITIBenchmarkReportPage';
+
 import ContractorPage from './pages/contractor/ContractorPage';
 import CorporatePage from './pages/corporate/CorporatePage';
 
@@ -56,6 +62,14 @@ function ServiceDispatcher() {
   return <IndividualServicePage />;
 }
 
+function JobRoleDispatcher() {
+  const { role } = useParams();
+  if (role && role.toLowerCase().startsWith('iti-')) {
+    return <ITIWorkerJobPage roleSlugProp={role} />;
+  }
+  return <RolePage />;
+}
+
 export default function AppRouter() {
   const location = useLocation();
   const hideHeaderFooter = location.pathname === '/checkout' || location.pathname === '/user/orders';
@@ -72,9 +86,10 @@ export default function AppRouter() {
       {/* Worker Routes */}
       <Route path="/jobs" element={<WorkerHubPage />} />
       <Route path="/jobs/roles" element={<WorkerRolesDirectoryPage />} />
+      <Route path="/jobs/iti-technicians" element={<ITINationalHubPage mode="worker" />} />
       <Route path="/jobs/location/:location" element={<LocationPage />} />
       <Route path="/jobs/detail/:jobId" element={<JobDetailPage />} />
-      <Route path="/jobs/:role" element={<RolePage />} />
+      <Route path="/jobs/:role" element={<JobRoleDispatcher />} />
       <Route path="/jobs/:role/:location" element={<RoleLocationPage />} />
       
       <Route path="/join-as-worker" element={<WorkerOnboardingPage />} />
@@ -110,6 +125,12 @@ export default function AppRouter() {
       <Route path="/karnataka/services/:comboSlug" element={<KarnatakaProgrammaticComboPage />} />
       <Route path="/karnataka/guides/karnataka-minimum-wages-2026-contract-labour" element={<KarnatakaMinimumWagesPage />} />
       <Route path="/karnataka/calculators/bulk-manpower-cost" element={<BulkManpowerCostCalculator />} />
+
+      {/* MMT ITI Skilled Workforce SEO, GEO & Lead Machine Routes */}
+      <Route path="/hire-iti-technicians" element={<ITINationalHubPage mode="hirer" />} />
+      <Route path="/hire/:itiSlug" element={<ITIDemandPage />} />
+      <Route path="/locations/:state/iti-manpower" element={<ITIStateHubPage />} />
+      <Route path="/guides/zero-brokerage-iti-technician-hiring-benchmark-2026" element={<ITIBenchmarkReportPage />} />
 
       {/* Shared/Supporting Routes */}
       <Route path="/about" element={<AboutPage />} />

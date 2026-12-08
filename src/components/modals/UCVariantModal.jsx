@@ -30,13 +30,10 @@ export default function UCVariantModal({ item, isOpen, onClose }) {
 
         {/* Content (Scrollable) */}
         <div className="p-6 overflow-y-auto flex-1 min-h-0">
-          {item.rating && (
-            <div className="flex items-center gap-2 mb-6">
-              <Star className="w-5 h-5 fill-black text-black" />
-              <span className="font-bold">{item.rating.split(' ')[0]}</span>
-              <span className="text-slate-500">{item.rating.split(' ').slice(1).join(' ')}</span>
-            </div>
-          )}
+          <div className="flex items-center gap-2 mb-6 text-xs font-bold text-emerald-700">
+            <Star className="w-4 h-4 fill-emerald-600 text-emerald-600" />
+            <span>Aadhaar-Verified Professionals · Transparent Doorstep Rate</span>
+          </div>
 
           <div className="space-y-4 mb-8">
             {item.options.map((variant) => {
@@ -62,11 +59,9 @@ export default function UCVariantModal({ item, isOpen, onClose }) {
                         <span className="font-bold">₹{variant.price}</span>
                         <span className="text-slate-500">• {variant.time}</span>
                       </div>
-                      {variant.rating && (
-                        <div className="flex items-center gap-1 text-xs text-slate-600 mt-1">
-                          <Star className="w-3 h-3 fill-black text-black" /> {variant.rating}
-                        </div>
-                      )}
+                      <div className="flex items-center gap-1 text-xs text-emerald-700 font-semibold mt-1">
+                        <span>Verified Skilled Technician</span>
+                      </div>
                     </div>
                   </div>
                   

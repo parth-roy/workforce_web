@@ -15,8 +15,37 @@ const API_BASE =
   'https://api.gomytruck.com/api/v1';
 
 /**
- * Generate realistic local ITI technician preview profiles for Hirer Instant Unlock flow.
- * Used as display previews (masked numbers) before user unlocks or submits inquiry.
+ * Consistent cluster + trade technician pool estimate shared between hero and sticky widgets.
+ */
+export function getClusterTradeDisplayCount(trade, cluster, isCitySpecific = true) {
+  if (!isCitySpecific) return 420;
+  const base = Number(cluster?.liveWorkerBaseCount || 32);
+  const rank = Number(trade?.rank || 1);
+  return Math.max(18, Math.round(base * 0.45) + (rank % 15));
+}
+
+function formatExperienceTieredDailyRate(baseRateStr, yearsExp) {
+  const nums = String(baseRateStr || '').replace(/,/g, '').match(/\d+/g);
+  if (!nums || nums.length < 2) {
+    if (yearsExp <= 3) return '₹550 – ₹700 / day';
+    if (yearsExp <= 5) return '₹700 – ₹880 / day';
+    return '₹850 – ₹1,100 / day';
+  }
+  const low = Number(nums[0]);
+  const high = Number(nums[1]);
+  const span = Math.max(100, high - low);
+  if (yearsExp <= 3) {
+    return `₹${low} – ₹${low + Math.round(span * 0.45)} / day`;
+  }
+  if (yearsExp <= 5) {
+    return `₹${low + Math.round(span * 0.25)} – ₹${low + Math.round(span * 0.75)} / day`;
+  }
+  return `₹${low + Math.round(span * 0.55)} – ₹${high + Math.round(span * 0.15)} / day`;
+}
+
+/**
+ * Generate indicative local ITI technician preview profiles for Hirer Instant Unlock flow.
+ * Used as display previews (salted masks) before user unlocks or submits inquiry.
  */
 export function buildLocalITIPreviews(trade, cluster) {
   const FIRST = ['Rakesh', 'Santosh', 'Prakash', 'Mahesh', 'Subhash', 'Arvind', 'Kiran', 'Dinesh'];
@@ -32,22 +61,21 @@ export function buildLocalITIPreviews(trade, cluster) {
   return Array.from({ length: 4 }, (_, idx) => {
     const firstName = FIRST[(idx + (trade?.rank || 1)) % FIRST.length];
     const lastName = lasts[(idx * 2 + (trade?.rank || 1)) % lasts.length];
-    const prefix = ['98', '97', '96', '99'][idx % 4];
-    const last2 = String(21 + ((idx * 17 + (trade?.rank || 3)) % 77));
-    const yearsExp = 2 + ((idx * 2 + (trade?.rank || 1)) % 7);
-    const certBody = idx % 2 === 0 ? 'NCVT Verified' : 'SCVT + Aadhaar Verified';
+    const yearsExp = [2, 4, 6, 8][idx % 4];
+    const certBody = idx % 2 === 0 ? 'NCVT Trade Track' : 'SCVT + KYC Eligible';
 
     return {
       id: `iti-prev-${trade?.slug || 'tech'}-${cluster?.slug || 'hub'}-${idx}`,
-      name: `${firstName} ${lastName}`,
+      name: `${firstName} ${lastName.charAt(0)}.`,
       tradeName: trade?.name || 'ITI Technician',
       experience: `${yearsExp} Yrs Exp`,
       certBadge: certBody,
       itiSource: itis[idx % itis.length],
       locality: estates[idx % estates.length],
-      expectedRate: trade?.dailyHireRate || '₹650 – ₹950 / day',
+      expectedRate: formatExperienceTieredDailyRate(trade?.dailyHireRate, yearsExp),
       expectedMonthly: trade?.experiencedMonthly || '₹22,000 – ₹34,000 / mo',
-      maskedPhone: `${prefix}XXXXXX${last2}`,
+      maskedPhone: '98XXXXXX0' + ((idx + 1) % 9),
+      isIndicativePreview: true,
     };
   });
 }

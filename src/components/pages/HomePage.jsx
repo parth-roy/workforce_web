@@ -220,7 +220,7 @@ export default function HomePage() {
                       <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover/unlock:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none" />
                       <Zap className="w-3.5 h-3.5 shrink-0 animate-pulse" />
                       <span className="relative z-10 leading-tight">
-                        Unlock 10 Worker Numbers · <span className="line-through opacity-70">₹500</span> ₹49
+                        Unlock 10 Worker Numbers · Flat ₹49
                       </span>
                     </Link>
 

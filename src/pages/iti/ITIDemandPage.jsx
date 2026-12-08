@@ -25,6 +25,7 @@ import {
   ITILocalPreviewGrid,
   ITIStickyBottomBar
 } from '../../components/iti/ITILeadWidgets';
+import { getClusterTradeDisplayCount } from '../../utils/leadTracker';
 
 export default function ITIDemandPage() {
   const { itiSlug } = useParams();
@@ -76,7 +77,7 @@ export default function ITIDemandPage() {
   const cityName = isCitySpecific ? cluster.name : 'India';
   const stateName = isCitySpecific ? cluster.state : 'Karnataka, Maharashtra, West Bengal & Pan-India';
   const canonicalPath = isCitySpecific ? `/hire/${trade.urlTradeSlug}-in-${cluster.slug}` : `/hire/${trade.urlTradeSlug}`;
-  const liveCount = isCitySpecific ? Math.max(18, Math.round(cluster.liveWorkerBaseCount * 0.45) + (trade.rank % 15)) : 420;
+  const liveCount = getClusterTradeDisplayCount(trade, cluster, isCitySpecific);
 
   const pageTitle = isCitySpecific
     ? formatITIMetaTitle(`Hire ${trade.name} in ${cluster.name} Directly | ₹0 Brokerage – MMT`)
@@ -535,7 +536,7 @@ export default function ITIDemandPage() {
         </div>
       </div>
 
-      <ITIStickyBottomBar mode="hirer" trade={trade} cluster={cluster} />
+      <ITIStickyBottomBar mode="hirer" trade={trade} cluster={cluster} liveCount={liveCount} />
     </>
   );
 }

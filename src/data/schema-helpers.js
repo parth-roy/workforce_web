@@ -34,7 +34,9 @@ export function createOrganizationSchema() {
     {
       '@id': PARENT_ORG_ID,
       '@type': 'Organization',
-      name: 'Parther Technologies Pvt. Ltd.',
+      name: 'Parther Technologies Private Limited',
+      legalName: 'Parther Technologies Private Limited',
+      taxID: 'U62099WR2026PTC293183',
       url: 'https://parthertech.com',
       address: METROMITRA_POSTAL_SCHEMAS
     },
@@ -42,7 +44,7 @@ export function createOrganizationSchema() {
       '@id': ORG_ID,
       '@type': 'Organization',
       name: 'MetroMitra',
-      legalName: 'MetroMitra Gig Workforce Technologies',
+      legalName: 'Parther Technologies Private Limited',
       description: 'Pan-India On-Demand Gig Workforce & Blue-Collar Staffing Platform',
       url: BASE_URL,
       logo: `${BASE_URL}/logo.png`,
@@ -60,7 +62,8 @@ export function createOrganizationSchema() {
       ],
       contactPoint: {
         '@type': 'ContactPoint',
-        telephone: '+91-6291957542',
+        telephone: '+91-9331488999',
+        email: 'support@metromitra.com',
         contactType: 'customer service',
         areaServed: 'IN',
         availableLanguage: ['English', 'Hindi', 'Bengali']
@@ -170,7 +173,7 @@ export function createJobPostingSchema({ job, path }) {
     hiringOrganization: {
       '@type': 'Organization',
       name: job.hiringOrganization?.name || 'MetroMitra',
-      legalName: 'MetroMitra Gig Workforce Technologies',
+      legalName: 'Parther Technologies Private Limited',
       sameAs: 'https://metromitra.com',
       logo: `${BASE_URL}/logo.png`,
     },
@@ -227,7 +230,7 @@ export function createRoleLocationJobPostingSchema({ role, location, path }) {
     hiringOrganization: {
       '@type': 'Organization',
       name: 'MetroMitra',
-      legalName: 'MetroMitra Gig Workforce Technologies',
+      legalName: 'Parther Technologies Private Limited',
       sameAs: 'https://metromitra.com',
       logo: `${BASE_URL}/logo.png`,
     },
@@ -312,7 +315,7 @@ export function createLocalBusinessSchema({ name, city, state, postalCode, geo, 
     description: `On-demand workforce and local home services in ${city || 'India'} provided by Metro Mitra.`,
     url: canonicalUrl,
     image: `${BASE_URL}/logo.png`,
-    telephone: '+91-6291957542',
+    telephone: '+91-9331488999',
     priceRange: '₹₹',
     parentOrganization: { '@id': ORG_ID },
     address: {

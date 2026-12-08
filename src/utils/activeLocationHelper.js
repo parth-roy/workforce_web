@@ -8,9 +8,79 @@
 
 import { ITI_INDUSTRIAL_CLUSTERS, getITIClusterBySlug } from '../data/itiIndustrialClusters.js';
 import { STATE_WAGES_REGISTRY } from '../data/stateWagesRegistry.js';
+import { mockLocations } from '../data/mock/locations.js';
 
-export function resolveActiveLocation(pathname = '', contextCity = null) {
+function resolveSlugToLocationObject(rawSlug) {
+  if (!rawSlug) return null;
+  const cleanSlug = String(rawSlug).trim().toLowerCase();
+  if (!cleanSlug) return null;
+  const matched = mockLocations.find(
+    (l) => l.slug?.toLowerCase() === cleanSlug || l.name?.toLowerCase() === cleanSlug
+  );
+  if (matched) {
+    return {
+      name: matched.name,
+      slug: matched.slug,
+      state: matched.state || 'India',
+      stateSlug: matched.state ? matched.state.toLowerCase().replace(/\s+/g, '-') : null,
+      regionZone: matched.region || null,
+      isExplicitLocation: true,
+    };
+  }
+  const formattedName = cleanSlug
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return {
+    name: formattedName,
+    slug: cleanSlug,
+    state: 'India',
+    stateSlug: null,
+    regionZone: null,
+    isExplicitLocation: true,
+  };
+}
+
+export function resolveActiveLocation(pathname = '', contextCity = null, search = '') {
   const path = String(pathname || '').toLowerCase();
+  const segments = path.split('/').filter(Boolean);
+
+  // 0. /services/:service/:location, /hire-workers/:service/:location, /jobs/location/:location, /jobs/:role/:location
+  if (
+    segments[0] === 'services' &&
+    segments.length >= 3 &&
+    !['hire', 'categories', 'how-it-works', 'faq'].includes(segments[2])
+  ) {
+    const locObj = resolveSlugToLocationObject(segments[2]);
+    if (locObj) return locObj;
+  }
+
+  if (segments[0] === 'hire-workers' && segments.length >= 3) {
+    const locObj = resolveSlugToLocationObject(segments[2]);
+    if (locObj) return locObj;
+  }
+
+  if (segments[0] === 'jobs' && segments[1] === 'location' && segments[2]) {
+    const locObj = resolveSlugToLocationObject(segments[2]);
+    if (locObj) return locObj;
+  }
+
+  if (
+    segments[0] === 'jobs' &&
+    segments.length >= 3 &&
+    !['location', 'detail', 'roles', 'iti-technicians'].includes(segments[1])
+  ) {
+    const locObj = resolveSlugToLocationObject(segments[2]);
+    if (locObj) return locObj;
+  }
+
+  if (segments[0] === 'direct-contact' && search) {
+    const qp = new URLSearchParams(search);
+    const cityParam = qp.get('city');
+    if (cityParam) {
+      const locObj = resolveSlugToLocationObject(cityParam);
+      if (locObj) return locObj;
+    }
+  }
 
   // 1. /hire/iti-...-in-<cluster> or /jobs/iti-...-jobs-in-<cluster>
   if (path.startsWith('/hire/') || path.startsWith('/jobs/iti-')) {

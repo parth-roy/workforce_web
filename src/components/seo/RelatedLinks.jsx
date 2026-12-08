@@ -96,7 +96,7 @@ export function RelatedLocations({ basePath = '/jobs/location', max = 10, suffix
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-xl font-semibold text-slate-900">{title}</h3>
         <Link to="/directory" className="text-sm font-semibold text-emerald-600 hover:underline">
-          View All 500+ Cities →
+          View Active Cities Directory →
         </Link>
       </div>
       <ul className="flex flex-wrap gap-2">

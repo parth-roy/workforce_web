@@ -50,12 +50,10 @@ export default function UCServiceItem({ item, onViewDetails, onAddClick }) {
           {item.title}
         </h3>
         
-        <div className="flex items-center gap-2 text-sm text-slate-600 mb-2">
-          <div className="flex items-center gap-1 text-black font-semibold">
-            <Star className="w-4 h-4 fill-black text-black" />
-            {item.rating.split(' ')[0]}
-          </div>
-          <span>{item.rating.split(' ').slice(1).join(' ')}</span>
+        <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 mb-2">
+          <span>Aadhaar-Verified Local Pros</span>
+          <span className="text-slate-400">•</span>
+          <span className="text-slate-600">Upfront Rate</span>
         </div>
         
         <div className="flex items-center gap-2 mb-2">

@@ -131,9 +131,9 @@ export default function ServiceCatalogLayout({ service }) {
           <div className="sticky top-24 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
             <div className="p-5 border-b border-slate-100">
               <h1 className="text-3xl font-bold text-slate-900 mb-2">Electrician</h1>
-              <div className="flex items-center gap-1 text-sm font-bold text-slate-700">
-                <Star className="w-4 h-4 fill-slate-900 text-slate-900" />
-                4.87 (2.8M bookings)
+              <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-700">
+                <Star className="w-4 h-4 fill-emerald-600 text-emerald-600" />
+                Verified Local Pros · 0% Commission
               </div>
             </div>
             
@@ -195,9 +195,8 @@ export default function ServiceCatalogLayout({ service }) {
                             <h3 className="text-lg font-bold text-slate-900 mb-1 group-hover:text-emerald-700 transition-colors cursor-pointer" onClick={() => handleAddClick(service)}>
                               {service.title}
                             </h3>
-                            <div className="flex items-center gap-1 text-sm font-bold text-slate-700 mb-2">
-                              <Star className="w-4 h-4 fill-slate-900 text-slate-900" />
-                              {service.rating} <span className="text-slate-500 font-normal">({service.reviews} reviews)</span>
+                            <div className="flex items-center gap-1 text-xs font-semibold text-emerald-700 mb-2">
+                              <span>Aadhaar KYC Verified · Transparent Pricing</span>
                             </div>
                             <p className="font-bold text-slate-900 mb-2">{service.priceText}</p>
                             
@@ -308,9 +307,8 @@ export default function ServiceCatalogLayout({ service }) {
             <div className="overflow-y-auto custom-scrollbar flex-1">
               <div className="p-6 pb-4 border-b border-slate-100">
                 <h2 className="text-2xl font-bold text-slate-900 pr-10">{selectedService.title}</h2>
-                <div className="flex items-center gap-1 text-sm font-bold text-slate-700 mt-2 mb-2">
-                  <Star className="w-4 h-4 fill-slate-900 text-slate-900" />
-                  {selectedService.rating} <span className="text-slate-500 font-normal">({selectedService.reviews} reviews)</span>
+                <div className="flex items-center gap-1 text-xs font-semibold text-emerald-700 mt-2 mb-2">
+                  <span>Aadhaar KYC Verified · Direct Local Dispatch</span>
                 </div>
               </div>
               
@@ -328,9 +326,8 @@ export default function ServiceCatalogLayout({ service }) {
                               <img src={opt.image} alt={opt.title} className="w-full h-full object-cover" />
                             </div>
                           </div>
-                          <div className="flex items-center gap-1 text-xs font-bold text-slate-700 mb-2">
-                            <Star className="w-3 h-3 fill-slate-900 text-slate-900" />
-                            {opt.rating} <span className="text-slate-500 font-normal">({opt.reviews} reviews)</span>
+                          <div className="flex items-center gap-1 text-xs font-semibold text-emerald-700 mb-2">
+                            <span>Verified Local Service</span>
                           </div>
                           <p className="font-bold text-slate-900">₹{opt.price}</p>
                         </div>

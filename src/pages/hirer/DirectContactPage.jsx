@@ -58,51 +58,26 @@ const TRUST_ITEMS = [
 ];
 
 const HOW_IT_WORKS = [
-  { step: '01', title: 'Choose Category & City', desc: 'Select the trade you need and your city from our 500+ service operational hubs.' },
+  { step: '01', title: 'Choose Category & City', desc: 'Select the trade you need and your city from our active operational hubs.' },
   { step: '02', title: 'Scan UPI QR & Pay Rs.49', desc: 'One-time flat fee via Parther Technologies official UPI QR. Zero subscription or agency margin.' },
   { step: '03', title: 'Direct WhatsApp & Call',  desc: 'Instantly view all 10 unmasked phone numbers. Call or message on WhatsApp directly with zero middleman.' },
 ];
 
-// Fallback generator for realistic trade profiles if server is offline
-function generateFallbackWorkers(category, city) {
-  const FIRST_NAMES = ['Farooq', 'Nasim', 'Rajesh', 'Suresh', 'Amit', 'Manoj', 'Bikash', 'Santosh', 'Imran', 'Dinesh'];
-  const LAST_NAMES = ['Gowda', 'Yadav', 'Sharma', 'Mondal', 'Verma', 'Das', 'Singh', 'Patel', 'Ansari', 'Ghosh'];
-  
-  return Array.from({ length: 10 }, (_, i) => {
-    const fn = FIRST_NAMES[i % FIRST_NAMES.length];
-    const ln = LAST_NAMES[(i * 3) % LAST_NAMES.length];
-    const prefix = ['98', '99', '97', '96', '93', '94', '95', '91', '89', '88'][i % 10];
-    const mid = String(100000 + (i * 38291) % 900000);
-    const last2 = String(10 + (i * 17) % 89);
-    const fullPhone = `${prefix}${mid}${last2}`;
-    const masked = `${prefix}******${last2}`;
+const UNLOCK_CACHE_TTL_MS = 72 * 60 * 60 * 1000; // 72 hours
 
-    return {
-      id: `fallback-${category.id}-${i}`,
-      name: `${fn} ${ln}`,
-      jobType: category.trade,
-      city: city.name,
-      area: `${city.name} Central Area`,
-      experience: `${3 + (i % 7)} Years Exp`,
-      price: `₹${500 + (i % 6) * 50} / day`,
-      skills: `Certified ${category.label} · Tools Equipped · Aadhaar Verified`,
-      rating: (4.7 + (i % 3) * 0.1).toFixed(1),
-      reviews: 22 + i * 5,
-      distance: (1.2 + (i * 0.4)).toFixed(1) + ' km away',
-      status: 'Aadhaar Verified',
-      phoneMasked: masked,
-      phoneRaw: fullPhone,
-    };
-  });
+function isEnvelopeFresh(envelope) {
+  if (!envelope || !envelope.unlockedAt) return false;
+  const unlockedMs = new Date(envelope.unlockedAt).getTime();
+  if (!Number.isFinite(unlockedMs)) return false;
+  return Date.now() - unlockedMs < UNLOCK_CACHE_TTL_MS;
 }
 
-// Helper to extract first 2 and last 2 digits for clear display, and middle 6 for security blur
-function getPhoneDisplayParts(phoneRaw, phoneMasked) {
-  const clean = String(phoneRaw || phoneMasked || '9876543210').replace(/\D/g, '');
-  const prefix = clean.length >= 4 ? clean.slice(0, 2) : '98';
-  const suffix = clean.length >= 4 ? clean.slice(-2) : '21';
-  const middle = clean.length >= 8 ? clean.slice(2, -2) : '765432';
-  return { prefix, suffix, middle };
+// Helper to extract display segments from masked phone only (never consumes raw numbers)
+function getPhoneDisplayParts(phoneMasked) {
+  const str = String(phoneMasked || '98XXXXXX21').trim();
+  const prefix = str.slice(0, 2) || '98';
+  const suffix = str.slice(-2) || '21';
+  return { prefix, suffix, middle: '••••••' };
 }
 
 export default function DirectContactPage() {
@@ -189,8 +164,8 @@ export default function DirectContactPage() {
     }
   }, [searchParams, currentCity]);
 
-  // Worker list state
-  const [workers, setWorkers] = useState(() => generateFallbackWorkers(initialService, initialCity));
+  // Worker list state (populated strictly from live database preview)
+  const [workers, setWorkers] = useState([]);
   const [isLoadingWorkers, setIsLoadingWorkers] = useState(false);
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [unmaskedNumbers, setUnmaskedNumbers] = useState({});
@@ -240,7 +215,7 @@ export default function DirectContactPage() {
     };
   }, [isQRModalOpen, isRestoreModalOpen, isLoginAlertModalOpen, isRazorpayModalOpen, isSuccessModalOpen, isWorkerModalOpen]);
 
-  // Check local storage for unlocked status on service or city change
+  // Check local storage for unlocked status on service or city change (with 72-hr expiry)
   useEffect(() => {
     const storageKey = `unlocked_dc_${selectedService.id}_${selectedCity.slug}`;
     if (typeof window !== 'undefined') {
@@ -248,6 +223,13 @@ export default function DirectContactPage() {
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
+          if (parsed?.unlockedAt && !isEnvelopeFresh(parsed)) {
+            localStorage.removeItem(storageKey);
+            setIsUnlocked(false);
+            setUnmaskedNumbers({});
+            setUnlockedMetadata(null);
+            return;
+          }
           setIsUnlocked(true);
           // Supports both simple map and rich envelope format
           if (parsed.unmaskedNumbers) {
@@ -269,7 +251,7 @@ export default function DirectContactPage() {
     }
   }, [selectedService.id, selectedCity.slug]);
 
-  // Fetch 10 workers from backend form-gig-leads or fallback
+  // Fetch up to 10 verified local workers from backend form-gig-leads (honest empty waitlist if none)
   useEffect(() => {
     let isMounted = true;
     setIsLoadingWorkers(true);
@@ -280,14 +262,14 @@ export default function DirectContactPage() {
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+        if (data.success && Array.isArray(data.data)) {
           if (isMounted) setWorkers(data.data.slice(0, 10));
           return;
         }
-        throw new Error('No data returned');
+        if (isMounted) setWorkers([]);
       } catch {
         if (isMounted) {
-          setWorkers(generateFallbackWorkers(selectedService, selectedCity));
+          setWorkers([]);
         }
       } finally {
         if (isMounted) setIsLoadingWorkers(false);
@@ -327,15 +309,11 @@ export default function DirectContactPage() {
               unmaskedMap[w.id] = w.phone;
             });
           }
-          workers.forEach((w) => {
-            if (!unmaskedMap[w.id] && w.phoneRaw) {
-              unmaskedMap[w.id] = w.phoneRaw;
-            }
-          });
           const envelope = {
             isUnlocked: true,
             unmaskedNumbers: unmaskedMap,
             customerPhone: storedPhone,
+            unlockToken: verifyData.data?.unlockToken || null,
             serviceId: selectedService.id,
             serviceLabel: selectedService.label,
             citySlug: selectedCity.slug,
@@ -372,29 +350,36 @@ export default function DirectContactPage() {
     if (cleanPhone.length < 10) return;
 
     try {
-      const url = `${API_BASE}/payments/check-direct-contact-status?phone=${cleanPhone}&service=${encodeURIComponent(selectedService.label)}&city=${encodeURIComponent(selectedCity.name)}`;
+      const storageKey = `unlocked_dc_${selectedService.id}_${selectedCity.slug}`;
+      let savedToken = '';
+      if (typeof window !== 'undefined') {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(storageKey) || 'null');
+          if (parsed?.unlockToken) savedToken = parsed.unlockToken;
+        } catch {
+          // ignore
+        }
+      }
+      const tokenQuery = savedToken ? `&unlockToken=${encodeURIComponent(savedToken)}` : '';
+      const url = `${API_BASE}/payments/check-direct-contact-status?phone=${cleanPhone}&service=${encodeURIComponent(selectedService.label)}&city=${encodeURIComponent(selectedCity.name)}${tokenQuery}`;
       const res = await fetch(url);
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
         if (Array.isArray(data.data?.purchasedPacks) && data.data.purchasedPacks.length > 0) {
           setPurchasedPacks(data.data.purchasedPacks);
         }
-        if (data.data?.isVerified) {
+        if (data.data?.isVerified && !data.data?.isMasked) {
           const unmaskedMap = {};
           if (data.data.unlockedWorkers?.length > 0) {
             data.data.unlockedWorkers.forEach((w) => {
               unmaskedMap[w.id] = w.phone;
             });
           }
-          workers.forEach((w) => {
-            if (!unmaskedMap[w.id] && w.phoneRaw) {
-              unmaskedMap[w.id] = w.phoneRaw;
-            }
-          });
           const envelope = {
             isUnlocked: true,
             unmaskedNumbers: unmaskedMap,
             customerPhone: cleanPhone,
+            unlockToken: savedToken || null,
             utr: data.data.utr,
             serviceId: selectedService.id,
             serviceLabel: selectedService.label,
@@ -430,27 +415,25 @@ export default function DirectContactPage() {
     setSelectedCity({ name: pack.city, slug: pack.city.toLowerCase().replace(/\s+/g, '-') });
 
     if (pack.workers && pack.workers.length > 0) {
-      setWorkers(pack.workers.map((w, idx) => ({
+      setWorkers(pack.workers.map((w) => ({
         id: w.id,
         name: w.name,
         jobType: w.jobType,
-        experience: `${3 + (idx % 6)} yrs exp`,
+        experience: 'Experienced',
         city: w.city,
         area: w.area || pack.city,
-        price: 'Verified Market Rate',
-        skills: `Certified ${w.jobType} · Aadhaar KYC Verified`,
-        rating: '4.8',
-        reviews: 25 + idx * 3,
-        distance: 'Direct Contact',
-        status: 'Aadhaar Verified',
-        phoneMasked: `${w.phone.slice(0, 2)}••••••${w.phone.slice(-2)}`,
-        phoneRaw: w.phone,
+        price: 'As per inspection',
+        skills: `Verified ${w.jobType}`,
+        status: 'Verified',
+        phoneMasked: pack.isMasked ? w.phone : `${String(w.phone || '').slice(0, 2)}XXXXXX${String(w.phone || '').slice(-2)}`,
       })));
 
       const unmaskedMap = {};
-      pack.workers.forEach((w) => {
-        unmaskedMap[w.id] = w.phone;
-      });
+      if (!pack.isMasked) {
+        pack.workers.forEach((w) => {
+          unmaskedMap[w.id] = w.phone;
+        });
+      }
       setUnmaskedNumbers(unmaskedMap);
       setIsUnlocked(true);
       setUnlockedMetadata({
@@ -578,23 +561,19 @@ export default function DirectContactPage() {
             throw new Error(verifyData.message || 'Payment verification pending. If amount was deducted, please contact support.');
           }
 
-          // Unmask worker contacts immediately in UI
+          // Unmask worker contacts immediately in UI (server-verified only)
           const unmaskedMap = {};
           if (verifyData.data?.unlockedWorkers?.length > 0) {
             verifyData.data.unlockedWorkers.forEach((w) => {
               unmaskedMap[w.id] = w.phone;
             });
           }
-          workers.forEach((w) => {
-            if (!unmaskedMap[w.id] && w.phoneRaw) {
-              unmaskedMap[w.id] = w.phoneRaw;
-            }
-          });
 
           const envelope = {
             isUnlocked: true,
             unmaskedNumbers: unmaskedMap,
             customerPhone: cleanPhone,
+            unlockToken: verifyData.data?.unlockToken || null,
             customerName: customerName.trim(),
             customerEmail: customerEmail?.trim() || null,
             serviceId: selectedService.id,
@@ -775,16 +754,12 @@ export default function DirectContactPage() {
             unmaskedMap[w.id] = w.phone;
           });
         }
-        workers.forEach((w) => {
-          if (!unmaskedMap[w.id] && w.phoneRaw) {
-            unmaskedMap[w.id] = w.phoneRaw;
-          }
-        });
 
         const envelope = {
           isUnlocked: true,
           unmaskedNumbers: unmaskedMap,
           customerPhone: cleanPhone,
+          unlockToken: data.data?.unlockToken || null,
           utr: cleanUtr,
           serviceId: selectedService.id,
           serviceLabel: selectedService.label,
@@ -871,8 +846,9 @@ export default function DirectContactPage() {
 
   const copyAllNumbers = () => {
     const list = workers
+      .filter((w) => Boolean(unmaskedNumbers[w.id]))
       .map((w, idx) => {
-        const num = unmaskedNumbers[w.id] || w.phoneRaw;
+        const num = unmaskedNumbers[w.id];
         return `${idx + 1}. ${w.name} (${w.jobType}) - ${num}`;
       })
       .join('\n');
@@ -881,26 +857,27 @@ export default function DirectContactPage() {
     setTimeout(() => setCopiedId(null), 2500);
   };
 
-  // Download all 10 worker contacts as text file (.txt)
+  // Download unlocked worker contacts as text file (.txt)
   const downloadContactsTxt = () => {
+    const unlockedList = workers.filter((w) => Boolean(unmaskedNumbers[w.id]));
     const lines = [
       `=============================================================`,
-      `  METRO MITRA DIRECT CONNECT — 10 VERIFIED WORKERS`,
+      `  METRO MITRA DIRECT CONNECT — VERIFIED WORKERS`,
       `=============================================================`,
       `Service:     ${selectedService.label}`,
       `City:        ${selectedCity.name}`,
       `Generated:   ${new Date().toLocaleDateString('en-IN', { dateStyle: 'full' })}`,
-      `UTR Ref:     ${unlockedMetadata?.utr || 'Direct Connect' }`,
+      `Ref:         ${unlockedMetadata?.paymentId || unlockedMetadata?.utr || 'Direct Connect'}`,
       `Zero Broker Commission — Direct Worker Contacts`,
       `-------------------------------------------------------------`,
       ``,
-      ...workers.map((w, idx) => {
-        const num = unmaskedNumbers[w.id] || w.phoneRaw || '9831488999';
-        return `${idx + 1}. ${w.name.toUpperCase()}\n   Trade:      ${w.jobType}\n   Phone:      ${num}\n   Location:   ${w.area}, ${selectedCity.name}\n   Experience: ${w.experience}\n   Daily Rate: ${w.price}\n   Status:     Aadhaar KYC Verified\n`;
+      ...unlockedList.map((w, idx) => {
+        const num = unmaskedNumbers[w.id];
+        return `${idx + 1}. ${w.name.toUpperCase()}\n   Trade:      ${w.jobType}\n   Phone:      ${num}\n   Location:   ${w.area}, ${selectedCity.name}\n   Experience: ${w.experience}\n   Rate:       ${w.price}\n   Status:     ${w.status || 'Verified'}\n`;
       }),
       `-------------------------------------------------------------`,
       `Direct Call & WhatsApp Enabled. Zero Middleman Fees.`,
-      `Support: admin@metromitra.com | +91 62919 57542 | metromitra.com`,
+      `Support: support@metromitra.com | +91 93314 88999 | metromitra.com`,
       `=============================================================`,
     ].join('\n');
 
@@ -915,14 +892,15 @@ export default function DirectContactPage() {
     URL.revokeObjectURL(url);
   };
 
-  // Share all 10 worker contacts to WhatsApp
+  // Share unlocked worker contacts to WhatsApp
   const shareToWhatsApp = () => {
+    const unlockedList = workers.filter((w) => Boolean(unmaskedNumbers[w.id]));
     const lines = [
-      `*Metro Mitra — 10 Verified ${selectedService.label} Contacts in ${selectedCity.name}*`,
+      `*Metro Mitra — Verified ${selectedService.label} Contacts in ${selectedCity.name}*`,
       `_Zero Broker Commission · Flat ₹49 Unlocked_`,
       ``,
-      ...workers.map((w, idx) => {
-        const num = unmaskedNumbers[w.id] || w.phoneRaw || '9831488999';
+      ...unlockedList.map((w, idx) => {
+        const num = unmaskedNumbers[w.id];
         return `*${idx + 1}. ${w.name}* (${w.jobType})\n📞 Phone: ${num}\n📍 ${w.area} | Rate: ${w.price}\n`;
       }),
       `Direct Contact via metromitra.com`,
@@ -977,7 +955,7 @@ export default function DirectContactPage() {
                 <div className="mb-5">
                   <div className="flex items-center justify-between mb-2">
                     <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Your City</p>
-                    <span className="text-[11px] text-emerald-600 font-bold">500+ Cities Available</span>
+                    <span className="text-[11px] text-emerald-600 font-bold">Active Service Hubs</span>
                   </div>
                   <button
                     type="button"
@@ -1039,8 +1017,8 @@ export default function DirectContactPage() {
                       <p className="text-sm font-bold text-slate-800">Direct Contact Unlock</p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs line-through text-slate-400 mr-2">₹500</span>
                       <span className="text-2xl font-black text-emerald-600">₹49</span>
+                      <span className="block text-[10px] font-semibold text-slate-500">Incl. 18% GST</span>
                     </div>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -1121,17 +1099,29 @@ export default function DirectContactPage() {
                       </div>
                     )}
 
-                    {/* Unlock CTA Button (shown if not yet unlocked or to re-open modal) */}
+                    {/* Unlock CTA Button (hidden on empty local supply so users aren't charged ₹49 for 0 workers) */}
                     {(!isUnlocked || user) && (
-                      <button
-                        type="button"
-                        onClick={handleOpenQRModal}
-                        className="w-full py-4 px-6 rounded-2xl font-black text-base flex items-center justify-center gap-2 text-white bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 shadow-lg shadow-amber-200 hover:shadow-amber-300 transition-all active:scale-98 cursor-pointer"
-                      >
-                        <QrCode className="w-5 h-5" />
-                        <span>{requestStatus === 'PENDING' ? 'Submit New Payment Proof' : `Call 10 Verified ${pluralService} — ₹49`}</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
+                      workers.length === 0 && !isLoadingWorkers ? (
+                        <a
+                          href={`https://wa.me/919331488999?text=${encodeURIComponent(`Hi MetroMitra, I need verified ${selectedService.label} contacts in ${selectedCity.name}.`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full py-4 px-6 rounded-2xl font-black text-base flex items-center justify-center gap-2 text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-200 transition-all"
+                        >
+                          <MessageSquare className="w-5 h-5" />
+                          <span>Free WhatsApp Supply Check ({selectedCity.name})</span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={handleOpenQRModal}
+                          className="w-full py-4 px-6 rounded-2xl font-black text-base flex items-center justify-center gap-2 text-white bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 shadow-lg shadow-amber-200 hover:shadow-amber-300 transition-all active:scale-98 cursor-pointer"
+                        >
+                          <QrCode className="w-5 h-5" />
+                          <span>{requestStatus === 'PENDING' ? 'Submit New Payment Proof' : `Call Verified ${pluralService} — ₹49`}</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                      )
                     )}
 
                     {/* Restore Purchase Option */}
@@ -1343,12 +1333,36 @@ export default function DirectContactPage() {
                 </div>
               )}
 
-              {/* Workers List Display */}
+              {/* Workers List Display (wrapped in data-nosnippet) */}
+              {!isLoadingWorkers && workers.length === 0 && (
+                <div data-nosnippet className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 text-center shadow-sm space-y-3">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto">
+                    <MessageSquare className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg font-black text-slate-900">
+                    Expanding Verified {selectedService.label} Supply in {selectedCity.name}
+                  </h3>
+                  <p className="text-sm text-slate-600 max-w-md mx-auto">
+                    We are onboarding KYC-verified {selectedService.label.toLowerCase()} profiles in {selectedCity.name}. Message our WhatsApp desk for free local matching assistance before paying ₹49.
+                  </p>
+                  <div className="pt-2">
+                    <a
+                      href={`https://wa.me/919331488999?text=${encodeURIComponent(`Hi MetroMitra, I need verified ${selectedService.label} contacts in ${selectedCity.name}.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm px-5 py-3 rounded-xl shadow-sm"
+                    >
+                      <MessageSquare className="w-4 h-4" /> Free WhatsApp Callback
+                    </a>
+                  </div>
+                </div>
+              )}
+
               {!isLoadingWorkers && workers.length > 0 && (
-                <div className="space-y-3">
+                <div data-nosnippet className="space-y-3">
                   {workers.map((worker, index) => {
                     const fullNumber = isUnlockedForCurrentSession
-                      ? (unmaskedNumbers[worker.id] || worker.phoneRaw)
+                      ? unmaskedNumbers[worker.id]
                       : null;
                     const isWorkerUnlocked = Boolean(fullNumber);
                     const displayedNumber = isWorkerUnlocked
@@ -1368,7 +1382,7 @@ export default function DirectContactPage() {
                         {/* 3D Top Accent Bar */}
                         <div className={`absolute inset-x-0 top-0 h-1 ${isWorkerUnlocked ? 'bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500' : 'bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500'}`} />
 
-                        {/* Top Section: Avatar, Info & Upper-Right Floating Rating & Price */}
+                        {/* Top Section: Avatar, Info & Upper-Right Status & Price */}
                         <div className="flex items-start justify-between gap-2.5 pt-0.5">
                           {/* Left: Worker Info */}
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -1386,9 +1400,13 @@ export default function DirectContactPage() {
                                 <h4 className="font-black text-slate-900 text-sm sm:text-base leading-tight truncate">
                                   {worker.name}
                                 </h4>
-                                <span className="inline-flex items-center gap-0.5 bg-emerald-50 text-emerald-800 border border-emerald-300/80 text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full shadow-2xs">
-                                  <BadgeCheck className="w-3 h-3 text-emerald-600 shrink-0" />
-                                  Verified
+                                <span className={`inline-flex items-center gap-0.5 border text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full shadow-2xs ${
+                                  worker.status === 'Aadhaar Verified'
+                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300/80'
+                                    : 'bg-slate-50 text-slate-700 border-slate-200'
+                                }`}>
+                                  <BadgeCheck className={`w-3 h-3 shrink-0 ${worker.status === 'Aadhaar Verified' ? 'text-emerald-600' : 'text-slate-500'}`} />
+                                  {worker.status || 'Screened'}
                                 </span>
                               </div>
 
@@ -1396,24 +1414,27 @@ export default function DirectContactPage() {
                                 {worker.jobType} · <span className="text-slate-500 font-normal">{worker.experience}</span>
                               </p>
 
-                              {/* Kilometer first, then location of worker */}
+                              {/* Verified City / Locality (never fabricate distance) */}
                               <div className="flex items-center gap-1 text-[10.5px] text-slate-500 font-medium leading-snug truncate">
-                                <span className="text-amber-800 font-bold whitespace-nowrap">📍 {worker.distance || '1.2 km away'}</span>
-                                <span className="text-slate-300">·</span>
-                                <span className="text-slate-600 font-medium truncate">{worker.area || `${selectedCity.name} Central`}</span>
+                                <span className="text-amber-800 font-bold whitespace-nowrap">📍 {worker.area || worker.city || selectedCity.name}</span>
+                                {worker.distance && (
+                                  <>
+                                    <span className="text-slate-300">·</span>
+                                    <span className="text-slate-600 font-medium">{worker.distance}</span>
+                                  </>
+                                )}
                               </div>
                             </div>
                           </div>
 
-                          {/* Right: UPPER RIGHT RATING + JOBS + PRICE */}
+                          {/* Right: Price & Optional Verified Rating */}
                           <div className="flex flex-col items-end gap-0.5 shrink-0">
-                            <div className="flex items-center gap-1 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 text-amber-950 px-2 py-0.5 rounded-lg shadow-2xs">
-                              <Star className="w-3 h-3 fill-amber-400 text-amber-500 shrink-0" />
-                              <span className="font-black text-xs text-amber-950">{worker.rating}</span>
-                            </div>
-                            <span className="text-[9.5px] font-bold text-slate-400 whitespace-nowrap">
-                              {worker.reviews || 23}+ jobs
-                            </span>
+                            {worker.rating && (
+                              <div className="flex items-center gap-1 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 text-amber-950 px-2 py-0.5 rounded-lg shadow-2xs">
+                                <Star className="w-3 h-3 fill-amber-400 text-amber-500 shrink-0" />
+                                <span className="font-black text-xs text-amber-950">{worker.rating}</span>
+                              </div>
+                            )}
                             <span className="font-black text-[10.5px] text-slate-800 bg-slate-100 border border-slate-200/80 px-1.5 py-0.5 rounded-md whitespace-nowrap mt-0.5">
                               {worker.price}
                             </span>
@@ -1462,7 +1483,7 @@ export default function DirectContactPage() {
                           </div>
                         ) : (
                           (() => {
-                            const { prefix, suffix, middle } = getPhoneDisplayParts(worker.phoneRaw, worker.phoneMasked);
+                            const { prefix, suffix, middle } = getPhoneDisplayParts(worker.phoneMasked);
                             return (
                               <div className="w-full py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-xl bg-gradient-to-r from-amber-50/90 via-orange-50/50 to-amber-100/70 border border-amber-200/90 shadow-2xs flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-1.5 min-w-0">
@@ -1560,7 +1581,7 @@ export default function DirectContactPage() {
               { q: "What is the Rs.49 worker contact unlock?", a: "For Rs.49 you receive direct mobile numbers of 10 Aadhaar-KYC-verified professionals in your chosen service category and city. No agency fee, no percentage commission." },
               { q: "What if I refresh the page or lose the numbers?", a: "All unlocked numbers are automatically preserved in your device storage and can be downloaded as a text file, shared directly to your WhatsApp, or restored anytime using your phone number." },
               { q: "How much does an agency charge vs Metro Mitra?", a: "Traditional agencies charge Rs.500 to Rs.2000 as finder fee or 15 to 30% ongoing commission. Metro Mitra replaces this with a flat Rs.49 one-time unlock fee." },
-              { q: "Which cities are covered?", a: "Kolkata, Barrackpore, Howrah, Dum Dum, Salt Lake, New Town, Delhi NCR, Mumbai, Bengaluru, and 500+ cities across India." },
+              { q: "Which cities are covered?", a: "Kolkata, Barrackpore, Howrah, Dum Dum, Salt Lake, New Town, Bengaluru, Delhi NCR, Mumbai, Pune, and active regional hubs across India." },
             ].map(({ q, a }) => (
               <details key={q} className="bg-white border border-slate-200 rounded-2xl shadow-2xs group">
                 <summary className="px-5 py-4 font-semibold text-slate-800 cursor-pointer flex items-center justify-between list-none">
@@ -1658,8 +1679,8 @@ export default function DirectContactPage() {
               </div>
             </div>
 
-            {/* Slidable/Scrollable List of 10 Worker Cards */}
-            <div className="flex-1 overflow-y-auto px-4 py-3 sm:px-6 space-y-3 z-10 custom-scrollbar text-left">
+            {/* Slidable/Scrollable List of Worker Cards (wrapped in data-nosnippet) */}
+            <div data-nosnippet className="flex-1 overflow-y-auto px-4 py-3 sm:px-6 space-y-3 z-10 custom-scrollbar text-left">
               {isLoadingWorkers ? (
                 <div className="space-y-3 py-4">
                   {Array.from({ length: 4 }).map((_, i) => (
@@ -1672,10 +1693,27 @@ export default function DirectContactPage() {
                     </div>
                   ))}
                 </div>
+              ) : workers.length === 0 ? (
+                <div className="bg-white rounded-2xl border border-amber-200 p-6 text-center space-y-3 my-4">
+                  <h4 className="font-black text-slate-900 text-base">
+                    Expanding Verified {selectedService.label} Supply in {selectedCity.name}
+                  </h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    No active public preview numbers are currently listed in {selectedCity.name} for {selectedService.label}. Chat on WhatsApp for free matching assistance.
+                  </p>
+                  <a
+                    href={`https://wa.me/919331488999?text=${encodeURIComponent(`Hi MetroMitra, I need verified ${selectedService.label} contacts in ${selectedCity.name}.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-4 py-2.5 rounded-xl"
+                  >
+                    <MessageSquare className="w-4 h-4" /> Free WhatsApp Availability Check
+                  </a>
+                </div>
               ) : (
                 workers.map((worker, index) => {
                   const fullNumber = isUnlockedForCurrentSession
-                    ? (unmaskedNumbers[worker.id] || worker.phoneRaw)
+                    ? unmaskedNumbers[worker.id]
                     : null;
                   const isWorkerUnlocked = Boolean(fullNumber);
                   const displayedNumber = isWorkerUnlocked
@@ -1695,7 +1733,7 @@ export default function DirectContactPage() {
                       {/* 3D Top Accent Bar */}
                       <div className={`absolute inset-x-0 top-0 h-1 ${isWorkerUnlocked ? 'bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500' : 'bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500'}`} />
 
-                      {/* Top Section: Avatar, Info & Upper-Right Floating Rating & Price */}
+                      {/* Top Section: Avatar, Info & Upper-Right Status & Price */}
                       <div className="flex items-start justify-between gap-2.5 pt-0.5">
                         {/* Left: Worker Info */}
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -1713,9 +1751,13 @@ export default function DirectContactPage() {
                               <h4 className="font-black text-slate-900 text-sm sm:text-base leading-tight truncate">
                                 {worker.name}
                               </h4>
-                              <span className="inline-flex items-center gap-0.5 bg-emerald-50 text-emerald-800 border border-emerald-300/80 text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full shadow-2xs">
-                                <BadgeCheck className="w-3 h-3 text-emerald-600 shrink-0" />
-                                Verified
+                              <span className={`inline-flex items-center gap-0.5 border text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full shadow-2xs ${
+                                worker.status === 'Aadhaar Verified'
+                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300/80'
+                                  : 'bg-slate-50 text-slate-700 border-slate-200'
+                              }`}>
+                                <BadgeCheck className={`w-3 h-3 shrink-0 ${worker.status === 'Aadhaar Verified' ? 'text-emerald-600' : 'text-slate-500'}`} />
+                                {worker.status || 'Screened'}
                               </span>
                             </div>
 
@@ -1723,24 +1765,27 @@ export default function DirectContactPage() {
                               {worker.jobType} · <span className="text-slate-500 font-normal">{worker.experience}</span>
                             </p>
 
-                            {/* Kilometer first, then location of worker */}
+                            {/* Verified location */}
                             <div className="flex items-center gap-1 text-[10.5px] text-slate-500 font-medium leading-snug truncate">
-                              <span className="text-amber-800 font-bold whitespace-nowrap">📍 {worker.distance || '1.2 km away'}</span>
-                              <span className="text-slate-300">·</span>
-                              <span className="text-slate-600 font-medium truncate">{worker.area || `${selectedCity.name} Central`}</span>
+                              <span className="text-amber-800 font-bold whitespace-nowrap">📍 {worker.area || worker.city || selectedCity.name}</span>
+                              {worker.distance && (
+                                <>
+                                  <span className="text-slate-300">·</span>
+                                  <span className="text-slate-600 font-medium">{worker.distance}</span>
+                                </>
+                              )}
                             </div>
                           </div>
                         </div>
 
-                        {/* Right: UPPER RIGHT RATING + JOBS + PRICE */}
+                        {/* Right: Price & Optional Verified Rating */}
                         <div className="flex flex-col items-end gap-0.5 shrink-0">
-                          <div className="flex items-center gap-1 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 text-amber-950 px-2 py-0.5 rounded-lg shadow-2xs">
-                            <Star className="w-3 h-3 fill-amber-400 text-amber-500 shrink-0" />
-                            <span className="font-black text-xs text-amber-950">{worker.rating}</span>
-                          </div>
-                          <span className="text-[9.5px] font-bold text-slate-400 whitespace-nowrap">
-                            {worker.reviews || 23}+ jobs
-                          </span>
+                          {worker.rating && (
+                            <div className="flex items-center gap-1 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 text-amber-950 px-2 py-0.5 rounded-lg shadow-2xs">
+                              <Star className="w-3 h-3 fill-amber-400 text-amber-500 shrink-0" />
+                              <span className="font-black text-xs text-amber-950">{worker.rating}</span>
+                            </div>
+                          )}
                           <span className="font-black text-[10.5px] text-slate-800 bg-slate-100 border border-slate-200/80 px-1.5 py-0.5 rounded-md whitespace-nowrap mt-0.5">
                             {worker.price}
                           </span>
@@ -1789,7 +1834,7 @@ export default function DirectContactPage() {
                         </div>
                       ) : (
                         (() => {
-                          const { prefix, suffix, middle } = getPhoneDisplayParts(worker.phoneRaw, worker.phoneMasked);
+                          const { prefix, suffix, middle } = getPhoneDisplayParts(worker.phoneMasked);
                           return (
                             <div className="w-full py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-xl bg-gradient-to-r from-amber-50/90 via-orange-50/50 to-amber-100/70 border border-amber-200/90 shadow-2xs flex items-center justify-between gap-2">
                               <div className="flex items-center gap-1.5 min-w-0">
@@ -1829,10 +1874,9 @@ export default function DirectContactPage() {
               <div className="flex items-center justify-between gap-3 mb-2.5">
                 <div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-xs text-slate-400 line-through font-semibold">₹500</span>
                     <span className="text-2xl sm:text-3xl font-black text-emerald-600">₹49</span>
                     <span className="text-[10px] sm:text-[11px] font-black text-amber-900 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                      Flat Fee
+                      Flat Fee · Incl. GST
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-500 font-medium">
@@ -1842,24 +1886,36 @@ export default function DirectContactPage() {
 
                 <div className="text-right hidden sm:block">
                   <span className="text-[11px] font-bold text-slate-500">Traditional agencies:</span>
-                  <p className="text-xs font-black text-rose-600 line-through">₹500 – ₹2,000 finder fee</p>
+                  <p className="text-xs font-bold text-slate-700">₹500 – ₹2,000 finder fee</p>
                 </div>
               </div>
 
               {/* Action Button */}
               {!isUnlockedForCurrentSession ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsWorkerModalOpen(false);
-                    handleOpenQRModal();
-                  }}
-                  className="w-full py-3.5 sm:py-4 px-6 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-2.5 text-white bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 shadow-xl shadow-amber-300/80 hover:shadow-2xl transition-all active:scale-98 cursor-pointer text-center"
-                >
-                  <Zap className="w-5 h-5 fill-current animate-bounce shrink-0" />
-                  <span>Call 10 Verified {pluralService} — ₹49</span>
-                  <ArrowRight className="w-5 h-5 shrink-0" />
-                </button>
+                workers.length === 0 && !isLoadingWorkers ? (
+                  <a
+                    href={`https://wa.me/919331488999?text=${encodeURIComponent(`Hi MetroMitra, I need verified ${selectedService.label} contacts in ${selectedCity.name}.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3.5 sm:py-4 px-6 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-2.5 text-white bg-emerald-600 hover:bg-emerald-700 shadow-xl transition-all text-center"
+                  >
+                    <MessageSquare className="w-5 h-5 shrink-0" />
+                    <span>Request Verified {pluralService} on WhatsApp (Free)</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsWorkerModalOpen(false);
+                      handleOpenQRModal();
+                    }}
+                    className="w-full py-3.5 sm:py-4 px-6 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-2.5 text-white bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 shadow-xl shadow-amber-300/80 hover:shadow-2xl transition-all active:scale-98 cursor-pointer text-center"
+                  >
+                    <Zap className="w-5 h-5 fill-current animate-bounce shrink-0" />
+                    <span>Call Verified {pluralService} — ₹49</span>
+                    <ArrowRight className="w-5 h-5 shrink-0" />
+                  </button>
+                )
               ) : (
                 <div className="space-y-2">
                   <div className="w-full py-2 px-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-black text-xs flex items-center justify-center gap-2">

@@ -8,15 +8,29 @@ import { useCity } from '../../context/CityContext';
 import Breadcrumbs from '../../components/shared/Breadcrumbs';
 import ServiceBookingWizard from '../../components/hirer/ServiceBookingWizard';
 import { RelatedServices } from '../../components/seo/RelatedLinks';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Lock, BadgeCheck, MapPin, MessageSquare } from 'lucide-react';
 import DirectContactBanner from '../../components/common/DirectContactBanner';
 import { getRoleSlugForService } from '../../utils/slugMapper';
+
+const API_BASE =
+  (typeof import.meta !== 'undefined' && (import.meta.env?.VITE_API_URL || import.meta.env?.VITE_API_BASE)) ||
+  'https://api.gomytruck.com/api/v1';
+
+function indefiniteArticle(phrase = '') {
+  const trimmed = String(phrase).trim();
+  if (!trimmed) return 'a';
+  const upper = trimmed.toUpperCase();
+  if (/^(AC|HVAC|ITI)\b/.test(upper)) return 'an';
+  return /^[AEIOU]/i.test(trimmed) ? 'an' : 'a';
+}
 
 export default function IndividualServiceLocationPage() {
   const navigate = useNavigate();
   const { service: serviceSlug, location: locSlug } = useParams();
   const { currentCity, setCity } = useCity();
   const [openFaq, setOpenFaq] = useState(null);
+  const [livePreviews, setLivePreviews] = useState([]);
+  const [loadingPreviews, setLoadingPreviews] = useState(true);
 
   const svc = mockServices.find(s => s.slug === serviceSlug);
   const loc = mockLocations.find(l => l.slug === locSlug) || (locSlug ? {
@@ -42,6 +56,33 @@ export default function IndividualServiceLocationPage() {
     }
   }, [loc, currentCity?.slug, setCity]);
 
+  // Fetch up to 3 real local masked previews (honest empty waitlist when 0 in this city)
+  useEffect(() => {
+    let active = true;
+    if (!svc?.slug || !loc?.name) {
+      setLoadingPreviews(false);
+      return;
+    }
+    setLoadingPreviews(true);
+    fetch(`${API_BASE}/form-gig-leads/direct-preview?service=${encodeURIComponent(svc.slug)}&city=${encodeURIComponent(loc.name)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active) return;
+        if (data?.success && Array.isArray(data.data)) {
+          setLivePreviews(data.data.slice(0, 3));
+        } else {
+          setLivePreviews([]);
+        }
+      })
+      .catch(() => {
+        if (active) setLivePreviews([]);
+      })
+      .finally(() => {
+        if (active) setLoadingPreviews(false);
+      });
+    return () => { active = false; };
+  }, [svc?.slug, loc?.name]);
+
   if (!svc || !loc) return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="text-center py-20">
@@ -60,27 +101,28 @@ export default function IndividualServiceLocationPage() {
   ];
 
   const minFare = loc.localPricingConfig?.minimumFare || 299;
+  const articleSvc = `${indefiniteArticle(svc.name)} ${svc.name}`;
 
   const faqs = [
     {
-      q: `How much does a ${svc.name} service cost in ${loc.name}?`,
+      q: `How much does ${articleSvc} service cost in ${loc.name}?`,
       a: `In ${loc.name}, verified ${svc.name.toLowerCase()} doorstep inspection starts from ₹${minFare}. Upfront itemized pricing is confirmed before any work begins with zero hidden broker markups.`
     },
     {
-      q: `How quickly can a ${svc.name} arrive at my home in ${loc.name}?`,
-      a: `MetroMitra dispatches the nearest verified ${svc.name.toLowerCase()} in ${loc.name}, typically reaching your doorstep within 45 to 60 minutes of booking confirmation.`
+      q: `How quickly can ${articleSvc} arrive at my home in ${loc.name}?`,
+      a: `MetroMitra helps connect you with verified ${svc.name.toLowerCase()} professionals in ${loc.name}, with same-day doorstep arrival based on local technician availability.`
     },
     {
       q: `Can I get direct phone numbers of ${svc.name} workers in ${loc.name} without paying commission?`,
-      a: `Yes! MetroMitra offers a ₹49 Direct Worker Contact Pass. You can instantly unlock 10 verified ${svc.name.toLowerCase()} phone numbers in ${loc.name} to talk, negotiate rates, and hire directly.`
+      a: `Yes! MetroMitra offers a ₹49 Direct Worker Contact Pass (incl. 18% GST). You can unlock verified ${svc.name.toLowerCase()} phone numbers in ${loc.name} to talk, negotiate rates, and hire directly with 0% ongoing commission.`
     },
     {
       q: `Are ${svc.name} professionals in ${loc.name} background verified?`,
-      a: `Every technician on MetroMitra undergoes strict government ID (Aadhaar) KYC verification and past work history checks prior to being dispatched in ${loc.name}.`
+      a: `Technicians on MetroMitra undergo government ID (Aadhaar) KYC verification and skill screening before receiving a Verified badge in ${loc.name}.`
     },
     {
-      q: `What if I am a ${svc.name} looking for jobs in ${loc.name}?`,
-      a: `Skilled ${svc.name.toLowerCase()} technicians in ${loc.name} can download the MetroMitra Worker App or join online for ₹49 to receive daily customer bookings with 0% platform commission deductions.`
+      q: `What if I am ${articleSvc} looking for jobs in ${loc.name}?`,
+      a: `Skilled ${svc.name.toLowerCase()} technicians in ${loc.name} can download the MetroMitra Worker App or join online to receive local customer enquiries with 0% platform commission deductions.`
     }
   ];
 
@@ -104,17 +146,17 @@ export default function IndividualServiceLocationPage() {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <button
+              onClick={() => navigate(`/direct-contact?service=${encodeURIComponent(svc.slug)}&city=${encodeURIComponent(loc.slug)}`)}
+              className="inline-flex items-center gap-2 bg-amber-500 text-white px-7 py-4 rounded-xl font-bold text-base sm:text-lg hover:bg-amber-600 transition-colors shadow-lg shadow-amber-500/20"
+            >
+              View Verified {svc.name} Contacts · ₹49 <ArrowRight className="w-5 h-5" />
+            </button>
+            <button
               onClick={() => navigate(`/services/${svc.slug}/hire`)}
-              className="inline-flex items-center gap-2 bg-emerald-500 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20"
+              className="inline-flex items-center gap-2 bg-emerald-600 text-white px-7 py-4 rounded-xl font-bold text-base sm:text-lg hover:bg-emerald-500 transition-colors shadow-lg shadow-emerald-500/20"
             >
               Book in {loc.name} <ArrowRight className="w-5 h-5" />
             </button>
-            <Link
-              to={`/jobs/${svc.slug}/${loc.slug}`}
-              className="inline-flex items-center gap-2 bg-slate-800 border border-slate-700 text-slate-200 px-6 py-4 rounded-xl font-semibold hover:bg-slate-700 transition-colors"
-            >
-              Worker Jobs in {loc.name} →
-            </Link>
           </div>
         </div>
       </section>
@@ -149,6 +191,82 @@ export default function IndividualServiceLocationPage() {
               <span className="text-[11px] text-slate-500 block mt-0.5">Worker Keeps 100%</span>
             </div>
           </div>
+        </section>
+
+        {/* Live Verified Local Technician Preview (data-nosnippet) */}
+        <section data-nosnippet className="mb-10">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              Verified {svc.name} Professionals in {loc.name}
+            </h2>
+            <Link
+              to={`/direct-contact?service=${encodeURIComponent(svc.slug)}&city=${encodeURIComponent(loc.slug)}`}
+              className="text-sm font-bold text-emerald-700 hover:underline"
+            >
+              Open Full {loc.name} Directory →
+            </Link>
+          </div>
+
+          {loadingPreviews ? (
+            <div className="grid sm:grid-cols-3 gap-4">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="h-32 bg-slate-100 rounded-2xl animate-pulse border border-slate-200" />
+              ))}
+            </div>
+          ) : livePreviews.length > 0 ? (
+            <div className="grid sm:grid-cols-3 gap-4">
+              {livePreviews.map((w) => (
+                <div key={w.id} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <h3 className="font-bold text-slate-900 text-base truncate">{w.name}</h3>
+                      {w.status === 'Aadhaar Verified' && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">
+                          <BadgeCheck className="w-3 h-3" /> KYC
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-600">{w.jobType} · {w.experience}</p>
+                    <p className="text-xs text-slate-500 mt-1 flex items-center gap-1 truncate">
+                      <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      {w.area || loc.name}
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-slate-700">
+                      <Lock className="w-3 h-3 text-amber-600" />
+                      {w.phoneMasked || '98XXXXXX01'}
+                    </span>
+                    <Link
+                      to={`/direct-contact?service=${encodeURIComponent(svc.slug)}&city=${encodeURIComponent(loc.slug)}`}
+                      className="text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg"
+                    >
+                      Unlock · ₹49
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="font-bold text-slate-900 text-base mb-1">
+                  Request Verified {svc.name} Availability in {loc.name}
+                </h3>
+                <p className="text-sm text-slate-600">
+                  Live local technician supply in {loc.name} is being updated. Message our dispatch desk on WhatsApp at zero cost to check immediate availability.
+                </p>
+              </div>
+              <a
+                href={`https://wa.me/919331488999?text=${encodeURIComponent(`Hi MetroMitra, I need a verified ${svc.name} in ${loc.name}.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-5 py-3 rounded-xl"
+              >
+                <MessageSquare className="w-4 h-4" /> Free WhatsApp Check
+              </a>
+            </div>
+          )}
         </section>
 
         {/* ₹49 Direct Contact Banner — Zero Broker / Hire Direct */}

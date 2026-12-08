@@ -785,7 +785,7 @@ export default function WorkerOnboardingPage() {
               Browse Open Jobs
             </button>
             <a
-              href={`https://wa.me/919331488999?text=${encodeURIComponent(`Hello GoMyTruck Workforce Team, I have completed my worker onboarding registration (Phone: +91 ${formData.phone})`)}`}
+              href={`https://wa.me/919331488999?text=${encodeURIComponent(`Hello MetroMitra Workforce Team, I have completed my worker onboarding registration (Phone: +91 ${formData.phone})`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold py-3 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-1"

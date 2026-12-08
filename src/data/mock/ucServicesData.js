@@ -2,7 +2,7 @@ export const ucServicesData = {
   electrician: {
     id: 'electrician',
     title: 'Electrician',
-    rating: '4.81 (3.1M bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'In 24 mins',
     banner: {
       type: 'warranty',
@@ -18,7 +18,7 @@ export const ucServicesData = {
           {
             id: 'e1',
             title: 'Switch/socket repair & replacement',
-            rating: '4.80 (59K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹89',
             image: '/uc-images/items/e1.webp',
             options: [
@@ -27,7 +27,7 @@ export const ucServicesData = {
                 title: 'power-switch-16AMP',
                 price: 89,
                 time: '30 mins',
-                rating: '4.81 (44K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e1-1.webp'
               },
               {
@@ -35,7 +35,7 @@ export const ucServicesData = {
                 title: 'power-switch-32AMP',
                 price: 89,
                 time: '30 mins',
-                rating: '4.81 (44K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e1-2.webp'
               },
               {
@@ -43,7 +43,7 @@ export const ucServicesData = {
                 title: 'replacement',
                 price: 89,
                 time: '30 mins',
-                rating: '4.81 (44K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e1-3.webp'
               }
             ]
@@ -51,7 +51,7 @@ export const ucServicesData = {
           {
             id: 'e2',
             title: 'Switchboard repair & replacement',
-            rating: '4.81 (34K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/e2.webp',
             options: [
@@ -60,7 +60,7 @@ export const ucServicesData = {
                 title: '1switch',
                 price: 89,
                 time: '30 mins',
-                rating: '4.83 (13K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e2-1.webp'
               },
               {
@@ -68,7 +68,7 @@ export const ucServicesData = {
                 title: '2switch',
                 price: 89,
                 time: '30 mins',
-                rating: '4.83 (13K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e2-2.webp'
               },
               {
@@ -76,7 +76,7 @@ export const ucServicesData = {
                 title: 'AC switchboard',
                 price: 89,
                 time: '30 mins',
-                rating: '4.83 (13K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e2-3.webp'
               },
               {
@@ -84,7 +84,7 @@ export const ucServicesData = {
                 title: 'morethan2switches',
                 price: 89,
                 time: '30 mins',
-                rating: '4.83 (13K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e2-4.webp'
               }
             ]
@@ -92,7 +92,7 @@ export const ucServicesData = {
           {
             id: 'e3',
             title: 'Plug replacement',
-            rating: '4.82 (12K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹89',
             image: '/uc-images/items/e3.webp',
             options: [
@@ -101,7 +101,7 @@ export const ucServicesData = {
                 title: '2 pin',
                 price: 89,
                 time: '20 mins',
-                rating: '4.81 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e3-1.webp'
               },
               {
@@ -109,7 +109,7 @@ export const ucServicesData = {
                 title: 'regulator plug replacement',
                 price: 89,
                 time: '20 mins',
-                rating: '4.81 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e3-2.webp'
               }
             ]
@@ -117,7 +117,7 @@ export const ucServicesData = {
           {
             id: 'e4',
             title: 'New switchbox installation',
-            rating: '4.79 (22K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/e4.webp',
             options: [
@@ -126,7 +126,7 @@ export const ucServicesData = {
                 title: '1 switch',
                 price: 149,
                 time: '45 mins',
-                rating: '4.80 (8K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e4-1.webp'
               },
               {
@@ -134,7 +134,7 @@ export const ucServicesData = {
                 title: '2switches',
                 price: 149,
                 time: '45 mins',
-                rating: '4.80 (8K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e4-2.webp'
               },
               {
@@ -142,7 +142,7 @@ export const ucServicesData = {
                 title: 'ACswitches',
                 price: 149,
                 time: '45 mins',
-                rating: '4.80 (8K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e4-3.webp'
               },
               {
@@ -150,7 +150,7 @@ export const ucServicesData = {
                 title: 'more than 2switches',
                 price: 149,
                 time: '45 mins',
-                rating: '4.80 (8K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e4-4.webp'
               }
             ]
@@ -165,7 +165,7 @@ export const ucServicesData = {
           {
             id: 'e5',
             title: 'Fan repair',
-            rating: '4.83 (102K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/e5.webp',
             options: [
@@ -174,7 +174,7 @@ export const ucServicesData = {
                 title: 'blade not spinnig',
                 price: 149,
                 time: '30 mins',
-                rating: '4.84 (40K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e5-1.webp'
               },
               {
@@ -182,7 +182,7 @@ export const ucServicesData = {
                 title: 'noise',
                 price: 149,
                 time: '30 mins',
-                rating: '4.84 (40K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e5-2.webp'
               },
               {
@@ -190,7 +190,7 @@ export const ucServicesData = {
                 title: 'slow speed',
                 price: 149,
                 time: '30 mins',
-                rating: '4.84 (40K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e5-3.webp'
               }
             ]
@@ -198,7 +198,7 @@ export const ucServicesData = {
           {
             id: 'e6',
             title: 'Regular ceiling fan installation',
-            rating: '4.85 (145K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/e6.webp',
             options: [
@@ -207,7 +207,7 @@ export const ucServicesData = {
                 title: 'installation',
                 price: 149,
                 time: '45 mins',
-                rating: '4.86 (70K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e6-1.webp'
               },
               {
@@ -215,7 +215,7 @@ export const ucServicesData = {
                 title: 'replacement',
                 price: 149,
                 time: '45 mins',
-                rating: '4.86 (70K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e6-2.webp'
               },
               {
@@ -223,7 +223,7 @@ export const ucServicesData = {
                 title: 'uninstallation',
                 price: 149,
                 time: '45 mins',
-                rating: '4.86 (70K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e6-3.webp'
               }
             ]
@@ -231,7 +231,7 @@ export const ucServicesData = {
           {
             id: 'e7',
             title: 'Decorative fan installation',
-            rating: '4.78 (11K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹249',
             image: '/uc-images/items/e7.webp',
             options: [
@@ -240,7 +240,7 @@ export const ucServicesData = {
                 title: 'installation',
                 price: 299,
                 time: '60 mins',
-                rating: '4.79 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e7-1.webp'
               },
               {
@@ -248,7 +248,7 @@ export const ucServicesData = {
                 title: 'replacement',
                 price: 299,
                 time: '60 mins',
-                rating: '4.79 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e7-2.webp'
               },
               {
@@ -256,7 +256,7 @@ export const ucServicesData = {
                 title: 'uninstallation',
                 price: 299,
                 time: '60 mins',
-                rating: '4.79 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e7-3.webp'
               }
             ]
@@ -264,7 +264,7 @@ export const ucServicesData = {
           {
             id: 'e8',
             title: 'Exhaust/pedestal/tower fan installation',
-            rating: '4.80 (28K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/e8.webp',
             options: [
@@ -273,7 +273,7 @@ export const ucServicesData = {
                 title: 'installation',
                 price: 199,
                 time: '45 mins',
-                rating: '4.81 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e8-1.webp'
               },
               {
@@ -281,7 +281,7 @@ export const ucServicesData = {
                 title: 'replacement',
                 price: 199,
                 time: '45 mins',
-                rating: '4.81 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e8-2.webp'
               },
               {
@@ -289,7 +289,7 @@ export const ucServicesData = {
                 title: 'uninstallion',
                 price: 199,
                 time: '45 mins',
-                rating: '4.81 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e8-3.webp'
               }
             ]
@@ -297,7 +297,7 @@ export const ucServicesData = {
           {
             id: 'e9',
             title: 'Fan regulator replacement',
-            rating: '4.82 (57K reviews)',
+            rating: 'Verified Service',
             price: '₹79',
             isSuperSaver: true,
             image: '/uc-images/items/e9.webp',
@@ -307,7 +307,7 @@ export const ucServicesData = {
                 title: 'Fan regulator replacement',
                 price: 299,
                 time: '30 mins',
-                rating: '4.8 (1K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e9-1.webp'
               }
             ]
@@ -322,7 +322,7 @@ export const ucServicesData = {
           {
             id: 'e10',
             title: 'Fancy light installation/replacement',
-            rating: '4.82 (38K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/e10.webp',
             options: [
@@ -331,14 +331,14 @@ export const ucServicesData = {
                 title: 'Installation',
                 price: 149,
                 time: '30 mins',
-                rating: '4.82 (38K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'e11',
             title: 'Tubelight repair & installation',
-            rating: '4.84 (122K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/e11.webp',
             options: [
@@ -347,14 +347,14 @@ export const ucServicesData = {
                 title: 'Installation',
                 price: 99,
                 time: '20 mins',
-                rating: '4.84 (122K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'e12',
             title: 'Bulb installation/replacement',
-            rating: '4.85 (47K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹49',
             image: '/uc-images/items/e12.webp',
             options: [
@@ -363,7 +363,7 @@ export const ucServicesData = {
                 title: 'bulb & holder',
                 price: 49,
                 time: '15 mins',
-                rating: '4.85 (20K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e12-1.webp'
               },
               {
@@ -371,7 +371,7 @@ export const ucServicesData = {
                 title: 'bulb holder',
                 price: 49,
                 time: '15 mins',
-                rating: '4.85 (20K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e12-2.webp'
               },
               {
@@ -379,7 +379,7 @@ export const ucServicesData = {
                 title: 'only bulb',
                 price: 49,
                 time: '15 mins',
-                rating: '4.85 (20K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e12-3.webp'
               }
             ]
@@ -387,7 +387,7 @@ export const ucServicesData = {
           {
             id: 'e13',
             title: 'Ceiling light installation',
-            rating: '4.82 (75K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/e13.webp',
             options: [
@@ -396,21 +396,21 @@ export const ucServicesData = {
                 title: 'Standard',
                 price: 99,
                 time: '30 mins',
-                rating: '4.82 (40K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e13-2',
                 title: 'Concealed',
                 price: 149,
                 time: '45 mins',
-                rating: '4.81 (35K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'e14',
             title: 'Hanging light/chandelier installation',
-            rating: '4.78 (11K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/e14.webp',
             options: [
@@ -419,7 +419,7 @@ export const ucServicesData = {
                 title: 'extra large 30 + kg',
                 price: 199,
                 time: '45 mins',
-                rating: '4.79 (5K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e14-1.webp'
               },
               {
@@ -427,7 +427,7 @@ export const ucServicesData = {
                 title: 'medium single tier or upto 7+ lights',
                 price: 199,
                 time: '45 mins',
-                rating: '4.79 (5K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e14-2.webp'
               },
               {
@@ -435,7 +435,7 @@ export const ucServicesData = {
                 title: 'small sinle tower upto 6 lights',
                 price: 199,
                 time: '45 mins',
-                rating: '4.79 (5K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e14-3.webp'
               },
               {
@@ -443,7 +443,7 @@ export const ucServicesData = {
                 title: 'small',
                 price: 199,
                 time: '45 mins',
-                rating: '4.79 (5K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e14-4.webp'
               }
             ]
@@ -451,7 +451,7 @@ export const ucServicesData = {
           {
             id: 'e15',
             title: 'Chandelier installation',
-            rating: '4.75 (5K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹499',
             image: '/uc-images/items/e15.webp',
             options: [
@@ -460,7 +460,7 @@ export const ucServicesData = {
                 title: 'extra large 30 + kg',
                 price: 499,
                 time: '60 mins',
-                rating: '4.76 (2K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e15-1.webp'
               },
               {
@@ -468,7 +468,7 @@ export const ucServicesData = {
                 title: 'medium single tier or upto 7+ lights',
                 price: 499,
                 time: '60 mins',
-                rating: '4.76 (2K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e15-2.webp'
               },
               {
@@ -476,7 +476,7 @@ export const ucServicesData = {
                 title: 'small sinle tower upto 6 lights',
                 price: 499,
                 time: '60 mins',
-                rating: '4.76 (2K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e15-3.webp'
               },
               {
@@ -484,7 +484,7 @@ export const ucServicesData = {
                 title: 'small',
                 price: 499,
                 time: '60 mins',
-                rating: '4.76 (2K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e15-4.webp'
               }
             ]
@@ -499,7 +499,7 @@ export const ucServicesData = {
           {
             id: 'e16',
             title: 'New internal wiring (per 5m)',
-            rating: '4.73 (18K reviews)',
+            rating: 'Verified Service',
             price: '₹199',
             image: '/uc-images/items/e16.webp',
             options: []
@@ -507,7 +507,7 @@ export const ucServicesData = {
           {
             id: 'e17',
             title: 'New external wiring (per 5m)',
-            rating: '4.75 (25K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹119',
             image: '/uc-images/items/e17.webp',
             options: [
@@ -516,14 +516,14 @@ export const ucServicesData = {
                 title: 'With casing',
                 price: 149,
                 time: '45 mins',
-                rating: '4.76 (15K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e17-2',
                 title: 'Without casing',
                 price: 119,
                 time: '30 mins',
-                rating: '4.74 (10K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -537,7 +537,7 @@ export const ucServicesData = {
           {
             id: 'e18',
             title: 'Regular doorbell installation',
-            rating: '4.80 (21K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/e18.webp',
             options: [
@@ -546,21 +546,21 @@ export const ucServicesData = {
                 title: 'Installation',
                 price: 149,
                 time: '30 mins',
-                rating: '4.81 (12K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e18-2',
                 title: 'Repair',
                 price: 129,
                 time: '30 mins',
-                rating: '4.79 (9K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'e19',
             title: 'Video doorbell installation',
-            rating: '4.75 (11K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/e19.webp',
             options: [
@@ -569,21 +569,21 @@ export const ucServicesData = {
                 title: 'Wired',
                 price: 299,
                 time: '60 mins',
-                rating: '4.76 (5K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e19-2',
                 title: 'Wireless',
                 price: 199,
                 time: '45 mins',
-                rating: '4.74 (6K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'e20',
             title: 'Wireless CCTV installation',
-            rating: '4.71 (24K reviews)',
+            rating: 'Verified Service',
             price: '₹299',
             image: '/uc-images/items/e20.webp',
             options: []
@@ -598,7 +598,7 @@ export const ucServicesData = {
           {
             id: 'e21',
             title: 'MCB/fuse repair',
-            rating: '4.82 (14K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/e21.webp',
             options: [
@@ -607,7 +607,7 @@ export const ucServicesData = {
                 title: '4 switches',
                 price: 149,
                 time: '30 mins',
-                rating: '4.83 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e21-1.webp'
               },
               {
@@ -615,7 +615,7 @@ export const ucServicesData = {
                 title: 'double',
                 price: 149,
                 time: '30 mins',
-                rating: '4.83 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e21-2.webp'
               },
               {
@@ -623,7 +623,7 @@ export const ucServicesData = {
                 title: 'single',
                 price: 149,
                 time: '30 mins',
-                rating: '4.83 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e21-3.webp'
               },
               {
@@ -631,7 +631,7 @@ export const ucServicesData = {
                 title: 'triple',
                 price: 149,
                 time: '30 mins',
-                rating: '4.83 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e21-4.webp'
               }
             ]
@@ -639,7 +639,7 @@ export const ucServicesData = {
           {
             id: 'e22',
             title: 'MCB/fuse replacement',
-            rating: '4.84 (22K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=200&q=80',
             options: [
@@ -648,35 +648,35 @@ export const ucServicesData = {
                 title: 'Single Pole',
                 price: 149,
                 time: '30 mins',
-                rating: '4.85 (10K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e22-2',
                 title: 'Double Pole',
                 price: 199,
                 time: '45 mins',
-                rating: '4.84 (6K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e22-3',
                 title: 'Three Phase',
                 price: 349,
                 time: '60 mins',
-                rating: '4.83 (4K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e22-4',
                 title: 'Main Switch',
                 price: 449,
                 time: '90 mins',
-                rating: '4.82 (2K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'e23',
             title: 'Submeter installation',
-            rating: '4.76 (9K reviews)',
+            rating: 'Verified Service',
             price: '₹249',
             image: '/uc-images/items/e23.webp',
             options: []
@@ -691,7 +691,7 @@ export const ucServicesData = {
           {
             id: 'e24',
             title: 'TV installation',
-            rating: '4.85 (82K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹399',
             image: '/uc-images/items/e24.webp',
             options: [
@@ -700,28 +700,28 @@ export const ucServicesData = {
                 title: 'Upto 43 inches',
                 price: 399,
                 time: '45 mins',
-                rating: '4.86 (40K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e24-2',
                 title: '44 to 55 inches',
                 price: 549,
                 time: '60 mins',
-                rating: '4.85 (30K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e24-3',
                 title: 'Above 55 inches',
                 price: 799,
                 time: '90 mins',
-                rating: '4.84 (12K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'e25',
             title: 'TV uninstallation',
-            rating: '4.86 (20K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹249',
             image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=200&q=80',
             options: [
@@ -730,35 +730,35 @@ export const ucServicesData = {
                 title: 'Upto 43 inches',
                 price: 249,
                 time: '30 mins',
-                rating: '4.87 (10K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e25-2',
                 title: '44 to 55 inches',
                 price: 349,
                 time: '45 mins',
-                rating: '4.86 (6K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e25-3',
                 title: 'Above 55 inches',
                 price: 499,
                 time: '60 mins',
-                rating: '4.85 (3K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'e25-4',
                 title: 'With packaging',
                 price: 699,
                 time: '90 mins',
-                rating: '4.84 (1K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'e26',
             title: 'Sound bar installation',
-            rating: '4.88 (9K reviews)',
+            rating: 'Verified Service',
             price: '₹99',
             image: '/uc-images/items/e26.webp',
             options: []
@@ -766,7 +766,7 @@ export const ucServicesData = {
           {
             id: 'e27',
             title: 'Karban Airzone installation',
-            rating: '4.83 (4K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹299',
             image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=200&q=80',
             options: [
@@ -775,14 +775,14 @@ export const ucServicesData = {
                 title: 'Standard',
                 price: 299,
                 time: '60 mins',
-                rating: '4.83 (4K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'e28',
             title: 'Inverter installation',
-            rating: '4.78 (23K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹489',
             image: '/uc-images/items/e28.webp',
             options: [
@@ -791,7 +791,7 @@ export const ucServicesData = {
                 title: 'double battery',
                 price: 489,
                 time: '60 mins',
-                rating: '4.79 (12K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e28-1.webp'
               },
               {
@@ -799,7 +799,7 @@ export const ucServicesData = {
                 title: 'single battery',
                 price: 489,
                 time: '60 mins',
-                rating: '4.79 (12K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/e28-2.webp'
               }
             ]
@@ -807,7 +807,7 @@ export const ucServicesData = {
           {
             id: 'e29',
             title: 'Stabiliser installation',
-            rating: '4.80 (11K reviews)',
+            rating: 'Verified Service',
             price: '₹149',
             image: '/uc-images/items/e29.webp',
             options: []
@@ -815,7 +815,7 @@ export const ucServicesData = {
           {
             id: 'e30',
             title: 'Inverter fuse replacement',
-            rating: '4.79 (6K reviews)',
+            rating: 'Verified Service',
             price: '₹99',
             image: '/uc-images/items/e30.webp',
             options: []
@@ -823,7 +823,7 @@ export const ucServicesData = {
           {
             id: 'e31',
             title: 'Inverter servicing',
-            rating: '4.76 (14K reviews)',
+            rating: 'Verified Service',
             price: '₹249',
             image: '/uc-images/items/e31.webp',
             options: []
@@ -831,7 +831,7 @@ export const ucServicesData = {
           {
             id: 'e32',
             title: 'Inverter check-up',
-            rating: '4.77 (8K reviews)',
+            rating: 'Verified Service',
             price: '₹149',
             image: '/uc-images/items/e32.webp',
             options: []
@@ -839,7 +839,7 @@ export const ucServicesData = {
           {
             id: 'e33',
             title: 'Inverter uninstallation',
-            rating: '4.81 (5K reviews)',
+            rating: 'Verified Service',
             price: '₹249',
             image: '/uc-images/items/e33.webp',
             options: []
@@ -847,7 +847,7 @@ export const ucServicesData = {
           {
             id: 'e34',
             title: 'Home theatre installation',
-            rating: '4.79 (8K reviews)',
+            rating: 'Verified Service',
             price: '₹299',
             image: '/uc-images/items/e34.webp',
             options: []
@@ -862,7 +862,7 @@ export const ucServicesData = {
           {
             id: 'e35',
             title: 'Electrician consultation',
-            rating: '4.79 (110K reviews)',
+            rating: 'Verified Service',
             price: '₹89',
             image: 'https://images.unsplash.com/photo-1581141849291-1125c7b692b5?w=200&q=80',
             options: []
@@ -874,7 +874,7 @@ export const ucServicesData = {
   plumber: {
     id: 'plumber',
     title: 'Plumber',
-    rating: '4.78 (3M bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'In 58 mins',
     banner: {
       type: 'supersaver',
@@ -890,7 +890,7 @@ export const ucServicesData = {
           {
             id: 'p1',
             title: 'Combo for tap & mixer',
-            rating: '4.82 (10K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/p3.webp',
             options: [
@@ -899,7 +899,7 @@ export const ucServicesData = {
                 title: 'hot & cold mixer',
                 price: 129,
                 time: '30 mins',
-                rating: '4.81 (120K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p2-1.webp'
               },
               {
@@ -907,7 +907,7 @@ export const ucServicesData = {
                 title: 'regular',
                 price: 129,
                 time: '30 mins',
-                rating: '4.81 (120K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p2-2.webp'
               },
               {
@@ -915,7 +915,7 @@ export const ucServicesData = {
                 title: 'shower mixer repair',
                 price: 129,
                 time: '30 mins',
-                rating: '4.81 (120K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p2-3.webp'
               },
               {
@@ -923,7 +923,7 @@ export const ucServicesData = {
                 title: 'swan tap repair',
                 price: 129,
                 time: '30 mins',
-                rating: '4.81 (120K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p2-4.webp'
               }
             ]
@@ -931,7 +931,7 @@ export const ucServicesData = {
           {
             id: 'p3',
             title: 'Tap installation/replacement',
-            rating: '4.81 (211K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹129',
             image: '/uc-images/items/p3.webp',
             options: [
@@ -940,7 +940,7 @@ export const ucServicesData = {
                 title: 'hot and cold tap',
                 price: 129,
                 time: '30 mins',
-                rating: '4.82 (100K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p3-1.webp'
               },
               {
@@ -948,7 +948,7 @@ export const ucServicesData = {
                 title: 'regular tap',
                 price: 129,
                 time: '30 mins',
-                rating: '4.82 (100K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p3-2.webp'
               },
               {
@@ -956,7 +956,7 @@ export const ucServicesData = {
                 title: 'shower mixer',
                 price: 129,
                 time: '30 mins',
-                rating: '4.82 (100K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p3-3.webp'
               },
               {
@@ -964,7 +964,7 @@ export const ucServicesData = {
                 title: 'swan tap',
                 price: 129,
                 time: '30 mins',
-                rating: '4.82 (100K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p3-4.webp'
               }
             ]
@@ -972,7 +972,7 @@ export const ucServicesData = {
           {
             id: 'p4',
             title: 'Tap accessory installation',
-            rating: '4.82 (16K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹49',
             image: '/uc-images/items/p4.webp',
             options: [
@@ -981,7 +981,7 @@ export const ucServicesData = {
                 title: 'extender',
                 price: 49,
                 time: '15 mins',
-                rating: '4.83 (10K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p4-1.webp'
               },
               {
@@ -989,7 +989,7 @@ export const ucServicesData = {
                 title: 'filter',
                 price: 49,
                 time: '15 mins',
-                rating: '4.83 (10K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p4-2.webp'
               },
               {
@@ -997,7 +997,7 @@ export const ucServicesData = {
                 title: 'tap double connection',
                 price: 49,
                 time: '15 mins',
-                rating: '4.83 (10K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p4-3.webp'
               },
               {
@@ -1005,7 +1005,7 @@ export const ucServicesData = {
                 title: 'water saving nozzle',
                 price: 49,
                 time: '15 mins',
-                rating: '4.83 (10K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p4-4.webp'
               }
             ]
@@ -1020,7 +1020,7 @@ export const ucServicesData = {
           {
             id: 'p5',
             title: 'Combo for toilet',
-            rating: '4.80 (8K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹249',
             image: '/uc-images/items/p8.webp',
             options: [
@@ -1029,7 +1029,7 @@ export const ucServicesData = {
                 title: 'bidet',
                 price: 199,
                 time: '30 mins',
-                rating: '4.80 (40K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p6-1.webp'
               },
               {
@@ -1037,7 +1037,7 @@ export const ucServicesData = {
                 title: 'jet spray',
                 price: 199,
                 time: '30 mins',
-                rating: '4.80 (40K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p6-2.webp'
               }
             ]
@@ -1045,7 +1045,7 @@ export const ucServicesData = {
           {
             id: 'p7',
             title: 'Toilet seat cover installation',
-            rating: '4.75 (42K reviews)',
+            rating: 'Verified Service',
             price: '₹149',
             image: '/uc-images/items/p7.webp',
             options: []
@@ -1053,7 +1053,7 @@ export const ucServicesData = {
           {
             id: 'p8',
             title: 'Flush tank repair',
-            rating: '4.81 (112K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹129',
             image: '/uc-images/items/p8.webp',
             options: [
@@ -1062,7 +1062,7 @@ export const ucServicesData = {
                 title: 'concealed',
                 price: 129,
                 time: '30 mins',
-                rating: '4.82 (50K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p8-1.webp'
               },
               {
@@ -1070,7 +1070,7 @@ export const ucServicesData = {
                 title: 'external ceramic',
                 price: 129,
                 time: '30 mins',
-                rating: '4.82 (50K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p8-2.webp'
               },
               {
@@ -1078,7 +1078,7 @@ export const ucServicesData = {
                 title: 'external PVC',
                 price: 129,
                 time: '30 mins',
-                rating: '4.82 (50K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p8-3.webp'
               }
             ]
@@ -1086,7 +1086,7 @@ export const ucServicesData = {
           {
             id: 'p9',
             title: 'External flush tank replacement',
-            rating: '4.77 (14K reviews)',
+            rating: 'Verified Service',
             price: '₹549',
             image: '/uc-images/items/p9.webp',
             options: []
@@ -1094,7 +1094,7 @@ export const ucServicesData = {
           {
             id: 'p10',
             title: 'Toilet repair',
-            rating: '4.76 (28K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹499',
             image: '/uc-images/items/p10.webp',
             options: [
@@ -1103,7 +1103,7 @@ export const ucServicesData = {
                 title: 'indian toilet repair',
                 price: 499,
                 time: '60 mins',
-                rating: '4.77 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p10-1.webp'
               },
               {
@@ -1111,7 +1111,7 @@ export const ucServicesData = {
                 title: 'western floor mounted toilet installation',
                 price: 499,
                 time: '60 mins',
-                rating: '4.77 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p10-2.webp'
               },
               {
@@ -1119,7 +1119,7 @@ export const ucServicesData = {
                 title: 'western wall mounted toilet installation',
                 price: 499,
                 time: '60 mins',
-                rating: '4.77 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p10-3.webp'
               }
             ]
@@ -1127,7 +1127,7 @@ export const ucServicesData = {
           {
             id: 'p11',
             title: 'Toilet replacement',
-            rating: '4.75 (11K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹1499',
             image: '/uc-images/items/p11.webp',
             options: [
@@ -1136,7 +1136,7 @@ export const ucServicesData = {
                 title: 'floor mounted toilet replacement',
                 price: 2499,
                 time: '180 mins',
-                rating: '4.76 (5K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p11-1.webp'
               },
               {
@@ -1144,7 +1144,7 @@ export const ucServicesData = {
                 title: 'indian toilet replacement',
                 price: 2499,
                 time: '180 mins',
-                rating: '4.76 (5K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p11-2.webp'
               },
               {
@@ -1152,7 +1152,7 @@ export const ucServicesData = {
                 title: 'wall mounted toilet replacement',
                 price: 2499,
                 time: '180 mins',
-                rating: '4.76 (5K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p11-3.webp'
               }
             ]
@@ -1160,7 +1160,7 @@ export const ucServicesData = {
           {
             id: 'p12',
             title: 'Pot blockage',
-            rating: '4.82 (35K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹1299',
             image: '/uc-images/items/p12.webp',
             options: [
@@ -1169,7 +1169,7 @@ export const ucServicesData = {
                 title: 'Pot blockage',
                 price: 1299,
                 time: '60 mins',
-                rating: '4.83 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p12-1.webp'
               },
               {
@@ -1177,7 +1177,7 @@ export const ucServicesData = {
                 title: 'western floor mounted',
                 price: 1299,
                 time: '60 mins',
-                rating: '4.83 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p12-2.webp'
               },
               {
@@ -1185,7 +1185,7 @@ export const ucServicesData = {
                 title: 'western wal mounted',
                 price: 1299,
                 time: '60 mins',
-                rating: '4.83 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p12-3.webp'
               }
             ]
@@ -1200,7 +1200,7 @@ export const ucServicesData = {
           {
             id: 'p13',
             title: 'Shower repair',
-            rating: '4.79 (34K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/p13.webp',
             options: [
@@ -1209,21 +1209,21 @@ export const ucServicesData = {
                 title: 'Minor leak',
                 price: 99,
                 time: '30 mins',
-                rating: '4.80 (20K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p13-2',
                 title: 'Cartridge replacement',
                 price: 249,
                 time: '45 mins',
-                rating: '4.78 (14K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'p14',
             title: 'Shower installation',
-            rating: '4.82 (42K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹129',
             image: '/uc-images/items/p14.webp',
             options: [
@@ -1232,7 +1232,7 @@ export const ucServicesData = {
                 title: 'ceiling mounted',
                 price: 129,
                 time: '30 mins',
-                rating: '4.83 (25K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p14-1.webp'
               },
               {
@@ -1240,7 +1240,7 @@ export const ucServicesData = {
                 title: 'handled',
                 price: 129,
                 time: '30 mins',
-                rating: '4.83 (25K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p14-2.webp'
               },
               {
@@ -1248,7 +1248,7 @@ export const ucServicesData = {
                 title: 'wall mounted',
                 price: 129,
                 time: '30 mins',
-                rating: '4.83 (25K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p14-3.webp'
               }
             ]
@@ -1256,7 +1256,7 @@ export const ucServicesData = {
           {
             id: 'p15',
             title: 'Shower filter installation',
-            rating: '4.87 (11K reviews)',
+            rating: 'Verified Service',
             price: '₹149',
             image: '/uc-images/items/p15.webp',
             options: []
@@ -1264,7 +1264,7 @@ export const ucServicesData = {
           {
             id: 'p16',
             title: 'Shower mixer tap installation',
-            rating: '4.74 (8K reviews)',
+            rating: 'Verified Service',
             price: '₹249',
             image: '/uc-images/items/p16.webp',
             options: []
@@ -1279,7 +1279,7 @@ export const ucServicesData = {
           {
             id: 'p17',
             title: 'Combo for bath accessories',
-            rating: '4.75 (5K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/p19.webp',
             options: []
@@ -1287,7 +1287,7 @@ export const ucServicesData = {
           {
             id: 'p19',
             title: 'Towel holder installation',
-            rating: '4.72 (15K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/p19.webp',
             options: [
@@ -1296,7 +1296,7 @@ export const ucServicesData = {
                 title: 'holding rod',
                 price: 99,
                 time: '20 mins',
-                rating: '4.73 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p19-1.webp'
               },
               {
@@ -1304,7 +1304,7 @@ export const ucServicesData = {
                 title: 'small holder',
                 price: 99,
                 time: '20 mins',
-                rating: '4.73 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p19-2.webp'
               },
               {
@@ -1312,7 +1312,7 @@ export const ucServicesData = {
                 title: 'towel rack',
                 price: 99,
                 time: '20 mins',
-                rating: '4.73 (6K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p19-3.webp'
               }
             ]
@@ -1320,7 +1320,7 @@ export const ucServicesData = {
           {
             id: 'p20',
             title: 'Shelf installation',
-            rating: '4.77 (18K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/p20.webp',
             options: [
@@ -1329,7 +1329,7 @@ export const ucServicesData = {
                 title: 'corner shelf',
                 price: 149,
                 time: '30 mins',
-                rating: '4.78 (10K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p20-1.webp'
               },
               {
@@ -1337,7 +1337,7 @@ export const ucServicesData = {
                 title: 'floating glass shelf',
                 price: 149,
                 time: '30 mins',
-                rating: '4.78 (10K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p20-2.webp'
               }
             ]
@@ -1352,7 +1352,7 @@ export const ucServicesData = {
           {
             id: 'p21',
             title: 'Wash basin leakage repair',
-            rating: '4.78 (42K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/p21.webp',
             options: [
@@ -1361,7 +1361,7 @@ export const ucServicesData = {
                 title: 'botle trap',
                 price: 99,
                 time: '30 mins',
-                rating: '4.79 (20K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p21-1.webp'
               },
               {
@@ -1369,7 +1369,7 @@ export const ucServicesData = {
                 title: 'waste pipe',
                 price: 99,
                 time: '30 mins',
-                rating: '4.79 (20K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/p21-2.webp'
               }
             ]
@@ -1377,7 +1377,7 @@ export const ucServicesData = {
           {
             id: 'p22',
             title: 'Wash basin blockage removal',
-            rating: '4.79 (31K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/p22.webp',
             options: [
@@ -1386,21 +1386,21 @@ export const ucServicesData = {
                 title: 'Minor block',
                 price: 199,
                 time: '30 mins',
-                rating: '4.80 (16K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p22-2',
                 title: 'Major block',
                 price: 349,
                 time: '60 mins',
-                rating: '4.78 (15K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'p23',
             title: 'Wash basin installation',
-            rating: '4.75 (15K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹449',
             image: '/uc-images/items/p23.webp',
             options: [
@@ -1409,21 +1409,21 @@ export const ucServicesData = {
                 title: 'Wall mount',
                 price: 449,
                 time: '90 mins',
-                rating: '4.76 (8K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p23-2',
                 title: 'Pedestal',
                 price: 649,
                 time: '120 mins',
-                rating: '4.74 (7K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'p24',
             title: 'Waste coupling installation',
-            rating: '4.76 (12K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/p24.jpeg',
             options: [
@@ -1433,7 +1433,7 @@ export const ucServicesData = {
                 title: 'Standard',
                 price: 149,
                 time: '30 mins',
-                rating: '4.77 (7K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p24-2',
@@ -1441,7 +1441,7 @@ export const ucServicesData = {
                 title: 'Pop-up',
                 price: 199,
                 time: '40 mins',
-                rating: '4.75 (5K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -1455,7 +1455,7 @@ export const ucServicesData = {
           {
             id: 'p25',
             title: 'Drain cover installation',
-            rating: '4.79 (11K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/p25.jpeg',
             options: [
@@ -1465,7 +1465,7 @@ export const ucServicesData = {
                 title: 'PVC cover',
                 price: 99,
                 time: '15 mins',
-                rating: '4.80 (6K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p25-2',
@@ -1473,14 +1473,14 @@ export const ucServicesData = {
                 title: 'Steel cover',
                 price: 149,
                 time: '20 mins',
-                rating: '4.78 (5K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'p26',
             title: 'Drain blockage removal',
-            rating: '4.77 (55K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/p26.jpeg',
             options: [
@@ -1490,7 +1490,7 @@ export const ucServicesData = {
                 title: 'Floor drain',
                 price: 199,
                 time: '30 mins',
-                rating: '4.78 (20K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p26-2',
@@ -1498,7 +1498,7 @@ export const ucServicesData = {
                 title: 'Main line (minor)',
                 price: 499,
                 time: '60 mins',
-                rating: '4.77 (20K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p26-3',
@@ -1506,7 +1506,7 @@ export const ucServicesData = {
                 title: 'Main line (major)',
                 price: 999,
                 time: '120 mins',
-                rating: '4.76 (10K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p26-4',
@@ -1514,7 +1514,7 @@ export const ucServicesData = {
                 title: 'Machine clearing',
                 price: 1499,
                 time: '120 mins',
-                rating: '4.75 (5K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -1528,7 +1528,7 @@ export const ucServicesData = {
           {
             id: 'p27',
             title: 'Connection hose installation',
-            rating: '4.78 (20K reviews)',
+            rating: 'Verified Service',
             price: '₹129',
             image: '/uc-images/items/p27.jpeg',
             options: []
@@ -1536,7 +1536,7 @@ export const ucServicesData = {
           {
             id: 'p28',
             title: 'Washing machine inlet installation',
-            rating: '4.81 (36K reviews)',
+            rating: 'Verified Service',
             price: '₹199',
             image: '/uc-images/items/p28.jpeg',
             options: []
@@ -1544,7 +1544,7 @@ export const ucServicesData = {
           {
             id: 'p29',
             title: 'RO water connection installation',
-            rating: '4.76 (14K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/p29.jpeg',
             options: [
@@ -1554,7 +1554,7 @@ export const ucServicesData = {
                 title: 'Standard',
                 price: 199,
                 time: '40 mins',
-                rating: '4.77 (8K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p29-2',
@@ -1562,7 +1562,7 @@ export const ucServicesData = {
                 title: 'With drilling',
                 price: 299,
                 time: '60 mins',
-                rating: '4.75 (6K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -1576,7 +1576,7 @@ export const ucServicesData = {
           {
             id: 'p30',
             title: 'Combo for water tank & motor',
-            rating: '4.77 (6K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹499',
             image: '/uc-images/items/p31.jpeg',
             options: [
@@ -1586,7 +1586,7 @@ export const ucServicesData = {
                 title: 'Leak repair',
                 price: 299,
                 time: '60 mins',
-                rating: '4.82 (7K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p31-2',
@@ -1594,14 +1594,14 @@ export const ucServicesData = {
                 title: 'Overflow fix',
                 price: 199,
                 time: '45 mins',
-                rating: '4.80 (5K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'p32',
             title: 'Motor installation',
-            rating: '4.83 (8K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹449',
             image: '/uc-images/items/p32.jpeg',
             options: [
@@ -1611,7 +1611,7 @@ export const ucServicesData = {
                 title: 'Upto 1 HP',
                 price: 449,
                 time: '90 mins',
-                rating: '4.84 (5K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p32-2',
@@ -1619,14 +1619,14 @@ export const ucServicesData = {
                 title: 'Above 1 HP',
                 price: 649,
                 time: '120 mins',
-                rating: '4.82 (3K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'p33',
             title: 'Motor air cavity removal',
-            rating: '4.78 (5K reviews)',
+            rating: 'Verified Service',
             price: '₹199',
             image: '/uc-images/items/p33.jpeg',
             options: []
@@ -1634,7 +1634,7 @@ export const ucServicesData = {
           {
             id: 'p34',
             title: 'Overhead water tank installation',
-            rating: '4.76 (4K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹799',
             image: '/uc-images/items/p34.jpeg',
             options: [
@@ -1644,7 +1644,7 @@ export const ucServicesData = {
                 title: 'Upto 500L',
                 price: 799,
                 time: '120 mins',
-                rating: '4.77 (2.5K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'p34-2',
@@ -1652,7 +1652,7 @@ export const ucServicesData = {
                 title: '500L - 1000L',
                 price: 1199,
                 time: '180 mins',
-                rating: '4.75 (1.5K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -1666,7 +1666,7 @@ export const ucServicesData = {
           {
             id: 'p35',
             title: 'Plumber consultation',
-            rating: '4.79 (110K reviews)',
+            rating: 'Verified Service',
             price: '₹89',
             image: '/uc-images/items/p35.jpeg',
             options: []
@@ -1678,7 +1678,7 @@ export const ucServicesData = {
   carpenter: {
     id: 'carpenter',
     title: 'Carpenter',
-    rating: '4.78 (1M bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'Sat, 2:00 PM',
     banner: {
       type: 'warranty',
@@ -1694,7 +1694,7 @@ export const ucServicesData = {
           {
             id: 'c1',
             title: 'Cupboard repair',
-            rating: '4.81 (12K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹89',
             image: '/uc-images/items/c1.jpeg',
             options: [
@@ -1704,7 +1704,7 @@ export const ucServicesData = {
                 title: 'Cupboard hinge repair/replacement',
                 price: 89,
                 time: '30 mins',
-                rating: '4.82 (5K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c1-2',
@@ -1712,7 +1712,7 @@ export const ucServicesData = {
                 title: 'Regular channel repair',
                 price: 129,
                 time: '30 mins',
-                rating: '4.81 (3K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c1-3',
@@ -1720,7 +1720,7 @@ export const ucServicesData = {
                 title: 'Handle repair',
                 price: 89,
                 time: '20 mins',
-                rating: '4.80 (2K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c1-4',
@@ -1728,7 +1728,7 @@ export const ucServicesData = {
                 title: 'Cupboard rod installation',
                 price: 149,
                 time: '40 mins',
-                rating: '4.83 (1K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c1-5',
@@ -1736,14 +1736,14 @@ export const ucServicesData = {
                 title: 'Cupboard sliding door repair',
                 price: 249,
                 time: '60 mins',
-                rating: '4.79 (1K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c2',
             title: 'Cupboard lock & latches',
-            rating: '4.79 (9K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹179',
             image: '/uc-images/items/c2.jpeg',
             options: [
@@ -1753,7 +1753,7 @@ export const ucServicesData = {
                 title: 'Lock repair',
                 price: 179,
                 time: '30 mins',
-                rating: '4.80 (4K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c2-2',
@@ -1761,7 +1761,7 @@ export const ucServicesData = {
                 title: 'Lock installation',
                 price: 249,
                 time: '45 mins',
-                rating: '4.78 (3K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c2-3',
@@ -1769,14 +1769,14 @@ export const ucServicesData = {
                 title: 'Latch replacement',
                 price: 129,
                 time: '30 mins',
-                rating: '4.79 (2K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c3',
             title: 'Drawer repair & installation',
-            rating: '4.76 (5K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹89',
             image: '/uc-images/items/c3.jpeg',
             options: [
@@ -1786,7 +1786,7 @@ export const ucServicesData = {
                 title: 'Channel repair',
                 price: 149,
                 time: '30 mins',
-                rating: '4.77 (2K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c3-2',
@@ -1794,7 +1794,7 @@ export const ucServicesData = {
                 title: 'Handle replacement',
                 price: 89,
                 time: '20 mins',
-                rating: '4.76 (1K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c3-3',
@@ -1802,7 +1802,7 @@ export const ucServicesData = {
                 title: 'Lock repair',
                 price: 179,
                 time: '30 mins',
-                rating: '4.75 (1K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c3-4',
@@ -1810,7 +1810,7 @@ export const ucServicesData = {
                 title: 'New drawer installation',
                 price: 499,
                 time: '90 mins',
-                rating: '4.78 (1K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -1824,7 +1824,7 @@ export const ucServicesData = {
           {
             id: 'c4',
             title: 'Pull out drawer repair/replacement',
-            rating: '4.76 (7K reviews)',
+            rating: 'Verified Service',
             price: '₹129',
             image: '/uc-images/items/c4.jpeg',
             options: []
@@ -1832,7 +1832,7 @@ export const ucServicesData = {
           {
             id: 'c5',
             title: 'Cabinet hinges',
-            rating: '4.80 (8K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹89',
             image: '/uc-images/items/c5.jpeg',
             options: [
@@ -1842,7 +1842,7 @@ export const ucServicesData = {
                 title: 'Repair',
                 price: 89,
                 time: '20 mins',
-                rating: '4.81 (4K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c5-2',
@@ -1850,14 +1850,14 @@ export const ucServicesData = {
                 title: 'Replacement',
                 price: 129,
                 time: '30 mins',
-                rating: '4.79 (4K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c6',
             title: 'Cabinet hydraulic repair',
-            rating: '4.74 (5K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/c6.jpeg',
             options: [
@@ -1867,7 +1867,7 @@ export const ucServicesData = {
                 title: 'Adjustment',
                 price: 149,
                 time: '30 mins',
-                rating: '4.75 (3K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c6-2',
@@ -1875,14 +1875,14 @@ export const ucServicesData = {
                 title: 'Replacement',
                 price: 299,
                 time: '45 mins',
-                rating: '4.73 (2K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c7',
             title: 'Utensil rack installation',
-            rating: '4.82 (6K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/c7.jpeg',
             options: [
@@ -1892,7 +1892,7 @@ export const ucServicesData = {
                 title: 'Small rack',
                 price: 199,
                 time: '40 mins',
-                rating: '4.83 (3K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c7-2',
@@ -1900,7 +1900,7 @@ export const ucServicesData = {
                 title: 'Large rack',
                 price: 299,
                 time: '60 mins',
-                rating: '4.81 (3K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -1914,7 +1914,7 @@ export const ucServicesData = {
           {
             id: 'c8',
             title: 'Decor installation',
-            rating: '4.84 (18K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹79',
             image: '/uc-images/items/c8.jpeg',
             options: [
@@ -1924,7 +1924,7 @@ export const ucServicesData = {
                 title: 'Painting/Photo frame',
                 price: 79,
                 time: '15 mins',
-                rating: '4.85 (10K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c8-2',
@@ -1932,14 +1932,14 @@ export const ucServicesData = {
                 title: 'Wall hanging',
                 price: 99,
                 time: '20 mins',
-                rating: '4.83 (8K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c9',
             title: 'Mirror installation',
-            rating: '4.80 (25K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/c9.jpeg',
             options: [
@@ -1949,7 +1949,7 @@ export const ucServicesData = {
                 title: 'Small mirror',
                 price: 99,
                 time: '20 mins',
-                rating: '4.81 (15K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c9-2',
@@ -1957,14 +1957,14 @@ export const ucServicesData = {
                 title: 'Large mirror',
                 price: 199,
                 time: '40 mins',
-                rating: '4.79 (10K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c10',
             title: 'Shelf installation',
-            rating: '4.83 (35K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/c10.jpeg',
             options: [
@@ -1974,7 +1974,7 @@ export const ucServicesData = {
                 title: 'Floating shelf',
                 price: 149,
                 time: '30 mins',
-                rating: '4.84 (15K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c10-2',
@@ -1982,7 +1982,7 @@ export const ucServicesData = {
                 title: 'Bracket shelf',
                 price: 99,
                 time: '20 mins',
-                rating: '4.82 (10K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c10-3',
@@ -1990,14 +1990,14 @@ export const ucServicesData = {
                 title: 'Corner shelf',
                 price: 129,
                 time: '30 mins',
-                rating: '4.83 (10K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c11',
             title: 'Wall cabinet assembly & installation',
-            rating: '4.75 (15K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹299',
             image: '/uc-images/items/c11.jpeg',
             options: [
@@ -2007,7 +2007,7 @@ export const ucServicesData = {
                 title: 'Small cabinet',
                 price: 299,
                 time: '60 mins',
-                rating: '4.76 (7K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c11-2',
@@ -2015,7 +2015,7 @@ export const ucServicesData = {
                 title: 'Medium cabinet',
                 price: 499,
                 time: '90 mins',
-                rating: '4.75 (5K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c11-3',
@@ -2023,7 +2023,7 @@ export const ucServicesData = {
                 title: 'Large cabinet',
                 price: 799,
                 time: '120 mins',
-                rating: '4.74 (3K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -2037,7 +2037,7 @@ export const ucServicesData = {
           {
             id: 'c12',
             title: 'Mirror installation',
-            rating: '4.80 (25K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/c12.jpeg',
             options: [
@@ -2047,7 +2047,7 @@ export const ucServicesData = {
                 title: 'Small mirror',
                 price: 99,
                 time: '20 mins',
-                rating: '4.81 (15K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c12-2',
@@ -2055,14 +2055,14 @@ export const ucServicesData = {
                 title: 'Large mirror',
                 price: 199,
                 time: '40 mins',
-                rating: '4.79 (10K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c13',
             title: 'Soap holder installation',
-            rating: '4.74 (8K reviews)',
+            rating: 'Verified Service',
             price: '₹99',
             image: '/uc-images/items/c13.jpeg',
             options: []
@@ -2070,7 +2070,7 @@ export const ucServicesData = {
           {
             id: 'c14',
             title: 'Towel holder installation',
-            rating: '4.72 (15K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/c14.jpeg',
             options: [
@@ -2080,7 +2080,7 @@ export const ucServicesData = {
                 title: 'Ring',
                 price: 99,
                 time: '20 mins',
-                rating: '4.73 (6K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c14-2',
@@ -2088,7 +2088,7 @@ export const ucServicesData = {
                 title: 'Rod',
                 price: 149,
                 time: '30 mins',
-                rating: '4.72 (5K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c14-3',
@@ -2096,14 +2096,14 @@ export const ucServicesData = {
                 title: 'Rack',
                 price: 199,
                 time: '40 mins',
-                rating: '4.71 (4K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c15',
             title: 'Shelf installation',
-            rating: '4.83 (35K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: '/uc-images/items/c15.jpeg',
             options: [
@@ -2113,7 +2113,7 @@ export const ucServicesData = {
                 title: 'Glass shelf',
                 price: 149,
                 time: '30 mins',
-                rating: '4.84 (15K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c15-2',
@@ -2121,7 +2121,7 @@ export const ucServicesData = {
                 title: 'Corner shelf',
                 price: 99,
                 time: '20 mins',
-                rating: '4.82 (10K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c15-3',
@@ -2129,14 +2129,14 @@ export const ucServicesData = {
                 title: 'Multi-tier shelf',
                 price: 199,
                 time: '45 mins',
-                rating: '4.83 (10K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c16',
             title: 'Drill (per hole)',
-            rating: '4.81 (12K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹49',
             image: '/uc-images/items/c16.jpeg',
             options: [
@@ -2146,7 +2146,7 @@ export const ucServicesData = {
                 title: 'Normal wall',
                 price: 49,
                 time: '10 mins',
-                rating: '4.82 (6K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c16-2',
@@ -2154,7 +2154,7 @@ export const ucServicesData = {
                 title: 'Tile wall',
                 price: 69,
                 time: '15 mins',
-                rating: '4.81 (4K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c16-3',
@@ -2162,7 +2162,7 @@ export const ucServicesData = {
                 title: 'Concrete wall',
                 price: 89,
                 time: '20 mins',
-                rating: '4.80 (2K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -2176,7 +2176,7 @@ export const ucServicesData = {
           {
             id: 'c17',
             title: 'Door installation',
-            rating: '4.78 (21K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹419',
             image: '/uc-images/items/c17.jpeg',
             options: [
@@ -2186,7 +2186,7 @@ export const ucServicesData = {
                 title: 'Flush door',
                 price: 419,
                 time: '90 mins',
-                rating: '4.79 (10K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c17-2',
@@ -2194,7 +2194,7 @@ export const ucServicesData = {
                 title: 'Panel door',
                 price: 549,
                 time: '120 mins',
-                rating: '4.77 (7K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c17-3',
@@ -2202,14 +2202,14 @@ export const ucServicesData = {
                 title: 'Double door',
                 price: 899,
                 time: '180 mins',
-                rating: '4.78 (4K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c18',
             title: 'Door lock repair & installation',
-            rating: '4.79 (31K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹129',
             image: '/uc-images/items/c18.jpeg',
             options: [
@@ -2219,7 +2219,7 @@ export const ucServicesData = {
                 title: 'Cylindrical lock installation',
                 price: 199,
                 time: '45 mins',
-                rating: '4.80 (12K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c18-2',
@@ -2227,7 +2227,7 @@ export const ucServicesData = {
                 title: 'Mortise lock installation',
                 price: 349,
                 time: '60 mins',
-                rating: '4.78 (10K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c18-3',
@@ -2235,7 +2235,7 @@ export const ucServicesData = {
                 title: 'Lock repair',
                 price: 129,
                 time: '30 mins',
-                rating: '4.79 (6K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c18-4',
@@ -2243,14 +2243,14 @@ export const ucServicesData = {
                 title: 'Smart lock installation',
                 price: 499,
                 time: '90 mins',
-                rating: '4.81 (3K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c19',
             title: 'Door accessories & mesh',
-            rating: '4.76 (14K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹89',
             image: '/uc-images/items/c19.jpeg',
             options: [
@@ -2260,7 +2260,7 @@ export const ucServicesData = {
                 title: 'Door closer installation',
                 price: 149,
                 time: '30 mins',
-                rating: '4.77 (8K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c19-2',
@@ -2268,14 +2268,14 @@ export const ucServicesData = {
                 title: 'Stopper/Chain',
                 price: 89,
                 time: '15 mins',
-                rating: '4.75 (6K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c20',
             title: 'Door repair',
-            rating: '4.77 (18K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/c20.jpeg',
             options: [
@@ -2285,7 +2285,7 @@ export const ucServicesData = {
                 title: 'Hinge repair',
                 price: 149,
                 time: '30 mins',
-                rating: '4.78 (8K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c20-2',
@@ -2293,7 +2293,7 @@ export const ucServicesData = {
                 title: 'Planing (bottom trim)',
                 price: 199,
                 time: '45 mins',
-                rating: '4.77 (6K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c20-3',
@@ -2301,7 +2301,7 @@ export const ucServicesData = {
                 title: 'Alignment fix',
                 price: 249,
                 time: '60 mins',
-                rating: '4.76 (4K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -2315,7 +2315,7 @@ export const ucServicesData = {
           {
             id: 'c21',
             title: 'Window AC frame installation',
-            rating: '4.81 (12K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹249',
             image: '/uc-images/items/c21.jpeg',
             options: [
@@ -2325,7 +2325,7 @@ export const ucServicesData = {
                 title: 'Wooden frame',
                 price: 249,
                 time: '45 mins',
-                rating: '4.82 (7K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c21-2',
@@ -2333,14 +2333,14 @@ export const ucServicesData = {
                 title: 'Metal frame fitting',
                 price: 349,
                 time: '60 mins',
-                rating: '4.80 (5K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c22',
             title: 'Mosquito net installation',
-            rating: '4.80 (22K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/c22.jpeg',
             options: [
@@ -2350,7 +2350,7 @@ export const ucServicesData = {
                 title: 'Velcro net',
                 price: 149,
                 time: '30 mins',
-                rating: '4.81 (10K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c22-2',
@@ -2358,7 +2358,7 @@ export const ucServicesData = {
                 title: 'Magnetic net',
                 price: 249,
                 time: '45 mins',
-                rating: '4.79 (8K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c22-3',
@@ -2366,14 +2366,14 @@ export const ucServicesData = {
                 title: 'Pleated net',
                 price: 399,
                 time: '60 mins',
-                rating: '4.80 (4K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c23',
             title: 'Blinds inspection & measurement (upto 5 ft)',
-            rating: '4.75 (8K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/c23.jpeg',
             options: [
@@ -2383,7 +2383,7 @@ export const ucServicesData = {
                 title: 'Measurement only',
                 price: 149,
                 time: '30 mins',
-                rating: '4.76 (4K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c23-2',
@@ -2391,7 +2391,7 @@ export const ucServicesData = {
                 title: 'Roller blinds install',
                 price: 199,
                 time: '45 mins',
-                rating: '4.75 (2K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c23-3',
@@ -2399,14 +2399,14 @@ export const ucServicesData = {
                 title: 'Vertical blinds install',
                 price: 249,
                 time: '60 mins',
-                rating: '4.74 (2K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c24',
             title: 'Window accessories',
-            rating: '4.77 (9K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹89',
             image: '/uc-images/items/c24.jpeg',
             options: [
@@ -2416,7 +2416,7 @@ export const ucServicesData = {
                 title: 'Handle replacement',
                 price: 89,
                 time: '20 mins',
-                rating: '4.78 (4K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c24-2',
@@ -2424,7 +2424,7 @@ export const ucServicesData = {
                 title: 'Latch repair',
                 price: 99,
                 time: '20 mins',
-                rating: '4.77 (3K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c24-3',
@@ -2432,14 +2432,14 @@ export const ucServicesData = {
                 title: 'Glass pane fixing',
                 price: 299,
                 time: '60 mins',
-                rating: '4.76 (2K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c25',
             title: 'Window AC frame uninstallation',
-            rating: '4.82 (5K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/c25.jpeg',
             options: [
@@ -2449,7 +2449,7 @@ export const ucServicesData = {
                 title: 'Wooden frame',
                 price: 149,
                 time: '30 mins',
-                rating: '4.83 (3K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c25-2',
@@ -2457,14 +2457,14 @@ export const ucServicesData = {
                 title: 'Metal frame',
                 price: 199,
                 time: '45 mins',
-                rating: '4.81 (2K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c26',
             title: 'Window misalignment/jam repair',
-            rating: '4.78 (11K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/c26.jpeg',
             options: [
@@ -2474,7 +2474,7 @@ export const ucServicesData = {
                 title: 'Minor jam',
                 price: 199,
                 time: '30 mins',
-                rating: '4.79 (6K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c26-2',
@@ -2482,14 +2482,14 @@ export const ucServicesData = {
                 title: 'Major realignment',
                 price: 349,
                 time: '60 mins',
-                rating: '4.77 (5K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c27',
             title: 'Curtain rod installation',
-            rating: '4.83 (42K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/c27.jpeg',
             options: [
@@ -2499,7 +2499,7 @@ export const ucServicesData = {
                 title: 'Single rod',
                 price: 149,
                 time: '30 mins',
-                rating: '4.84 (25K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c27-2',
@@ -2507,7 +2507,7 @@ export const ucServicesData = {
                 title: 'Double rod',
                 price: 199,
                 time: '45 mins',
-                rating: '4.82 (17K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -2521,7 +2521,7 @@ export const ucServicesData = {
           {
             id: 'c28',
             title: 'Bed support repair',
-            rating: '4.81 (14K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹249',
             image: '/uc-images/items/c28.jpeg',
             options: [
@@ -2531,7 +2531,7 @@ export const ucServicesData = {
                 title: 'Slat replacement',
                 price: 249,
                 time: '45 mins',
-                rating: '4.82 (8K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c28-2',
@@ -2539,14 +2539,14 @@ export const ucServicesData = {
                 title: 'Frame tightening',
                 price: 199,
                 time: '30 mins',
-                rating: '4.80 (6K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c29',
             title: 'Headboard repair',
-            rating: '4.78 (6K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/c29.jpeg',
             options: [
@@ -2556,7 +2556,7 @@ export const ucServicesData = {
                 title: 'Re-attachment',
                 price: 199,
                 time: '30 mins',
-                rating: '4.79 (3K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c29-2',
@@ -2564,14 +2564,14 @@ export const ucServicesData = {
                 title: 'Structural repair',
                 price: 349,
                 time: '60 mins',
-                rating: '4.77 (3K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c30',
             title: 'Wooden chair repair',
-            rating: '4.77 (11K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/c30.jpeg',
             options: [
@@ -2581,7 +2581,7 @@ export const ucServicesData = {
                 title: 'Leg fixing',
                 price: 149,
                 time: '30 mins',
-                rating: '4.78 (6K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c30-2',
@@ -2589,14 +2589,14 @@ export const ucServicesData = {
                 title: 'Backrest repair',
                 price: 199,
                 time: '45 mins',
-                rating: '4.76 (5K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c31',
             title: 'Wooden table repair',
-            rating: '4.79 (15K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/c31.jpeg',
             options: [
@@ -2606,7 +2606,7 @@ export const ucServicesData = {
                 title: 'Leg fixing',
                 price: 199,
                 time: '30 mins',
-                rating: '4.80 (8K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c31-2',
@@ -2614,7 +2614,7 @@ export const ucServicesData = {
                 title: 'Surface leveling',
                 price: 299,
                 time: '60 mins',
-                rating: '4.78 (7K reviews)'
+                rating: 'Verified Service'
               }
             ]
           }
@@ -2628,7 +2628,7 @@ export const ucServicesData = {
           {
             id: 'c32',
             title: 'Ceiling-mounted hanger installation',
-            rating: '4.82 (31K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹449',
             image: '/uc-images/items/c32.jpeg',
             options: [
@@ -2638,7 +2638,7 @@ export const ucServicesData = {
                 title: 'Standard pulley',
                 price: 449,
                 time: '60 mins',
-                rating: '4.83 (15K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c32-2',
@@ -2646,14 +2646,14 @@ export const ucServicesData = {
                 title: 'Heavy duty pulley',
                 price: 599,
                 time: '90 mins',
-                rating: '4.81 (16K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c33',
             title: 'Wall hanger installation',
-            rating: '4.80 (19K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹149',
             image: '/uc-images/items/c33.jpeg',
             options: [
@@ -2663,7 +2663,7 @@ export const ucServicesData = {
                 title: 'Collapsible rack',
                 price: 199,
                 time: '40 mins',
-                rating: '4.81 (10K reviews)'
+                rating: 'Verified Service'
               },
               {
                 id: 'c33-2',
@@ -2671,14 +2671,14 @@ export const ucServicesData = {
                 title: 'Standard hook rack',
                 price: 149,
                 time: '30 mins',
-                rating: '4.79 (9K reviews)'
+                rating: 'Verified Service'
               }
             ]
           },
           {
             id: 'c34',
             title: 'Cloth drying rope installation',
-            rating: '4.77 (12K reviews)',
+            rating: 'Verified Service',
             price: '₹149',
             image: '/uc-images/items/c34.jpeg',
             options: []
@@ -2693,7 +2693,7 @@ export const ucServicesData = {
           {
             id: 'c35',
             title: 'Carpenters consultation',
-            rating: '4.80 (77K reviews)',
+            rating: 'Verified Service',
             price: '₹89',
             image: '/uc-images/items/c35.jpeg',
             options: []
@@ -2705,7 +2705,7 @@ export const ucServicesData = {
   painter: {
     id: 'painter',
     title: 'Painter',
-    rating: '4.85 (2.1M bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'In 2 hrs',
     banner: {
       type: 'warranty',
@@ -2721,7 +2721,7 @@ export const ucServicesData = {
           {
             id: 'pt1',
             title: 'Single Room Painting',
-            rating: '4.82 (15K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹2499',
             image: '/uc-images/items/single-room-painting.webp',
             options: [
@@ -2744,7 +2744,7 @@ export const ucServicesData = {
           {
             id: 'pt2',
             title: 'Full House Painting',
-            rating: '4.86 (20K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹8999',
             image: '/uc-images/items/full-house-painting.webp',
             options: [
@@ -2781,7 +2781,7 @@ export const ucServicesData = {
           {
             id: 'pt3',
             title: 'Exterior Wall Painting',
-            rating: '4.79 (8K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹4999',
             image: '/uc-images/items/exterior-wall-painting.webp',
             options: [
@@ -2811,7 +2811,7 @@ export const ucServicesData = {
           {
             id: 'pt4',
             title: 'Dampness Treatment',
-            rating: '4.88 (12K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹1499',
             image: '/uc-images/items/dampness-treatment.webp',
             options: [
@@ -2841,7 +2841,7 @@ export const ucServicesData = {
           {
             id: 'pt5',
             title: 'Wall Putty & Crack Repair',
-            rating: '4.75 (5K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹499',
             image: '/uc-images/items/wall-putty.webp',
             options: [
@@ -2868,7 +2868,7 @@ export const ucServicesData = {
   cleaning: {
     id: 'cleaning',
     title: 'Cleaning',
-    rating: '4.81 (4.5M bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'In 60 mins',
     banner: {
       type: 'supersaver',
@@ -2884,7 +2884,7 @@ export const ucServicesData = {
           {
             id: 'cl1',
             title: 'Complete Deep Cleaning',
-            rating: '4.86 (45K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹2499',
             image: '/uc-images/items/complete-deep-cleaning.webp',
             options: [
@@ -2893,7 +2893,7 @@ export const ucServicesData = {
                 title: '1 BHK',
                 price: 2499,
                 time: '5 Hrs',
-                rating: '4.85 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/complete-deep-cleaning-1bhk.webp'
               },
               {
@@ -2901,7 +2901,7 @@ export const ucServicesData = {
                 title: '2 BHK',
                 price: 3499,
                 time: '7 Hrs',
-                rating: '4.87 (20K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/complete-deep-cleaning-2bhk.webp'
               },
               {
@@ -2909,7 +2909,7 @@ export const ucServicesData = {
                 title: '3 BHK',
                 price: 4499,
                 time: '9 Hrs',
-                rating: '4.86 (10K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/complete-deep-cleaning-3bhk.webp'
               }
             ]
@@ -2924,7 +2924,7 @@ export const ucServicesData = {
           {
             id: 'cl2',
             title: 'Bathroom Deep Clean',
-            rating: '4.84 (60K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹399',
             image: '/uc-images/items/bathroom-deep-clean.webp',
             options: [
@@ -2933,7 +2933,7 @@ export const ucServicesData = {
                 title: '1 Bathroom',
                 price: 399,
                 time: '1 Hr',
-                rating: '4.84 (35K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/1bathroom.webp'
               },
               {
@@ -2941,7 +2941,7 @@ export const ucServicesData = {
                 title: '2 Bathrooms',
                 price: 699,
                 time: '2 Hrs',
-                rating: '4.85 (25K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/2bathroom-cleaning.webp'
               }
             ]
@@ -2956,7 +2956,7 @@ export const ucServicesData = {
           {
             id: 'cl3',
             title: 'Kitchen Deep Clean',
-            rating: '4.85 (50K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹999',
             image: '/uc-images/items/kitchen-deep-cleaning.webp',
             options: [
@@ -2965,7 +2965,7 @@ export const ucServicesData = {
                 title: 'Standard Kitchen',
                 price: 999,
                 time: '2 Hrs',
-                rating: '4.85 (30K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/standard-kitchen.webp'
               },
               {
@@ -2973,7 +2973,7 @@ export const ucServicesData = {
                 title: 'With Chimney Care',
                 price: 1499,
                 time: '3 Hrs',
-                rating: '4.86 (20K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/with-chimney-care.webp'
               }
             ]
@@ -2988,7 +2988,7 @@ export const ucServicesData = {
           {
             id: 'cl4',
             title: 'Sofa Shampooing',
-            rating: '4.82 (30K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹499',
             image: '/uc-images/items/sofa-cleaning.webp',
             options: [
@@ -2997,7 +2997,7 @@ export const ucServicesData = {
                 title: '3 Seater',
                 price: 499,
                 time: '1 Hr',
-                rating: '4.82 (18K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/3-seater-sofa.webp'
               },
               {
@@ -3005,7 +3005,7 @@ export const ucServicesData = {
                 title: '5 Seater',
                 price: 799,
                 time: '2 Hrs',
-                rating: '4.83 (12K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/5-seater-sofa.webp'
               }
             ]
@@ -3013,7 +3013,7 @@ export const ucServicesData = {
           {
             id: 'cl5',
             title: 'Carpet Cleaning',
-            rating: '4.78 (15K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹399',
             image: '/uc-images/items/carpet-cleaning.webp',
             options: [
@@ -3022,7 +3022,7 @@ export const ucServicesData = {
                 title: 'Small Carpet',
                 price: 399,
                 time: '1 Hr',
-                rating: '4.78 (8K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/small-carpet.webp'
               },
               {
@@ -3030,7 +3030,7 @@ export const ucServicesData = {
                 title: 'Large Carpet',
                 price: 699,
                 time: '2 Hrs',
-                rating: '4.79 (7K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/large-carpet.webp'
               }
             ]
@@ -3042,7 +3042,7 @@ export const ucServicesData = {
   'ac-repair': {
     id: 'ac-repair',
     title: 'AC Repair',
-    rating: '4.89 (1.2M bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'In 45 mins',
     banner: {
       type: 'warranty',
@@ -3058,7 +3058,7 @@ export const ucServicesData = {
           {
             id: 'ac1',
             title: 'Foam Jet Servicing',
-            rating: '4.90 (120K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹499',
             image: '/uc-images/items/foam-jet-ac-service.webp',
             options: [
@@ -3067,7 +3067,7 @@ export const ucServicesData = {
                 title: 'Split AC',
                 price: 499,
                 time: '45 mins',
-                rating: '4.90 (85K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/split-ac.webp'
               },
               {
@@ -3075,7 +3075,7 @@ export const ucServicesData = {
                 title: 'Window AC',
                 price: 399,
                 time: '30 mins',
-                rating: '4.88 (35K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/window-ac.webp'
               }
             ]
@@ -3083,7 +3083,7 @@ export const ucServicesData = {
           {
             id: 'ac2',
             title: 'Anti-rust Deep Clean',
-            rating: '4.88 (45K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹799',
             image: '/uc-images/items/antirust-deep-clean.webp',
             options: [
@@ -3092,7 +3092,7 @@ export const ucServicesData = {
                 title: 'Split AC',
                 price: 799,
                 time: '60 mins',
-                rating: '4.88 (45K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/antirust-deep-clean-split-ac.webp'
               }
             ]
@@ -3107,7 +3107,7 @@ export const ucServicesData = {
           {
             id: 'ac3',
             title: 'Not Cooling Issue',
-            rating: '4.85 (80K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹299',
             image: '/uc-images/items/not-cooling-issue.webp',
             options: [
@@ -3116,7 +3116,7 @@ export const ucServicesData = {
                 title: 'Inspection & Repair',
                 price: 299,
                 time: '30 mins',
-                rating: '4.85 (80K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/not-cooling-issue.webp'
               }
             ]
@@ -3124,7 +3124,7 @@ export const ucServicesData = {
           {
             id: 'ac4',
             title: 'Water Leakage Fix',
-            rating: '4.82 (35K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹299',
             image: '/uc-images/items/ac-water-leakage.webp',
             options: [
@@ -3133,7 +3133,7 @@ export const ucServicesData = {
                 title: 'Leakage Inspection & Fix',
                 price: 299,
                 time: '30 mins',
-                rating: '4.82 (35K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/ac-water-leakage.webp'
               }
             ]
@@ -3148,7 +3148,7 @@ export const ucServicesData = {
           {
             id: 'ac5',
             title: 'Gas Refill with Leak Test',
-            rating: '4.87 (65K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹1,200',
             image: '/uc-images/items/ac-gas-refill.webp',
             options: [
@@ -3157,7 +3157,7 @@ export const ucServicesData = {
                 title: 'Top-up / Half Refill',
                 price: 1200,
                 time: '30 mins',
-                rating: '4.86 (25K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/ac-gas-refill-half.webp'
               },
               {
@@ -3165,7 +3165,7 @@ export const ucServicesData = {
                 title: 'Complete Full Refill',
                 price: 2200,
                 time: '60 mins',
-                rating: '4.88 (40K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/ac-gas-refill-full.webp'
               }
             ]
@@ -3180,7 +3180,7 @@ export const ucServicesData = {
           {
             id: 'ac6',
             title: 'AC Installation',
-            rating: '4.86 (25K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹599',
             image: '/uc-images/items/split-ac-installation.webp',
             options: [
@@ -3189,7 +3189,7 @@ export const ucServicesData = {
                 title: 'Window AC Installation',
                 price: 599,
                 time: '45 mins',
-                rating: '4.85 (10K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/window-ac-installation.webp'
               },
               {
@@ -3197,7 +3197,7 @@ export const ucServicesData = {
                 title: 'Split AC Installation',
                 price: 999,
                 time: '90 mins',
-                rating: '4.87 (15K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/split-ac-installation.webp'
               }
             ]
@@ -3205,7 +3205,7 @@ export const ucServicesData = {
           {
             id: 'ac7',
             title: 'AC Uninstallation',
-            rating: '4.84 (18K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹299',
             image: '/uc-images/items/split-ac-uninstallation.webp',
             options: [
@@ -3214,7 +3214,7 @@ export const ucServicesData = {
                 title: 'Window AC Uninstallation',
                 price: 299,
                 time: '30 mins',
-                rating: '4.83 (8K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/window-ac-uninstallation.webp'
               },
               {
@@ -3222,7 +3222,7 @@ export const ucServicesData = {
                 title: 'Split AC Uninstallation',
                 price: 499,
                 time: '45 mins',
-                rating: '4.85 (10K reviews)',
+                rating: 'Verified Service',
                 image: '/uc-images/options/split-ac-uninstallation.webp'
               }
             ]
@@ -3234,7 +3234,7 @@ export const ucServicesData = {
   'appliance-repair': {
     id: 'appliance-repair',
     title: 'Appliance Repair',
-    rating: '4.80 (2.5M bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'In 90 mins',
     banner: {
       type: 'supersaver',
@@ -3250,7 +3250,7 @@ export const ucServicesData = {
           {
             id: 'ar1',
             title: 'Washing Machine Repair',
-            rating: '4.82 (42K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/washing-machine-repair.webp',
             options: [
@@ -3280,7 +3280,7 @@ export const ucServicesData = {
           {
             id: 'ar2',
             title: 'Fridge Repair',
-            rating: '4.81 (38K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/refrigerator-repair.webp',
             options: [
@@ -3310,7 +3310,7 @@ export const ucServicesData = {
           {
             id: 'ar3',
             title: 'Microwave Repair',
-            rating: '4.79 (15K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹199',
             image: '/uc-images/items/microwave-repair.webp',
             options: [
@@ -3333,7 +3333,7 @@ export const ucServicesData = {
           {
             id: 'ar4',
             title: 'RO Servicing/Repair',
-            rating: '4.85 (50K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹299',
             image: '/uc-images/items/ro-servicing.webp',
             options: [
@@ -3360,7 +3360,7 @@ export const ucServicesData = {
   security: {
     id: 'security',
     title: 'Security',
-    rating: '4.78 (500K bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'Starts next day',
     banner: {
       type: 'warranty',
@@ -3376,7 +3376,7 @@ export const ucServicesData = {
           {
             id: 'sec1',
             title: 'Apartment Security Guard',
-            rating: '4.80 (12K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹800/shift',
             image: '/uc-images/items/apartment-security-guard.webp',
             options: [
@@ -3406,7 +3406,7 @@ export const ucServicesData = {
           {
             id: 'sec2',
             title: 'Office Security Guard',
-            rating: '4.82 (8K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹900/shift',
             image: '/uc-images/items/security-service-for-apartment.webp',
             options: [
@@ -3436,7 +3436,7 @@ export const ucServicesData = {
           {
             id: 'sec3',
             title: 'Event Bouncer',
-            rating: '4.85 (5K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹1500/shift',
             image: '/uc-images/items/event-security.webp',
             options: [
@@ -3463,7 +3463,7 @@ export const ucServicesData = {
   'loading-unloading': {
     id: 'loading-unloading',
     title: 'Loading & Unloading',
-    rating: '4.75 (1M bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'In 3 hrs',
     banner: {
       type: 'supersaver',
@@ -3479,7 +3479,7 @@ export const ucServicesData = {
           {
             id: 'lu1',
             title: 'Tempo/Truck Loading',
-            rating: '4.78 (35K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹399',
             image: '/uc-images/items/mini-truck-loading.webp',
             options: [
@@ -3509,7 +3509,7 @@ export const ucServicesData = {
           {
             id: 'lu2',
             title: 'Shifting within building',
-            rating: '4.72 (20K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹499',
             image: '/uc-images/items/shifting-within-building.webp',
             options: [
@@ -3536,7 +3536,7 @@ export const ucServicesData = {
   'general-helper': {
     id: 'general-helper',
     title: 'General Helper',
-    rating: '4.76 (800K bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'In 2 hrs',
     banner: {
       type: 'supersaver',
@@ -3552,7 +3552,7 @@ export const ucServicesData = {
           {
             id: 'gh1',
             title: 'Event Helper',
-            rating: '4.80 (15K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹499',
             image: '/uc-images/items/mini-truck-loading.webp',
             options: [
@@ -3582,7 +3582,7 @@ export const ucServicesData = {
           {
             id: 'gh2',
             title: 'Construction/Site Helper',
-            rating: '4.75 (25K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹699',
             image: '/uc-images/items/shifting-within-building.webp',
             options: [
@@ -3602,7 +3602,7 @@ export const ucServicesData = {
   'furniture-moving': {
     id: 'furniture-moving',
     title: 'Furniture Moving',
-    rating: '4.82 (600K bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'In 4 hrs',
     banner: {
       type: 'warranty',
@@ -3618,7 +3618,7 @@ export const ucServicesData = {
           {
             id: 'fm1',
             title: 'Move Heavy Furniture',
-            rating: '4.85 (12K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹299',
             image: '/uc-images/items/shifting-within-building.webp',
             options: [
@@ -3648,7 +3648,7 @@ export const ucServicesData = {
           {
             id: 'fm2',
             title: 'Complete Shifting',
-            rating: '4.80 (28K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹1499',
             image: '/uc-images/items/complete-shifting.webp',
             options: [
@@ -3675,7 +3675,7 @@ export const ucServicesData = {
   packer: {
     id: 'packer',
     title: 'Packer',
-    rating: '4.79 (300K bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'Starts next day',
     banner: {
       type: 'supersaver',
@@ -3691,7 +3691,7 @@ export const ucServicesData = {
           {
             id: 'pk1',
             title: 'Glassware & Electronics',
-            rating: '4.83 (8K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹499',
             image: '/uc-images/items/glassware-packing.webp',
             options: [
@@ -3721,7 +3721,7 @@ export const ucServicesData = {
           {
             id: 'pk2',
             title: 'Pre-move Packing',
-            rating: '4.78 (14K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹1999',
             image: '/uc-images/items/house-packing.webp',
             options: [
@@ -3748,7 +3748,7 @@ export const ucServicesData = {
   'last-mile-delivery': {
     id: 'last-mile-delivery',
     title: 'Last-Mile Delivery',
-    rating: '4.85 (900K bookings)',
+    rating: 'Verified Service',
     deliveryTime: 'In 1 hr',
     banner: {
       type: 'warranty',
@@ -3764,7 +3764,7 @@ export const ucServicesData = {
           {
             id: 'lmd1',
             title: 'Rider for Full/Half Day',
-            rating: '4.86 (20K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹599',
             image: 'https://images.unsplash.com/photo-1558237956-6511a3d90f23?w=200&q=80',
             options: [
@@ -3792,7 +3792,7 @@ export const ucServicesData = {
           {
             id: 'lmd2',
             title: 'Point-to-Point Drop',
-            rating: '4.84 (40K reviews)',
+            rating: 'Verified Service',
             price: 'Starts at ₹99',
             image: 'https://images.unsplash.com/photo-1558237956-6511a3d90f23?w=200&q=80',
             options: [

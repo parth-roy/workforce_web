@@ -203,14 +203,16 @@ export function CityProvider({ children }) {
       };
 
       try {
-        // 1. Ask for location permission first
-        const geoCity = await detectViaBrowserGeo();
-        if (geoCity) {
-          setCity(geoCity, true);
-          return geoCity;
+        // 1. Only ask for browser GPS permission when explicitly triggered by the user ("Auto Detect City")
+        if (forceFresh) {
+          const geoCity = await detectViaBrowserGeo();
+          if (geoCity) {
+            setCity(geoCity, true);
+            return geoCity;
+          }
         }
 
-        // 2. Fallback to IP detection if GPS is blocked or timed out
+        // 2. Fallback cleanly to silent IP detection without interrupting page load with a browser permission dialog
         const ipCity = await detectViaIp();
         if (ipCity) {
           setCity(ipCity, false);

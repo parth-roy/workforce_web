@@ -22,6 +22,10 @@ const FOOTER_COLUMNS = [
       { label: 'Resources & Guides', href: '/guides' },
       { label: 'Contact Support', href: '/contact' },
       { label: 'General FAQ', href: '/faq' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Terms of Service', href: '/terms' },
+      { label: 'Refund Policy', href: '/refund-cancellation' },
+      { label: 'Grievance Desk', href: '/grievance' },
     ],
   },
   {
@@ -71,7 +75,7 @@ const POPULAR_SEARCHES = [
 export default function Footer() {
   const location = useLocation();
   const { currentCity } = useCity();
-  const activeLoc = resolveActiveLocation(location.pathname, currentCity);
+  const activeLoc = resolveActiveLocation(location.pathname, currentCity, location.search);
 
   // Dynamically tailor Popular Searches & Coverage Hubs to the active state/region
   // so visitors on Delhi, Maharashtra, Karnataka, Gujarat, or TN pages never see unrelated regional towns.
@@ -231,7 +235,7 @@ export default function Footer() {
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="text-emerald-400 hover:text-emerald-300 text-xs font-bold transition-colors inline-flex items-center gap-1"
             >
-              Explore All 500+ Cities &amp; States Directory →
+              Explore Active Cities &amp; States Directory →
             </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5 text-left">
@@ -258,7 +262,7 @@ export default function Footer() {
                   West Bengal Office (Registered HQ)
                 </span>
                 <p className="text-slate-300 leading-relaxed">
-                  1/2, Bhattacharjee Para, Barrackpore, North 24 Parganas, West Bengal - 700120, India
+                  1/2, Bhattacharjee Para, Ghosh Para Road, Barrackpore, North 24 Parganas, West Bengal - 700120, India
                 </p>
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
@@ -272,8 +276,23 @@ export default function Footer() {
             </div>
           </div>
           
-          <div className="pt-2 border-t border-slate-800/50">
-            <p className="mb-1">Email: <a href="mailto:admin@metromitra.com" className="hover:text-emerald-400 transition-colors">admin@metromitra.com</a></p>
+          <div className="pt-2 border-t border-slate-800/50 space-y-1">
+            <p>
+              Helpline / WhatsApp:{' '}
+              <a href="tel:+919331488999" className="hover:text-emerald-400 transition-colors">+91 93314 88999</a>
+              {' · '}Email:{' '}
+              <a href="mailto:support@metromitra.com" className="hover:text-emerald-400 transition-colors">support@metromitra.com</a>
+            </p>
+            <p className="text-slate-400">
+              CIN: U62099WR2026PTC293183 ·{' '}
+              <Link to="/grievance" className="text-emerald-400 hover:underline">Grievance Redressal Officer</Link>
+              {' · '}
+              <Link to="/privacy-policy" className="hover:text-slate-200 hover:underline">Privacy</Link>
+              {' · '}
+              <Link to="/terms" className="hover:text-slate-200 hover:underline">Terms</Link>
+              {' · '}
+              <Link to="/refund-cancellation" className="hover:text-slate-200 hover:underline">Refunds</Link>
+            </p>
             <p className="text-slate-500 mt-2">Metro Mitra connects customers with verified workforce and local service professionals. Coverage, assignment, pricing, and service scope are confirmed for each booking.</p>
           </div>
 

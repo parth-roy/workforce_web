@@ -141,7 +141,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <span className="block text-emerald-400 font-semibold text-xs uppercase tracking-wider mb-1">West Bengal Office (Registered HQ)</span>
-                <strong className="text-white text-sm leading-relaxed block">1/2 Bhattacharjee Para, Ghosh Para Road, Barrackpore, North 24 Parganas, West Bengal - 700120, India</strong>
+                <strong className="text-white text-sm leading-relaxed block">1/2, Bhattacharjee Para, Ghosh Para Road, Barrackpore, North 24 Parganas, West Bengal - 700120, India</strong>
               </div>
               <div>
                 <span className="block text-cyan-400 font-semibold text-xs uppercase tracking-wider mb-1">Karnataka Office (Bengaluru)</span>
@@ -157,11 +157,11 @@ export default function AboutPage() {
               </div>
               <div>
                 <span className="block text-slate-400 font-medium mb-1">Contact Channels</span>
-                <strong className="text-white text-base">+91 6291957542 | admin@metromitra.com</strong>
+                <strong className="text-white text-base">+91 93314 88999 | support@metromitra.com</strong>
               </div>
               <div>
-                <span className="block text-slate-400 font-medium mb-1">Sister Logistics Entity</span>
-                <strong className="text-white text-base">GoMyTruck (gomytruck.com)</strong>
+                <span className="block text-slate-400 font-medium mb-1">Grievance Redressal</span>
+                <strong className="text-white text-base">grievance@metromitra.com (metromitra.com/grievance)</strong>
               </div>
             </div>
           </div>

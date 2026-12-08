@@ -142,7 +142,7 @@ export default function CitySelectorModal({ isOpen, onClose, onCitySelect, curre
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight">Choose your city or location</h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Covering <strong className="text-slate-800 font-bold">500+</strong> cities, industrial zones, hubs &amp; service areas across India
+                Choose your city, industrial hub, or local service cluster across India
               </p>
             </div>
           </div>
@@ -186,7 +186,7 @@ export default function CitySelectorModal({ isOpen, onClose, onCitySelect, curre
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Top Cities</h3>
-                <span className="text-xs font-semibold text-emerald-600">500+ Cities Available</span>
+                <span className="text-xs font-semibold text-emerald-600">Active Multi-City Hubs</span>
               </div>
               <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-4">
                 {TOP_CITIES.map((city) => {

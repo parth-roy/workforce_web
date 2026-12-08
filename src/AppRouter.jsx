@@ -48,6 +48,10 @@ import ContactPage from './pages/shared/ContactPage';
 import FAQPage from './pages/shared/FAQPage';
 import GuidesPage from './pages/shared/GuidesPage';
 import DirectoryPage from './pages/shared/DirectoryPage';
+import PrivacyPolicyPage from './pages/shared/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/shared/TermsOfServicePage';
+import RefundPolicyPage from './pages/shared/RefundPolicyPage';
+import GrievanceRedressalPage from './pages/shared/GrievanceRedressalPage';
 import UCServicePage from './pages/hirer/UCServicePage';
 import UCCheckoutPage from './pages/hirer/UCCheckoutPage';
 import UCUnlockedWorkersPage from './pages/hirer/UCUnlockedWorkersPage';
@@ -137,6 +141,11 @@ export default function AppRouter() {
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/faq" element={<FAQPage />} />
       <Route path="/guides" element={<GuidesPage />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+      <Route path="/terms" element={<TermsOfServicePage />} />
+      <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+      <Route path="/refund-cancellation" element={<RefundPolicyPage />} />
+      <Route path="/grievance" element={<GrievanceRedressalPage />} />
       <Route path="/directory" element={<DirectoryPage />} />
       <Route path="/locations" element={<DirectoryPage />} />
       <Route path="/checkout" element={<UCCheckoutPage />} />

@@ -13,7 +13,7 @@ export default function Header() {
   const { cart, orders, setIsCartOpen, clearAllData } = useUCCart();
   const { currentCity, isCityModalOpen, setIsCityModalOpen } = useCity();
   const location = useLocation();
-  const effectiveCity = resolveActiveLocation(location.pathname, currentCity);
+  const effectiveCity = resolveActiveLocation(location.pathname, currentCity, location.search);
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);

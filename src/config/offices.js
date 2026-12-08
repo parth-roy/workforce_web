@@ -9,9 +9,9 @@ export const METROMITRA_OFFICES = [
     postalCode: '700120',
     addressCountry: 'IN',
     fullAddress:
-      '1/2, Bhattacharjee Para, Barrackpore, North 24 Parganas, West Bengal - 700120, India',
+      '1/2, Bhattacharjee Para, Ghosh Para Road, Barrackpore, North 24 Parganas, West Bengal - 700120, India',
     mapsUrl:
-      'https://maps.google.com/?q=1/2,+Bhattacharjee+Para,+Barrackpore,+West+Bengal+700120',
+      'https://maps.google.com/?q=1/2,+Bhattacharjee+Para,+Ghosh+Para+Road,+Barrackpore,+West+Bengal+700120',
   },
   {
     key: 'karnataka',

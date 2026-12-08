@@ -166,18 +166,8 @@ export default function WorkforceAppInterceptModal({
             </a>
           </div>
 
-          {/* Footer Escape Hatch & Cross-Promotion */}
-          <div className="mt-3.5 pt-3 border-t border-slate-100 w-full flex items-center justify-between text-xs sm:text-sm">
-            <a 
-              href="https://gomytruck.com" 
-              target="_blank" 
-              rel="noreferrer" 
-              className="text-slate-900 hover:text-amber-600 font-black flex items-center gap-1 transition-colors"
-            >
-              <span>Go<span className="text-orange-500">My</span>Truck</span>
-              <ChevronRight size={18} strokeWidth={2.5} />
-            </a>
-
+          {/* Footer Escape Hatch */}
+          <div className="mt-3.5 pt-3 border-t border-slate-100 w-full flex items-center justify-end text-xs sm:text-sm">
             <button
               type="button"
               onClick={onClose}

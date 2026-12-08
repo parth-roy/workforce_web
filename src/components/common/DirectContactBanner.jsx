@@ -87,8 +87,7 @@ export default function DirectContactBanner({
             </span>
             <p className="text-sm font-black text-slate-800">
               Direct Contact: <span className="text-amber-800">Call 10 Verified {pluralService} {cityLabel}</span>{' '}
-              <span className="text-slate-400 line-through text-xs font-normal">₹500</span>{' '}
-              <span className="text-emerald-700 font-black text-base">₹49</span>
+              <span className="text-emerald-700 font-black text-base">Flat ₹49</span>
             </p>
           </div>
           <Link
@@ -150,7 +149,7 @@ export default function DirectContactBanner({
             Aadhaar-verified {pluralService} {cityLabel}.
             Zero agency commissions. Zero middleman markup. You contact and negotiate with the professional directly.
             Traditional agencies charge{' '}
-            <span className="line-through text-rose-500 font-bold">₹500–₹2,000</span>.
+            <span className="text-slate-800 font-bold">₹500–₹2,000</span>.
           </p>
 
           {/* Trust pills */}

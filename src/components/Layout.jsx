@@ -13,13 +13,13 @@ export default function Layout() {
           <div className="flex justify-between items-center h-16">
             <Link to="/" className="flex flex-col justify-center items-start">
               <span className="font-black text-2xl tracking-tight text-slate-900 leading-none">
-                Go<span className="text-brand-600">My</span>Truck <span className="text-slate-500 font-medium">Workforce</span>
+                Metro<span className="text-brand-600">Mitra</span>
               </span>
             </Link>
             <div className="flex items-center gap-4">
-              <a href="tel:6291957542" className="flex items-center gap-2 font-bold text-slate-700 hover:text-brand-600">
+              <a href="tel:+919331488999" className="flex items-center gap-2 font-bold text-slate-700 hover:text-brand-600">
                 <PhoneCall size={18} className="text-brand-500" />
-                <span className="hidden sm:inline">6291957542</span>
+                <span className="hidden sm:inline">+91 93314 88999</span>
               </a>
               
               {user ? (
@@ -57,16 +57,18 @@ export default function Layout() {
               <span className="font-black text-2xl text-white">Metro Mitra</span>
               <p className="mt-2 text-sm max-w-md">
                 Parther Technologies Pvt. Ltd.<br/>
-                <strong className="text-slate-200">West Bengal Office:</strong> Barrackpore, North 24 Parganas, West Bengal - 700120<br/>
+                <strong className="text-slate-200">West Bengal Office:</strong> 1/2, Bhattacharjee Para, Ghosh Para Road, Barrackpore, North 24 Parganas, West Bengal - 700120<br/>
                 <strong className="text-slate-200">Karnataka Office:</strong> HSR Layout, Bengaluru, Karnataka - 560102<br/>
-                CIN: U60232WB2022PTC255655
+                CIN: U62099WR2026PTC293183
               </p>
             </div>
             <div className="md:text-right">
               <p className="text-sm">© 2026 Parther Technologies Pvt. Ltd.</p>
-              <div className="mt-2 flex md:justify-end gap-4 text-sm">
-                <a href="#" className="hover:text-white">Privacy Policy</a>
-                <a href="#" className="hover:text-white">Terms of Service</a>
+              <div className="mt-2 flex flex-wrap md:justify-end gap-4 text-sm">
+                <Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
+                <Link to="/terms" className="hover:text-white">Terms of Service</Link>
+                <Link to="/refund-cancellation" className="hover:text-white">Refund Policy</Link>
+                <Link to="/grievance" className="hover:text-white">Grievance Desk</Link>
               </div>
             </div>
           </div>

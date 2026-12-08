@@ -227,9 +227,9 @@ function UCServicePageContent() {
         <div className="pb-6 border-b border-slate-100">
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">{service.title}</h1>
           <div className="flex items-center gap-2 text-sm mb-3">
-            <div className="flex items-center gap-1 font-bold">
-              <Star className="w-4 h-4 fill-black text-black" />
-              {service.rating}
+            <div className="flex items-center gap-1.5 font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full text-xs">
+              <Star className="w-3.5 h-3.5 fill-emerald-600 text-emerald-600" />
+              Aadhaar KYC Verified Professionals · 0% Commission
             </div>
           </div>
           <div className="inline-flex items-center bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold gap-1.5">

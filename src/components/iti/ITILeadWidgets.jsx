@@ -5,7 +5,7 @@ import {
   MessageCircle, ArrowRight, BadgeCheck, Smartphone, Users, Clock, Send
 } from 'lucide-react';
 import { APP_DOWNLOAD_URL } from '../../config/constants';
-import { buildLocalITIPreviews, submitMMTILead } from '../../utils/leadTracker';
+import { buildLocalITIPreviews, getClusterTradeDisplayCount, submitMMTILead } from '../../utils/leadTracker';
 
 /**
  * 1. Above-the-Fold Inline Hirer Lead Form (Right side on desktop, below fold mobile)
@@ -187,7 +187,7 @@ export function ITILocalPreviewGrid({ trade, cluster }) {
   const directContactUrl = `/direct-contact?category=${encodeURIComponent(trade?.legacyRoleSlug || 'electrician')}&city=${encodeURIComponent(cluster?.city || 'India')}`;
 
   return (
-    <div className="grid sm:grid-cols-2 gap-4">
+    <div data-nosnippet className="grid sm:grid-cols-2 gap-4">
       {previews.map((p) => (
         <div key={p.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-300 transition-all">
           <div className="flex items-start justify-between gap-3 mb-3">
@@ -202,7 +202,7 @@ export function ITILocalPreviewGrid({ trade, cluster }) {
             </div>
             <div className="text-right">
               <div className="text-xs font-black text-slate-900">{p.expectedRate}</div>
-              <div className="text-[11px] text-slate-500">{p.experience}</div>
+              <div className="text-[11px] text-slate-500">{p.experience} · Sample Pool</div>
             </div>
           </div>
 
@@ -384,9 +384,12 @@ export function ITIWorkerQuickApplyForm({ trade, cluster }) {
 /**
  * 4. Sticky Bottom Conversion Bar (WhatsApp + Call + Action)
  */
-export function ITIStickyBottomBar({ mode = 'hirer', trade, cluster }) {
+export function ITIStickyBottomBar({ mode = 'hirer', trade, cluster, liveCount }) {
   const tradeName = trade?.shortName || 'ITI Technician';
   const cityName = cluster?.name || 'India';
+  const displayCount = typeof liveCount === 'number'
+    ? liveCount
+    : getClusterTradeDisplayCount(trade, cluster, Boolean(cluster?.slug));
   const waMsg =
     mode === 'worker'
       ? `Hi MetroMitra Team, I am an ITI ${tradeName} looking for direct jobs in ${cityName} with zero brokerage.`
@@ -400,7 +403,7 @@ export function ITIStickyBottomBar({ mode = 'hirer', trade, cluster }) {
           <span className="text-xs font-bold">
             {mode === 'worker'
               ? `${tradeName} Direct Openings Active in ${cityName} · ₹0 Brokerage`
-              : `${cluster?.liveWorkerBaseCount || 32}+ Verified ${tradeName} Professionals Near ${cityName}`}
+              : `${displayCount}+ Verified ${tradeName} Professionals Near ${cityName}`}
           </span>
         </div>
         <div className="flex items-center gap-2 w-full md:w-auto justify-end">
@@ -413,7 +416,7 @@ export function ITIStickyBottomBar({ mode = 'hirer', trade, cluster }) {
             <MessageCircle className="w-4 h-4" /> WhatsApp {mode === 'worker' ? 'Job Desk' : 'Quote'}
           </a>
           <a
-            href="tel:+916291957542"
+            href="tel:+919331488999"
             className="flex-1 md:flex-none bg-blue-600 hover:bg-blue-500 text-white text-xs font-black px-4 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
           >
             <PhoneCall className="w-4 h-4" /> Call Desk

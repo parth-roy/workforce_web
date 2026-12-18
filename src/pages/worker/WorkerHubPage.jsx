@@ -14,6 +14,7 @@ import {
   Clock, Shield, Smartphone, ArrowRight
 } from 'lucide-react';
 import DirectContactBanner from '../../components/common/DirectContactBanner';
+import UrgentHiringSection from '../../components/worker/UrgentHiringSection';
 
 const CATEGORIES = ['All', 'Home Services', 'Logistics & Labor'];
 
@@ -108,6 +109,9 @@ export default function WorkerHubPage() {
 
         {/* Direct Worker Contact Banner — Right After Hero */}
         <DirectContactBanner variant="default" />
+
+        {/* Active Urgent Hiring Vacancies */}
+        <UrgentHiringSection />
 
         {/* Role Category Filter */}
         <section id="roles" className="mb-16 scroll-mt-24">

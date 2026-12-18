@@ -15,6 +15,7 @@ import { mockRoles } from '../src/data/mock/roles.js';
 import { mockLocations } from '../src/data/mock/locations.js';
 import { mockServices } from '../src/data/mock/services.js';
 import { mockJobs } from '../src/data/mock/jobs.js';
+import { URGENT_HIRING_VACANCIES } from '../src/data/urgentHiringJobs.js';
 import { KARNATAKA_INDUSTRIAL_CLUSTERS } from '../src/data/karnatakaIndustrialClusters.js';
 import { B2B_SERVICES_TAXONOMY } from '../src/data/b2bServicesTaxonomy.js';
 import { ITI_TRADES } from '../src/data/itiTrades.js';
@@ -89,6 +90,7 @@ function generateSitemaps() {
     'pan-india-south': [],
     'pan-india-east': [],
     'mmt-active-iti-jobs': [],
+    'urgent-hiring-jobs': [],
   };
 
   // 1. Core Evergreen
@@ -99,9 +101,20 @@ function generateSitemaps() {
     buckets.b2b.push(toUrl(`/hire-workers/${s.slug}`));
   });
   mockRoles.forEach(r => buckets.jobs.push(toUrl(`/jobs/${r.slug}`)));
+  buckets.jobs.push(toUrl('/jobs/urgent-hiring'));
+  itiShards['core-pillars'].push(toUrl('/jobs/urgent-hiring'));
+  itiShards['urgent-hiring-jobs'].push(toUrl('/jobs/urgent-hiring'));
+  URGENT_HIRING_VACANCIES.forEach(vacancy => {
+    const vacUrl = toUrl(vacancy.canonicalPath);
+    buckets.jobs.push(vacUrl);
+    itiShards['urgent-hiring-jobs'].push(vacUrl);
+    itiShards['pan-india-south'].push(vacUrl);
+  });
   mockJobs.forEach(job => {
     if ((job.status === 'active' || job.status === 'ACTIVE') && !job.isDemo && job.indexabilityStatus !== 'noindex') {
-      buckets.jobs.push(toUrl(`/jobs/detail/${job.id}`));
+      const detailUrl = toUrl(`/jobs/detail/${job.id}`);
+      buckets.jobs.push(detailUrl);
+      itiShards['urgent-hiring-jobs'].push(detailUrl);
     }
   });
 

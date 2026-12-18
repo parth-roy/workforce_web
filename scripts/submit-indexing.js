@@ -36,10 +36,12 @@ async function run() {
   const kaUrls = extractLocs('ka-pages.xml');
   const mhUrls = extractLocs('mh-pages.xml');
   const jobUrls = extractLocs('mmt-active-iti-jobs.xml');
+  const urgentJobUrls = extractLocs('urgent-hiring-jobs.xml');
 
-  const indexNowUrls = [...coreUrls, ...wbUrls, ...kaUrls, ...mhUrls, ...jobUrls];
+  const indexNowUrls = [...urgentJobUrls, ...coreUrls, ...wbUrls, ...kaUrls, ...mhUrls, ...jobUrls];
 
   console.log(`📦 Ready for Indexing Dispatch:`);
+  console.log(`   - Urgent Hiring Jobs (urgent-hiring-jobs.xml): ${urgentJobUrls.length}`);
   console.log(`   - Core Pillars: ${coreUrls.length}`);
   console.log(`   - West Bengal (wb-pages.xml): ${wbUrls.length}`);
   console.log(`   - Karnataka (ka-pages.xml): ${kaUrls.length}`);

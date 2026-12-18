@@ -170,10 +170,10 @@ export function createJobPostingSchema({ job, path }) {
     datePosted: datePosted,
     validThrough: validThrough,
     employmentType: job.employmentType || 'FULL_TIME',
+    directApply: true,
     hiringOrganization: {
       '@type': 'Organization',
-      name: job.hiringOrganization?.name || 'MetroMitra',
-      legalName: 'Parther Technologies Private Limited',
+      name: job.hiringOrganization?.name || job.employerName || job.employer || 'MetroMitra',
       sameAs: 'https://metromitra.com',
       logo: `${BASE_URL}/logo.png`,
     },
@@ -185,11 +185,24 @@ export function createJobPostingSchema({ job, path }) {
       '@type': 'Place',
       address: {
         '@type': 'PostalAddress',
-        addressLocality: job.location.city,
+        ...(job.location.streetAddress ? { streetAddress: job.location.streetAddress } : {}),
+        addressLocality: job.location.city || job.location.name,
         addressRegion: job.location.state || 'West Bengal',
+        ...(job.location.postalCode ? { postalCode: job.location.postalCode } : {}),
         addressCountry: 'IN',
       },
     };
+  }
+
+  if (job.qualifications || job.requirements) {
+    schema.qualifications = job.qualifications || job.requirements;
+  }
+  if (Array.isArray(job.responsibilities) && job.responsibilities.length > 0) {
+    schema.responsibilities = job.responsibilities.join('; ');
+  }
+  if (job.vacanciesCount) {
+    const parsedNum = Number(String(job.vacanciesCount).replace(/\D/g, ''));
+    if (parsedNum > 0) schema.totalJobOpenings = parsedNum;
   }
   
   if (job.salary) {

@@ -46,6 +46,7 @@ import {
   createDirectContactOfferSchema,
   createZeroBrokerFAQSchema,
 } from '../data/schema-helpers.js';
+import { URGENT_HIRING_VACANCIES } from '../data/urgentHiringJobs.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Helper
@@ -708,4 +709,87 @@ canonicalPath: `/services/${service.slug}/hire`,
 indexable: resolveIndexable(service.indexabilityStatus),
 schemas: [createWebPageSchema({ title: `Hire ${service.name}`, description: `Request ${service.name} services.`, path: `/services/${service.slug}/hire` })]
 };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Urgent Hiring Hub & Dedicated Direct Factory Job Pages (Sri City / Pan-India)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export function UrgentHiringHubSEO() {
+  const path = '/jobs/urgent-hiring';
+  const title = 'Urgent Hiring 2026: Direct Factory & Field Jobs in Sri City, Tirupati AP | Metro Mitra';
+  const description =
+    'Immediate joining vacancies at Sri City Industrial Park (Tada / Satyavedu / Sullurupeta), AP with Advance Corporate Security (ACS): 100 Female Packing Workers (₹13,608/month + ₹63/hr OT) and Site Supervisor & Field Mobilizer (₹15,000 fixed + ₹200/joinee + Petrol). 100% Free Joining.';
+  const keywords =
+    'urgent hiring sri city, direct factory hiring tirupati ap, female packing workers sri city, site supervisor field mobilizer sri city, tada satyavedu sullurupeta jobs, free joining factory jobs andhra pradesh, advance corporate security acs vacancies';
+
+  const faqs = [
+    {
+      q: 'How can I apply for Urgent Hiring jobs at Sri City on MetroMitra?',
+      a: 'Call or WhatsApp directly on +91 93314 88999 for immediate interview scheduling and spot selection. There are zero registration charges or security deposits.',
+    },
+    {
+      q: 'Which urgent vacancies are open right now at Sri City Industrial Park?',
+      a: 'Advance Corporate Security (ACS) is currently hiring 100 Female Packing Workers (₹13,608 net in-hand + ₹63/hr OT + PF/ESIC) and Site Supervisor & Field Mobilizers (₹15,000 fixed/month + ₹200/joinee + Petrol).',
+    },
+    {
+      q: 'Which local areas are preferred for daily commute to Sri City?',
+      a: 'Candidates from Sullurupeta, Tada, Satyavedu, Varadaiahpalem, Gummidipoondi, and nearby Tirupati District corridors can join immediately.',
+    },
+  ];
+
+  return {
+    title,
+    description,
+    keywords,
+    canonicalPath: path,
+    indexable: true,
+    audience: 'Worker',
+    searchIntent: 'Urgent Job Discovery',
+    schemas: [
+      createCollectionPageSchema({ title, description, path }),
+      createBreadcrumbSchema([
+        { label: 'Home', href: '/' },
+        { label: 'Jobs', href: '/jobs' },
+        { label: 'Urgent Hiring', href: path },
+      ], path),
+      createFAQSchema(faqs),
+      ...URGENT_HIRING_VACANCIES.map((vacancy) =>
+        createJobPostingSchema({
+          job: vacancy,
+          path: vacancy.canonicalPath,
+        })
+      ),
+    ],
+  };
+}
+
+export function UrgentVacancySEO(vacancy) {
+  if (!vacancy) {
+    return { title: 'Urgent Job Vacancy | Metro Mitra', canonicalPath: '/jobs/urgent-hiring', indexable: false };
+  }
+  const path = vacancy.canonicalPath;
+  const title = vacancy.seoTitle;
+  const description = vacancy.seoDescription;
+
+  return {
+    title,
+    description,
+    keywords: vacancy.seoKeywords,
+    canonicalPath: path,
+    indexable: resolveIndexable(vacancy.indexabilityStatus, vacancy.isDemo),
+    audience: 'Worker',
+    searchIntent: 'Urgent Job Application',
+    schemas: [
+      createWebPageSchema({ title, description, path }),
+      createBreadcrumbSchema([
+        { label: 'Home', href: '/' },
+        { label: 'Jobs', href: '/jobs' },
+        { label: 'Urgent Hiring', href: '/jobs/urgent-hiring' },
+        { label: vacancy.title, href: path },
+      ], path),
+      createJobPostingSchema({ job: vacancy, path }),
+      createFAQSchema(vacancy.faqs || []),
+    ],
+  };
 }

@@ -11,6 +11,8 @@ import RolePage from './pages/worker/RolePage';
 import LocationPage from './pages/worker/LocationPage';
 import RoleLocationPage from './pages/worker/RoleLocationPage';
 import JobDetailPage from './pages/worker/JobDetailPage';
+import UrgentHiringHubPage from './pages/worker/UrgentHiringHubPage';
+import UrgentVacancyPage from './pages/worker/UrgentVacancyPage';
 import WorkerRolesDirectoryPage from './pages/worker/WorkerRolesDirectoryPage';
 import WorkerOnboardingPage from './pages/worker/WorkerOnboardingPage';
 import GetAJobPage from './pages/worker/GetAJobPage';
@@ -74,6 +76,11 @@ function JobRoleDispatcher() {
   return <RolePage />;
 }
 
+function UrgentVacancyRouteDispatcher() {
+  const { vacancySlug } = useParams();
+  return <UrgentVacancyPage vacancySlugProp={vacancySlug} />;
+}
+
 export default function AppRouter() {
   const location = useLocation();
   const hideHeaderFooter = location.pathname === '/checkout' || location.pathname === '/user/orders';
@@ -91,6 +98,8 @@ export default function AppRouter() {
       <Route path="/jobs" element={<WorkerHubPage />} />
       <Route path="/jobs/roles" element={<WorkerRolesDirectoryPage />} />
       <Route path="/jobs/iti-technicians" element={<ITINationalHubPage mode="worker" />} />
+      <Route path="/jobs/urgent-hiring" element={<UrgentHiringHubPage />} />
+      <Route path="/jobs/urgent-hiring/:vacancySlug" element={<UrgentVacancyRouteDispatcher />} />
       <Route path="/jobs/location/:location" element={<LocationPage />} />
       <Route path="/jobs/detail/:jobId" element={<JobDetailPage />} />
       <Route path="/jobs/:role" element={<JobRoleDispatcher />} />

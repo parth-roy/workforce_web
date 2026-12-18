@@ -9,6 +9,7 @@ import { mockServices } from './data/mock/services.js';
 import { mockRoles } from './data/mock/roles.js';
 import { mockLocations } from './data/mock/locations.js';
 import { mockJobs } from './data/mock/jobs.js';
+import { URGENT_HIRING_VACANCIES } from './data/urgentHiringJobs.js';
 import { KARNATAKA_INDUSTRIAL_CLUSTERS } from './data/karnatakaIndustrialClusters.js';
 import { B2B_SERVICES_TAXONOMY } from './data/b2bServicesTaxonomy.js';
 import { ITI_TRADES } from './data/itiTrades.js';
@@ -19,6 +20,7 @@ import { isRouteInActiveWave } from './config/rolloutWave.js';
 export const CORE_ROUTES = [
   '/',
   '/jobs',
+  '/jobs/urgent-hiring',
   '/services',
   '/hire-workers',
   '/for-contractors',
@@ -49,6 +51,9 @@ function addRoute(r) {
 
 // 1. Role Hubs & Specific Public Jobs
 mockRoles.forEach(r => addRoute(`/jobs/${r.slug}`));
+URGENT_HIRING_VACANCIES.forEach(vacancy => {
+  addRoute(vacancy.canonicalPath);
+});
 mockJobs.forEach(job => {
   if ((job.status === 'active' || job.status === 'ACTIVE') && !job.isDemo && job.indexabilityStatus !== 'noindex') {
     addRoute(`/jobs/detail/${job.id}`);

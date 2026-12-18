@@ -38,6 +38,7 @@ export default function Header() {
       label: 'Find Work',
       href: '/jobs',
       dropdown: [
+        { label: '🚨 Urgent Hiring (Sri City)', href: '/jobs/urgent-hiring' },
         { label: 'All Jobs', href: '/jobs' },
         { label: 'Direct ITI Jobs (₹0 Fee)', href: '/jobs/iti-technicians' },
         { label: `Jobs in ${effectiveCity?.name || 'Local Area'}`, href: `/jobs/location/${effectiveCity?.slug || 'kolkata'}` },

@@ -18,6 +18,11 @@ console.log(`🔍 Validating ${INDEXABLE_ROUTES.length} routes in dist/...`);
 // Sample validation: if thousands of routes, validate sample + all core + ITI Lead Machine routes
 const coreRoutes = INDEXABLE_ROUTES.slice(0, 100);
 const itiCoreRoutes = [
+  '/jobs/urgent-hiring',
+  '/jobs/urgent-hiring/female-packing-workers-sri-city',
+  '/jobs/urgent-hiring/site-supervisor-field-mobilizer-sri-city',
+  '/jobs/detail/female-packing-workers-sri-city-acs',
+  '/jobs/detail/site-supervisor-field-mobilizer-sri-city-acs',
   '/hire-iti-technicians',
   '/jobs/iti-technicians',
   '/guides/zero-brokerage-iti-technician-hiring-benchmark-2026',
@@ -103,6 +108,7 @@ const requiredShards = [
   "sitemaps/ka-pages.xml",
   "sitemaps/mh-pages.xml",
   "sitemaps/mmt-active-iti-jobs.xml",
+  "sitemaps/urgent-hiring-jobs.xml",
 ];
 for (const shard of requiredShards) {
   const shardPath = path.join(root, "dist", shard);

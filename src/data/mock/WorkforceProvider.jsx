@@ -12,14 +12,30 @@ function mapToJobViewModel(job, repository) {
   
   return {
     id: job.id,
+    slug: job.slug,
     title: job.title,
     employerName: job.employer,
     role: role ? { name: role.name, slug: role.slug } : null,
-    location: location ? { name: location.name, slug: location.slug } : null,
+    location: job.locationDetails
+      ? { ...job.locationDetails, slug: location?.slug || job.locationSlug, name: location?.name || job.locationDetails.city }
+      : (location ? { name: location.name, slug: location.slug, city: location.name, state: location.state } : null),
+    locationDetails: job.locationDetails || null,
     compensation: job.compensation,
+    salary: job.salary || null,
     employmentType: job.employmentType || 'Standard',
+    employmentLabel: job.employmentLabel || null,
     shift: job.shift,
     requirements: job.requirements,
+    responsibilities: job.responsibilities || [],
+    highlights: job.highlights || [],
+    catchmentAreas: job.catchmentAreas || [],
+    vacanciesCount: job.vacanciesCount || null,
+    urgencyBadge: job.urgencyBadge || null,
+    posterImage: job.posterImage || null,
+    whatsappPrefill: job.whatsappPrefill || null,
+    datePosted: job.datePosted || null,
+    validThrough: job.validThrough || null,
+    indexabilityStatus: job.indexabilityStatus,
     description: job.description,
     status: job.status,
     isDemo: job.isDemo

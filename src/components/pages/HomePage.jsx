@@ -12,6 +12,7 @@ import { mockLocations } from '../../data/mock/locations';
 import CitySelectorModal, { detectNearestCity } from '../common/CitySelectorModal';
 import { useCity } from '../../context/CityContext';
 import { useAuth } from '../../context/AuthContext';
+import UrgentHiringSection from '../worker/UrgentHiringSection';
 
 const ICON_MAP = { Zap, Wrench, Package, Sparkles, Truck, Users };
 
@@ -327,6 +328,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* URGENT HIRING — Sri City, AP (Advance Corporate Security) */}
+        <UrgentHiringSection variant="compact" />
 
         {/* 2. CHOOSE YOUR JOURNEY / WHAT BRINGS YOU HERE */}
         <section className="relative py-20 md:py-24 bg-white overflow-hidden">

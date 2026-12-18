@@ -164,8 +164,8 @@ export default function HomePage() {
                   Book verified electricians, plumbers, cleaners, appliance technicians, and shifting helpers at your doorstep in {selectedCity.name}. Transparent rates with OTP-verified completion.
                 </p>
 
-                {/* Hero CTAs: Only shown in Mobile Mode (< md), stacked one after another, fitting text width */}
-                <div className="flex md:hidden flex-col items-start gap-3 mb-4">
+                {/* Hero CTAs: Only shown in Mobile Mode (< md), compact side-by-side */}
+                <div className="flex md:hidden flex-wrap items-center gap-2.5 mb-4">
                   <button
                     type="button"
                     onClick={() => {
@@ -175,22 +175,22 @@ export default function HomePage() {
                         navigate('/get-a-job');
                       }
                     }}
-                    className="inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-[15px] font-black whitespace-nowrap cursor-pointer active:scale-95 transition-all shadow-sm"
-                    aria-label="Get a job now on Metro Mitra"
+                    className="inline-flex items-center justify-center px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black whitespace-nowrap cursor-pointer active:scale-95 transition-all shadow-sm"
+                    aria-label="Get a job on Metro Mitra"
                   >
-                    Get a Job Now
+                    Get a Job
                   </button>
 
                   <Link
                     to="/post-job"
-                    className="inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-[#0368fd] hover:bg-[#0256d0] text-white text-[15px] font-black whitespace-nowrap cursor-pointer active:scale-95 transition-all shadow-sm"
+                    className="inline-flex items-center justify-center px-4 py-2.5 rounded-2xl bg-[#0368fd] hover:bg-[#0256d0] text-white text-sm font-black whitespace-nowrap cursor-pointer active:scale-95 transition-all shadow-sm"
                     aria-label="Post a job on MetroMitra"
                   >
                     Post a Job
                   </Link>
                 </div>
 
-                {/* City Selector Pill Bar + ₹49 Direct Contact CTA */}
+                {/* City Selector Pill Bar (with Map Pin) + Urgent Hiring Pill + ₹49 Direct Contact CTA */}
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   <button
                     type="button"
@@ -201,6 +201,16 @@ export default function HomePage() {
                     <span>City: <strong className="text-emerald-700 font-bold">{selectedCity.name}</strong></span>
                     <span className="text-emerald-600 underline font-semibold text-xs ml-0.5 group-hover:text-emerald-700">Change</span>
                   </button>
+
+                  {/* Urgent Hiring CTA right next to Map/City selector (highlighted for mobile & desktop) */}
+                  <Link
+                    to="/jobs/urgent-hiring"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-black shadow-sm shadow-rose-600/25 active:scale-95 transition-all"
+                    aria-label="Urgent Hiring in Sri City AP"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-amber-300 animate-ping shrink-0" />
+                    <span>Urgent Hiring · Sri City</span>
+                  </Link>
 
                   {/* ₹49 Direct Contact Unlock — Animated Premium CTA */}
                   {/* SEO/AEO: "hire workers directly", "no broker commission", "get worker phone number" */}

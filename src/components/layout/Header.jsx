@@ -130,11 +130,11 @@ export default function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <Link 
             to={isWorkerDashboard ? "/worker/dashboard" : "/"} 
-            className="flex-shrink-0 flex items-center gap-2 cursor-pointer z-[101]" 
+            className="flex-shrink-0 flex items-center gap-1.5 sm:gap-2 cursor-pointer z-[101]" 
             onClick={() => setIsOpen(false)}
           >
-            <img src="/logo.png" alt="Metro Mitra Logo" className="h-10 w-10 sm:h-12 sm:w-12 object-contain" />
-            <span className="font-black text-[20px] sm:text-[24px] tracking-tight leading-none mt-1 text-slate-900">
+            <img src="/logo.png" alt="Metro Mitra Logo" className="h-9 w-9 sm:h-12 sm:w-12 object-contain" />
+            <span className="font-black text-[18px] sm:text-[24px] tracking-tight leading-none mt-0.5 sm:mt-1 text-slate-900">
               Metro<span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-emerald-500">Mitra</span>
             </span>
           </Link>
@@ -345,21 +345,31 @@ export default function Header() {
               </button>
             </div>
           ) : (
-            <div className="hidden lg:flex items-center gap-2 xl:gap-3">
-              {/* GET A JOB NOW — Clean Solid CTA */}
+            <div className="hidden lg:flex items-center gap-2">
+              {/* URGENT HIRING — Highlighted Navbar CTA */}
+              <Link
+                to="/jobs/urgent-hiring"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black whitespace-nowrap cursor-pointer active:scale-95 transition-all shadow-xs shadow-rose-600/25"
+                aria-label="Urgent Hiring Vacancies in Sri City"
+              >
+                <span className="w-2 h-2 rounded-full bg-amber-300 animate-ping shrink-0" />
+                <span>Urgent Hiring</span>
+              </Link>
+
+              {/* GET A JOB — Short Solid CTA */}
               <button
                 type="button"
                 onClick={handleGetAJobClick}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black whitespace-nowrap cursor-pointer active:scale-95 transition-colors"
-                aria-label="Get a job now on Metro Mitra"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black whitespace-nowrap cursor-pointer active:scale-95 transition-colors"
+                aria-label="Get a job on Metro Mitra"
               >
-                Get a Job Now
+                Get a Job
               </button>
 
               {/* Clean Solid "Post a Job" CTA button */}
               <Link
                 to="/post-job"
-                className="hidden xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0368fd] hover:bg-[#0256d0] text-white text-xs font-black whitespace-nowrap cursor-pointer active:scale-95 transition-colors"
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0368fd] hover:bg-[#0256d0] text-white text-xs font-black whitespace-nowrap cursor-pointer active:scale-95 transition-colors"
                 aria-label="Post a job on MetroMitra"
               >
                 Post a Job
@@ -371,11 +381,12 @@ export default function Header() {
                 onClick={() => {
                   window.dispatchEvent(new CustomEvent('open-workforce-modal', { detail: { track: 'customer' } }));
                 }}
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 hover:text-emerald-700 transition-colors shadow-2xs cursor-pointer"
+                className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 hover:text-emerald-700 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
                 title="Download Metro Mitra App"
               >
-                <Smartphone size={13} className="text-emerald-600" />
-                <span>Download App</span>
+                <Smartphone size={13} className="text-emerald-600 shrink-0" />
+                <span className="hidden 2xl:inline">Download App</span>
+                <span className="2xl:hidden">App</span>
               </button>
 
               {user && (
@@ -427,8 +438,19 @@ export default function Header() {
             </div>
           )}
 
-          {/* Mobile Right Controls: Map/City Selector BEFORE Hamburger */}
+          {/* Mobile Right Controls: Urgent Hiring + Map/City Selector BEFORE Hamburger */}
           <div className="lg:hidden flex items-center gap-1.5 z-[101]">
+            {!isGetAJob && !isWorkerDashboard && (
+              <Link
+                to="/jobs/urgent-hiring"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-black whitespace-nowrap shadow-xs active:scale-95 transition-all shrink-0"
+                aria-label="Urgent Hiring Vacancies"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping shrink-0" />
+                <span>Hiring</span>
+              </Link>
+            )}
+
             {/* Mobile Location Selector Button — Positioned BEFORE Hamburger */}
             <button
               type="button"
@@ -555,7 +577,19 @@ export default function Header() {
           <div className="px-4 pt-2 pb-24 space-y-1">
 
             {/* Mobile Drawer City Switcher Bar */}
-            <div className="pt-2 pb-2">
+            <div className="pt-2 pb-2 space-y-2">
+              <Link
+                to="/jobs/urgent-hiring"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-black shadow-xs hover:bg-rose-700 transition-all"
+              >
+                <span className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-amber-300 animate-ping shrink-0" />
+                  <span>Urgent Hiring · Sri City (100+ Openings)</span>
+                </span>
+                <ArrowRight size={14} className="shrink-0" />
+              </Link>
+
               <button
                 type="button"
                 onClick={() => { setIsOpen(false); setIsCityModalOpen(true); }}

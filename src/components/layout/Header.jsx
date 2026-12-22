@@ -51,6 +51,7 @@ export default function Header() {
       href: '/services',
       dropdown: [
         { label: 'All Services', href: '/services' },
+        { label: 'Verified Talent Directory', href: '/talent-database' },
         { label: 'Hire ITI Technicians', href: '/hire-iti-technicians' },
         { label: 'Service Categories', href: '/services/categories' },
         { label: 'Hire Workers (B2B)', href: '/hire-workers' },

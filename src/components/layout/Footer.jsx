@@ -42,6 +42,7 @@ const FOOTER_COLUMNS = [
     title: 'For Hirers & Business',
     links: [
       { label: 'Book Home Services', href: '/services' },
+      { label: 'Verified Talent Directory', href: '/talent-database' },
       { label: 'Hire ITI Technicians', href: '/hire-iti-technicians' },
       { label: 'Service Categories', href: '/services/categories' },
       { label: 'Direct Worker Numbers · ₹49', href: '/direct-contact' },

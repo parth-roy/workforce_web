@@ -50,6 +50,7 @@ import ContactPage from './pages/shared/ContactPage';
 import FAQPage from './pages/shared/FAQPage';
 import GuidesPage from './pages/shared/GuidesPage';
 import DirectoryPage from './pages/shared/DirectoryPage';
+import TalentDatabasePage from './pages/shared/TalentDatabasePage';
 import PrivacyPolicyPage from './pages/shared/PrivacyPolicyPage';
 import TermsOfServicePage from './pages/shared/TermsOfServicePage';
 import RefundPolicyPage from './pages/shared/RefundPolicyPage';
@@ -157,6 +158,9 @@ export default function AppRouter() {
       <Route path="/grievance" element={<GrievanceRedressalPage />} />
       <Route path="/directory" element={<DirectoryPage />} />
       <Route path="/locations" element={<DirectoryPage />} />
+      <Route path="/talent-database" element={<TalentDatabasePage />} />
+      <Route path="/talent-database/:state/:city" element={<TalentDatabasePage />} />
+      <Route path="/talent-database/:state/:city/:category" element={<TalentDatabasePage />} />
       <Route path="/checkout" element={<UCCheckoutPage />} />
       <Route path="/unlocked-experts" element={<UCUnlockedWorkersPage />} />
       <Route path="/user/orders" element={<UCOrdersPage />} />

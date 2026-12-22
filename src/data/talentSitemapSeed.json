@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-12-22",
+  "threshold": 10,
+  "total": 2472,
+  "cities": [
+    {
+      "path": "maharashtra/pune",
+      "count": 44
+    },
+    {
+      "path": "maharashtra/mumbai",
+      "count": 41
+    },
+    {
+      "path": "west-bengal/paschim-medinipur",
+      "count": 41
+    },
+    {
+      "path": "west-bengal/kolkata",
+      "count": 40
+    },
+    {
+      "path": "karnataka/bengaluru",
+      "count": 38
+    },
+    {
+      "path": "telangana/hyderabad",
+      "count": 37
+    },
+    {
+      "path": "maharashtra/nagpur",
+      "count": 32
+    },
+    {
+      "path": "west-bengal/paschim-bardhaman",
+      "count": 31
+    },
+    {
+      "path": "haryana/gurugram",
+      "count": 29
+    },
+    {
+      "path": "maharashtra/aurangabad",
+      "count": 24
+    },
+    {
+      "path": "uttar-pradesh/noida",
+      "count": 22
+    },
+    {
+      "path": "west-bengal/howrah",
+      "count": 21
+    },
+    {
+      "path": "maharashtra/thane",
+      "count": 21
+    },
+    {
+      "path": "delhi/new-delhi",
+      "count": 20
+    },
+    {
+      "path": "madhya-pradesh/indore",
+      "count": 19
+    },
+    {
+      "path": "west-bengal/barrackpore",
+      "count": 18
+    },
+    {
+      "path": "west-bengal/siliguri",
+      "count": 18
+    },
+    {
+      "path": "west-bengal/purba-medinipur",
+      "count": 18
+    },
+    {
+      "path": "gujarat/surat",
+      "count": 17
+    },
+    {
+      "path": "rajasthan/jaipur",
+      "count": 12
+    }
+  ],
+  "combos": [
+    {
+      "path": "west-bengal/paschim-bardhaman/electrician",
+      "count": 17
+    },
+    {
+      "path": "maharashtra/mumbai/helper-warehouse-staff",
+      "count": 15
+    },
+    {
+      "path": "west-bengal/paschim-medinipur/fitter-mechanic",
+      "count": 13
+    },
+    {
+      "path": "karnataka/bengaluru/general-worker",
+      "count": 12
+    },
+    {
+      "path": "west-bengal/barrackpore/general-worker",
+      "count": 11
+    },
+    {
+      "path": "telangana/hyderabad/helper-warehouse-staff",
+      "count": 11
+    },
+    {
+      "path": "west-bengal/kolkata/security-guard",
+      "count": 11
+    },
+    {
+      "path": "uttar-pradesh/noida/helper-warehouse-staff",
+      "count": 11
+    },
+    {
+      "path": "west-bengal/kolkata/helper-warehouse-staff",
+      "count": 10
+    },
+    {
+      "path": "delhi/new-delhi/helper-warehouse-staff",
+      "count": 10
+    }
+  ]
+}

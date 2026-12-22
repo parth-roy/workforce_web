@@ -23,6 +23,8 @@ import { ITI_INDUSTRIAL_CLUSTERS } from '../src/data/itiIndustrialClusters.js';
 import { STATE_WAGES_REGISTRY } from '../src/data/stateWagesRegistry.js';
 import { isRouteInActiveWave } from '../src/config/rolloutWave.js';
 
+const talentSitemapSeedPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/data/talentSitemapSeed.json');
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const BASE_URL = 'https://metromitra.com';
@@ -212,6 +214,27 @@ function generateSitemaps() {
   const CHUNK_SIZE = 5000;
   const sitemapRelPaths = [];
   let grandTotal = 0;
+
+  // Dedicated Unified Talent Database Sitemap (/sitemap-talent.xml — threshold >= 10 profiles)
+  try {
+    const talentUrls = [toUrl('/talent-database')];
+    if (fs.existsSync(talentSitemapSeedPath)) {
+      const seed = JSON.parse(fs.readFileSync(talentSitemapSeedPath, 'utf8'));
+      for (const c of seed.cities || []) {
+        if (c?.path && Number(c.count) >= 10) talentUrls.push(toUrl(`/talent-database/${c.path}`));
+      }
+      for (const k of seed.combos || []) {
+        if (k?.path && Number(k.count) >= 10) talentUrls.push(toUrl(`/talent-database/${k.path}`));
+      }
+    }
+    const uniqueTalentUrls = [...new Set(talentUrls.filter(Boolean))];
+    writeUrlsetXml(path.join(publicDir, 'sitemap-talent.xml'), uniqueTalentUrls, today);
+    console.log(`✅ sitemap-talent.xml generated with ${uniqueTalentUrls.length} URLs`);
+    sitemapRelPaths.push('sitemap-talent.xml');
+    grandTotal += uniqueTalentUrls.length;
+  } catch (err) {
+    console.warn('⚠️ Failed to generate sitemap-talent.xml:', err?.message);
+  }
 
   // Write root buckets
   for (const [category, rawUrls] of Object.entries(buckets)) {

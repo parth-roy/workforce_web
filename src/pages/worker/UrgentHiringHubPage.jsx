@@ -17,7 +17,7 @@ import { URGENT_HIRING_CONTACT, URGENT_HIRING_VACANCIES } from '../../data/urgen
 export default function UrgentHiringHubPage() {
   const breadcrumbs = [
     { label: 'Jobs', path: '/jobs' },
-    { label: 'Urgent Hiring (Sri City, AP)' },
+    { label: 'Urgent Hiring (WB & AP)' },
   ];
 
   return (
@@ -34,10 +34,10 @@ export default function UrgentHiringHubPage() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4">
-            Urgent Hiring at Sri City Industrial Park (Tada &amp; Satyavedu, AP)
+            Urgent Hiring: Shyamnagar / Barrackpore (WB) &amp; Sri City (AP)
           </h1>
           <p className="text-slate-200 text-sm sm:text-lg max-w-3xl leading-relaxed mb-6">
-            Apply directly for 100 Female Packing Worker openings and Site Supervisor &amp; Field Mobilizer positions at Sri City Industrial Park, Tirupati District, Andhra Pradesh. 100% free joining with zero broker fees or security deposits.
+            Apply directly for ITI Turner, Mechanical Fitter &amp; Industrial Electrician positions at an Electric Cable Factory in Shyamnagar / Barrackpore, WB (₹18,000–₹28,000/mo + OT), plus 100 Female Packing Workers and Site Supervisor roles at Sri City, AP. 100% free joining with zero registration fees.
           </p>
 
           <div className="flex flex-wrap gap-3">

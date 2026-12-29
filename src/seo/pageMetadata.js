@@ -717,11 +717,11 @@ schemas: [createWebPageSchema({ title: `Hire ${service.name}`, description: `Req
 
 export function UrgentHiringHubSEO() {
   const path = '/jobs/urgent-hiring';
-  const title = 'Urgent Hiring 2026: Direct Factory & Field Jobs in Sri City, Tirupati AP | Metro Mitra';
+  const title = 'Urgent Hiring 2026: Turner, Fitter, Electrician (Barrackpore WB) & Factory Jobs (Sri City AP) | Metro Mitra';
   const description =
-    'Immediate joining vacancies at Sri City Industrial Park (Tada / Satyavedu / Sullurupeta), AP with Advance Corporate Security (ACS): 100 Female Packing Workers (₹13,608/month + ₹63/hr OT) and Site Supervisor & Field Mobilizer (₹15,000 fixed + ₹200/joinee + Petrol). 100% Free Joining.';
+    'Immediate joining via Advance Corporate Security (ACS): Turner, Mechanical Fitter & Industrial Electrician in Shyamnagar / Barrackpore WB (₹18,000–₹28,000/mo + OT, EPF & ESIC), plus 100 Female Packing Workers & Site Supervisor in Sri City AP. 100% Free Joining.';
   const keywords =
-    'urgent hiring sri city, direct factory hiring tirupati ap, female packing workers sri city, site supervisor field mobilizer sri city, tada satyavedu sullurupeta jobs, free joining factory jobs andhra pradesh, advance corporate security acs vacancies';
+    'urgent hiring barrackpore shyamnagar wb, turner fitter industrial electrician job west bengal, electric cable factory job kolkata, urgent hiring sri city, direct factory hiring tirupati ap, female packing workers sri city, site supervisor field mobilizer sri city, advance corporate security acs vacancies';
 
   const faqs = [
     {

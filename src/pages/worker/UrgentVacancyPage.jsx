@@ -70,7 +70,7 @@ export default function UrgentVacancyPage({ vacancySlugProp }) {
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
-            {vacancy.title} — {vacancy.location.city}, AP
+            {vacancy.title} — {vacancy.location.city}, {vacancy.location.state === 'Andhra Pradesh' ? 'AP' : vacancy.location.state === 'West Bengal' ? 'WB' : vacancy.location.state}
           </h1>
 
           <div className="flex flex-wrap items-center gap-4 mt-3 text-sm text-slate-200 font-semibold">

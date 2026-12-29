@@ -37,10 +37,17 @@ export default function UrgentHiringSection({ variant = 'full' }) {
               id="urgent-hiring-heading"
               className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight"
             >
-              Immediate Joining at Sri City Industrial Park, AP
+              Immediate Joining — Sri City, AP &amp; Shyamnagar / Barrackpore, WB
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-1.5 max-w-3xl font-medium">
               Direct recruitment by <strong>Advance Corporate Security (ACS)</strong> — zero joining fee, no security deposit, and spot interview scheduling on{' '}
+              <a
+                href="tel:+919339988999"
+                className="font-black text-emerald-700 underline hover:text-emerald-800"
+              >
+                +91 93399 88999
+              </a>{' '}
+              /{' '}
               <a
                 href={URGENT_HIRING_CONTACT.telHref}
                 className="font-black text-emerald-700 underline hover:text-emerald-800"

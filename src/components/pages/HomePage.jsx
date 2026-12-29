@@ -209,7 +209,7 @@ export default function HomePage() {
                     aria-label="Urgent Hiring in Sri City AP"
                   >
                     <span className="w-2 h-2 rounded-full bg-amber-300 animate-ping shrink-0" />
-                    <span>Urgent Hiring · Sri City</span>
+                    <span>Urgent Hiring · WB &amp; Sri City</span>
                   </Link>
 
                   {/* ₹49 Direct Contact Unlock — Animated Premium CTA */}

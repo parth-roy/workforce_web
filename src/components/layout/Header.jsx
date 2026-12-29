@@ -38,7 +38,7 @@ export default function Header() {
       label: 'Find Work',
       href: '/jobs',
       dropdown: [
-        { label: '🚨 Urgent Hiring (Sri City)', href: '/jobs/urgent-hiring' },
+        { label: '🚨 Urgent Hiring (WB & Sri City)', href: '/jobs/urgent-hiring' },
         { label: 'All Jobs', href: '/jobs' },
         { label: 'Direct ITI Jobs (₹0 Fee)', href: '/jobs/iti-technicians' },
         { label: `Jobs in ${effectiveCity?.name || 'Local Area'}`, href: `/jobs/location/${effectiveCity?.slug || 'kolkata'}` },
@@ -586,7 +586,7 @@ export default function Header() {
               >
                 <span className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-amber-300 animate-ping shrink-0" />
-                  <span>Urgent Hiring · Sri City (100+ Openings)</span>
+                  <span>Urgent Hiring · Barrackpore &amp; Sri City</span>
                 </span>
                 <ArrowRight size={14} className="shrink-0" />
               </Link>

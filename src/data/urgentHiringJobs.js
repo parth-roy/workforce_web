@@ -436,6 +436,92 @@ export const URGENT_HIRING_VACANCIES = [
       },
     ],
   },
+  {
+    id: 'warehouse-supervisor-dankuni-kolkata-acs',
+    slug: 'warehouse-supervisor-dankuni-kolkata',
+    detailPath: '/jobs/detail/warehouse-supervisor-dankuni-kolkata-acs',
+    canonicalPath: '/jobs/urgent-hiring/warehouse-supervisor-dankuni-kolkata',
+    title: 'Warehouse Supervisor',
+    seoTitle: 'We Are Hiring: Warehouse Supervisor in Dankuni, Kolkata (₹14,500–₹16,500/mo) | Metro Mitra',
+    seoDescription:
+      'Urgent hiring by Advance Corporate Security (ACS) for Male Warehouse Supervisor in Dankuni, Kolkata. ₹14,500–₹16,500/month with Meal, PF, Insurance & Medical Benefits. Interview at Barrackpore. Zero Joining Fee.',
+    seoKeywords:
+      'warehouse supervisor job dankuni kolkata, warehouse supervisor vacancy hooghly, logistics supervisor job kolkata, 12th pass warehouse job dankuni, barrackpore interview warehouse job, advance corporate security acs jobs',
+    urgencyBadge: 'WE ARE HIRING · ZERO FEE',
+    categoryTag: 'Warehouse & Logistics',
+    employerName: 'Advance Corporate Security (ACS)',
+    employerSubtext: 'Interview: Barrackpore, Kolkata · ISO 9001:2015 Certified',
+    vacanciesCount: 'Immediate Openings',
+    locationSummary: 'Dankuni, Kolkata, WB (Interview: Barrackpore, Kolkata)',
+    locationSlug: 'kolkata',
+    roleSlug: 'warehouse-supervisor',
+    contactPhoneDisplay: '+91 93399 88999 / +91 93314 88999',
+    location: {
+      streetAddress: 'Dankuni Logistics & Warehouse Hub (Interview: Barrackpore)',
+      city: 'Kolkata',
+      district: 'Hooghly / North 24 Parganas',
+      state: 'West Bengal',
+      postalCode: '712311',
+    },
+    compensationHeadline: '₹14,500 – ₹16,500 / Month',
+    compensationSubtext: 'Meal + PF + Insurance + Medical Benefits',
+    salary: {
+      amount: 14500,
+      unit: 'MONTH',
+      overtimeText: '₹14,500 – ₹16,500 / month + Meal, PF, Insurance & Medical',
+    },
+    shift: '6 Days Working · Rotational Shift',
+    employmentType: 'FULL_TIME',
+    employmentLabel: 'Full Time (Rotational Shift)',
+    eligibilitySummary: 'Male Only · 12th Pass & Above + Basic Computer · 6 Months–1 Yr Exp.',
+    requirementsList: [
+      'Male candidates only',
+      '12th Pass and above with basic computer knowledge',
+      '6 months to 1 year of experience in Warehouse / Logistics',
+      'Interview at Barrackpore, Kolkata — Zero joining fee',
+    ],
+    highlights: [
+      'Meal Facility Provided',
+      'PF & Insurance Coverage',
+      'Medical Benefits Included',
+      '6 Days · Rotational Shift',
+      'Zero Joining Fee',
+    ],
+    responsibilities: [
+      'Manage goods, pack orders, and maintain accurate stock & storage records',
+      'Oversee safety training of material handlers including hazardous material handling',
+      'Identify and dispatch quality goods on schedule',
+      'Ensure proper warehouse storage, stacking, and updated goods labeling & receipts',
+    ],
+    catchmentAreas: ['Dankuni', 'Kolkata', 'Howrah', 'Barrackpore', 'Serampore', 'Uttarpara'],
+    posterImage: '/jobs/warehouse-supervisor-dankuni-kolkata.jpg',
+    posterAlt: 'Advance Corporate Security Hiring Warehouse Supervisor in Dankuni, Kolkata (₹14,500–₹16,500/month)',
+    whatsappPrefill:
+      'Hello MetroMitra / ACS HR Team, I want to apply for the Warehouse Supervisor job (₹14,500–₹16,500/mo) in Dankuni, Kolkata. Please share Barrackpore interview timing.',
+    description:
+      'Advance Corporate Security (ACS — ISO 9001:2015 Certified Company) is hiring a Male Warehouse Supervisor in Dankuni, Kolkata, West Bengal. Compensation: ₹14,500 – ₹16,500 / month with Meal, PF, Insurance, and Medical Benefits (6 Days Working · Rotational Shift). Key responsibilities include stock, inventory & dispatch management, order packing, labeling & receipt tracking, proper warehouse storage, and material-handler safety supervision. Eligibility: 12th Pass & Above + Basic Computer, 6 months – 1 year experience in Warehouse / Logistics. Interview Location: Barrackpore, Kolkata. Zero joining fee. Call / WhatsApp HR Team: +91 93399 88999 / +91 93314 88999.',
+    requirements:
+      'Male candidates only. 12th Pass and above + Basic Computer. 6 months – 1 year experience in Warehouse / Logistics. Interview at Barrackpore, Kolkata.',
+    datePosted: '2026-12-30',
+    validThrough: '2027-03-31',
+    status: 'active',
+    isDemo: false,
+    indexabilityStatus: 'eligible',
+    faqs: [
+      {
+        q: 'What is the salary and benefits for the Warehouse Supervisor role in Dankuni?',
+        a: 'The role pays ₹14,500 to ₹16,500 per month with Meal, PF (Provident Fund), Insurance, and Medical Benefits included. Joining is 100% free with zero fee.',
+      },
+      {
+        q: 'Where is the job location and where is the interview held?',
+        a: 'The work location is Dankuni, Kolkata (West Bengal), and interviews are conducted at Barrackpore, Kolkata.',
+      },
+      {
+        q: 'How can I apply or confirm my interview slot?',
+        a: 'Call or WhatsApp the HR team directly on +91 93399 88999 or +91 93314 88999.',
+      },
+    ],
+  },
 ];
 
 export function getUrgentVacancyBySlug(slug) {
